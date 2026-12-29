@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import shlex
+import shutil
 import struct
 import subprocess
 import sys
@@ -33,11 +34,12 @@ def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
         raise ValueError(f"Expected x86 (0x014c) COFF .obj, got machine 0x{machine:04x}")
 
     sec_table = 20 + opt_size
+    table_end = sec_table + num_sections * 40
+    if table_end > len(obj_bytes):
+        raise ValueError("Invalid COFF .obj: truncated section table")
     chosen = None
     for idx in range(num_sections):
         off = sec_table + idx * 40
-        if off + 40 > len(obj_bytes):
-            raise ValueError("Invalid COFF .obj: truncated section table")
         (
             raw_name,
             _vsize,
@@ -61,26 +63,41 @@ def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
         raise ValueError("No non-empty code section (.text) found in COFF .obj")
 
     _name, raw_size, raw_ptr, reloc_ptr, num_relocs, chars = chosen
+    if raw_ptr < table_end:
+        raise ValueError("Invalid COFF .obj: code overlaps headers")
     if raw_ptr + raw_size > len(obj_bytes):
         raise ValueError("Invalid COFF .obj: code section exceeds file size")
     code = obj_bytes[raw_ptr : raw_ptr + raw_size]
 
     masked: set[int] = set()
-    if num_relocs > 0 and reloc_ptr > 0:
+    overflow = chars & IMAGE_SCN_LNK_NRELOC_OVFL
+    if overflow and num_relocs != 0xFFFF:
+        raise ValueError("Invalid COFF .obj: inconsistent relocation overflow flag")
+    if num_relocs:
         cursor = reloc_ptr
+        if cursor < table_end or cursor + 10 > len(obj_bytes):
+            raise ValueError("Invalid COFF .obj: missing or truncated relocation table")
         count = num_relocs
-        if count == 0xFFFF and (chars & IMAGE_SCN_LNK_NRELOC_OVFL):
+        if overflow:
             count = struct.unpack_from("<I", obj_bytes, cursor)[0] - 1
+            if count < 0xFFFF:
+                raise ValueError("Invalid COFF .obj: invalid relocation overflow count")
             cursor += 10
-        for _ in range(count):
-            if cursor + 10 > len(obj_bytes):
-                raise ValueError("Invalid COFF .obj: truncated relocation table")
-            r_vaddr, _sym_idx, r_type = struct.unpack_from("<IIH", obj_bytes, cursor)
-            cursor += 10
-            width = X86_RELOC_WIDTH.get(r_type, 0)
-            for delta in range(width):
-                if r_vaddr + delta < raw_size:
-                    masked.add(r_vaddr + delta)
+        end = cursor + count * 10
+        if end > len(obj_bytes):
+            raise ValueError("Invalid COFF .obj: truncated relocation table")
+        if reloc_ptr < raw_ptr + raw_size and end > raw_ptr:
+            raise ValueError("Invalid COFF .obj: relocations overlap code")
+        for offset in range(cursor, end, 10):
+            r_vaddr, _sym_idx, r_type = struct.unpack_from("<IIH", obj_bytes, offset)
+            if r_type == 0:  # IMAGE_REL_I386_ABSOLUTE is padding.
+                continue
+            if r_type not in X86_RELOC_WIDTH:
+                raise ValueError(f"Unsupported x86 relocation type 0x{r_type:04x}")
+            stop = r_vaddr + X86_RELOC_WIDTH[r_type]
+            if stop > raw_size:
+                raise ValueError("Invalid COFF .obj: relocation exceeds code section")
+            masked.update(range(r_vaddr, stop))
 
     return code, masked
 
@@ -104,6 +121,16 @@ def diff_masked_bytes(
     return mismatches
 
 
+def default_compiler() -> str:
+    env_cl = os.environ.get("TS3W_CL")
+    if env_cl:
+        return env_cl
+    for name in ("cl.exe", "clang-cl"):
+        if shutil.which(name):
+            return name
+    return "cl.exe"
+
+
 def compile_candidate(
     cpp_path: Path,
     obj_path: Path,
@@ -112,7 +139,15 @@ def compile_candidate(
 ) -> None:
     obj_path.parent.mkdir(parents=True, exist_ok=True)
     # shortcut: assumes MSVC/clang-cl syntax (/c /Fo); pass --flags to tune for exact retail compiler
-    cmd = shlex.split(compiler) + [
+    compiler_parts = shlex.split(compiler)
+    is_clang_cl = any("clang-cl" in Path(part).name.lower() for part in compiler_parts)
+    arch_flags = (
+        ["-m32"]
+        if is_clang_cl and not any(f == "-m32" or f.startswith("--target") for f in extra_flags)
+        else []
+    )
+    cmd = compiler_parts + [
+        *arch_flags,
         "/nologo",
         "/c",
         "/O2",
@@ -146,8 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument(
         "--compiler",
-        default=os.environ.get("TS3W_CL", "cl.exe"),
-        help="Compiler command (default: $TS3W_CL or 'cl.exe', e.g. 'wine cl.exe' or 'clang-cl')",
+        default=default_compiler(),
+        help="Compiler command (default: $TS3W_CL, cl.exe, or clang-cl on PATH)",
     )
     parser.add_argument(
         "--flags",
@@ -201,8 +236,18 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[verify] ERROR: Failed reading {obj_path}: {exc}", file=sys.stderr)
         return 1
 
-    target = bytes.fromhex(entry["bytes"])
-    target_mask = bytes.fromhex(entry.get("mask", "ff" * len(target)))
+    try:
+        target = bytes.fromhex(entry["bytes"])
+        target_mask = bytes.fromhex(entry.get("mask", "ff" * len(target)))
+        if entry.get("size", len(target)) != len(target):
+            raise ValueError("size disagrees with target bytes")
+        if len(target_mask) != len(target) or set(target_mask) - {0, 255}:
+            raise ValueError("expected one 00 or ff mask byte per target byte")
+        if not any(flag and i not in obj_masked for i, flag in enumerate(target_mask)):
+            raise ValueError("no unmasked bytes to compare")
+    except (KeyError, TypeError, ValueError) as exc:
+        print(f"[verify] ERROR: Cannot verify {key}: {exc}", file=sys.stderr)
+        return 1
     mismatches = diff_masked_bytes(target, target_mask, actual, obj_masked)
 
     if len(actual) == len(target) and not mismatches:
