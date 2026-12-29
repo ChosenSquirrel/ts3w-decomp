@@ -86,9 +86,10 @@ def find_analyze_headless(override: str | None = None) -> Path:
             if candidate.is_file():
                 return candidate
 
-    found = shutil.which("analyzeHeadless") or shutil.which("analyzeHeadless.bat")
-    if found:
-        return Path(found)
+    for name in ("ghidra-analyzeHeadless", "analyzeHeadless", "analyzeHeadless.bat"):
+        found = shutil.which(name)
+        if found:
+            return Path(found)
 
     raise FileNotFoundError(
         "Could not locate Ghidra's analyzeHeadless. "
@@ -100,10 +101,13 @@ def run_ghidra_export(
     analyze_headless: Path,
     exe_path: Path,
     manifest_path: Path,
+    maxmem: str = "6G",
 ) -> None:
     GHIDRA_PROJECT_DIR.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        str(analyze_headless),
+    if manifest_path.exists():
+        manifest_path.unlink()
+
+    headless_args = [
         str(GHIDRA_PROJECT_DIR),
         GHIDRA_PROJECT_NAME,
         "-import",
@@ -115,8 +119,30 @@ def run_ghidra_export(
         "export_functions.py",
         str(manifest_path),
     ]
+
+    # NixOS/upstream analyzeHeadless hardcodes MAXMEM=2G, which OOMs on 14.5MB TS3W.exe.
+    # Call sibling launch.sh directly when present so MAXMEM is honored without editing /nix/store.
+    launch_sh = analyze_headless.resolve().parent / "launch.sh"
+    if launch_sh.is_file():
+        cmd = [
+            str(launch_sh),
+            "fg",
+            "jdk",
+            "Ghidra-Headless",
+            maxmem,
+            "-XX:ParallelGCThreads=2 -XX:CICompilerCount=2 -Djava.awt.headless=true ",
+            "ghidra.app.util.headless.AnalyzeHeadless",
+            *headless_args,
+        ]
+    else:
+        cmd = [str(analyze_headless), *headless_args]
+
     print("[setup] Running:", " ".join(cmd))
     subprocess.run(cmd, check=True)
+    if not manifest_path.is_file() or manifest_path.stat().st_size == 0:
+        raise RuntimeError(
+            f"Ghidra finished without writing {manifest_path}. Check Ghidra logs above."
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -135,6 +161,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--ghidra-headless", help="Path to Ghidra analyzeHeadless")
     parser.add_argument(
+        "--maxmem",
+        default=os.environ.get("GHIDRA_MAXMEM", "6G"),
+        help="JVM max heap for Ghidra headless (default: $GHIDRA_MAXMEM or 6G)",
+    )
+    parser.add_argument(
         "--check-only",
         action="store_true",
         help="Verify TS3W.exe SHA-256 and create local dirs without invoking Ghidra",
@@ -150,8 +181,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.check_only:
             return 0
         headless = find_analyze_headless(args.ghidra_headless)
-        run_ghidra_export(headless, args.exe, args.manifest)
-    except (FileNotFoundError, ValueError, subprocess.CalledProcessError) as exc:
+        run_ghidra_export(headless, args.exe, args.manifest, maxmem=args.maxmem)
+    except (FileNotFoundError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(f"[setup] ERROR: {exc}", file=sys.stderr)
         return 1
 

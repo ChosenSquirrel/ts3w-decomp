@@ -1,6 +1,7 @@
 # Ghidra headless script (Jython 2.7 / Python 3 compatible):
 # Exports functions from TS3W.exe into local gitignored work/manifest.json.
 # @category TS3W
+# @runtime Jython
 
 from __future__ import print_function
 
@@ -27,12 +28,13 @@ def collect_relocated_offsets(program):
 
 def export_manifest(output_path):
     program = currentProgram  # noqa: F821 (provided by Ghidra)
-    memory = program.getMemory()
     fm = program.getFunctionManager()
     relocated = collect_relocated_offsets(program)
 
     functions = {}
     skipped_chunked = 0
+    read_errors = 0
+    first_error = None
 
     for fn in fm.getFunctions(True):
         if fn.isExternal():
@@ -52,8 +54,11 @@ def export_manifest(output_path):
 
         buf = bytearray(size)
         try:
-            raw = memory.getBytes(start, size)
-        except Exception:
+            raw = getBytes(start, size)  # noqa: F821 (FlatProgramAPI)
+        except Exception as exc:
+            read_errors += 1
+            if first_error is None:
+                first_error = "%s: %s" % (start, exc)
             continue
 
         for i in range(size):
@@ -90,9 +95,11 @@ def export_manifest(output_path):
         json.dump(manifest, f, indent=2, sort_keys=True)
 
     print(
-        "[export_functions] Wrote %d functions (%d chunked skipped) -> %s"
-        % (len(functions), skipped_chunked, output_path)
+        "[export_functions] Wrote %d functions (%d chunked skipped, %d read errors) -> %s"
+        % (len(functions), skipped_chunked, read_errors, output_path)
     )
+    if first_error is not None:
+        print("[export_functions] First read error: %s" % first_error)
 
 
 def run():
