@@ -1,0 +1,27 @@
+name: Repo Hygiene & Tooling Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Block retail binaries & local dumps
+        shell: bash
+        run: |
+          bad=$(git ls-files | grep -Ei '(^(retail|work|build)/|\.(exe|dll|pdb|obj|lib|idb|i64|gpr|gzf|bin|dmp|raw)$|(^|/)manifest\.json$)' || true)
+          if [ -n "$bad" ]; then
+            echo "Blocked binary/dump files committed:"
+            echo "$bad"
+            exit 1
+          fi
+
+      - name: Check Python syntax & run self-tests
+        run: |
+          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/verify_fn.py tests/test_scripts.py
+          python3 -m unittest discover -s tests -v
