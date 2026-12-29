@@ -2,7 +2,9 @@
 
 > **Legal / BYO-Binary Notice:** This repository contains **source code, tooling, and documentation only**. It does **not** include retail game executables (`TS3W.exe`), managed DLLs, assets, or raw disassembly/byte dumps. Every contributor must supply their own legally owned copy of *The Sims 3* locally.
 
-Target binary: `TS3W.exe` (Retail 32-bit x86)
+Target binary: `TS3W.exe` (Retail 32-bit x86, MSVC 8.0 / linker 8.0, image base `0x00400000`)
+- **Primary target (pinned):** Steam `1.67.2.024037` (`sha256: 10b2423e2368e161774462b0ef1960231ad0af298d564a7bb6a6e78c5e880609`)
+- **Planned:** EA App / Origin retail build (to be pinned after Steam)
 Companion projects: **s3al (Sims 3 Address Library)**
 
 ## 1. Core Philosophy (The Two-Phase Rule)

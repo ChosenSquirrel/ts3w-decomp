@@ -19,9 +19,10 @@ MANIFEST_PATH = WORK_DIR / "manifest.json"
 GHIDRA_PROJECT_DIR = WORK_DIR / "ghidra"
 GHIDRA_PROJECT_NAME = "ts3w"
 
-# Pin verified retail TS3W.exe SHA-256 digests here once confirmed locally.
-# Example: {"<64-hex-sha256>": "Retail 1.67.2.024001"}
-KNOWN_RETAIL_SHA256: dict[str, str] = {}
+# Verified retail TS3W.exe SHA-256 digests (Steam 1.67 pinned; EA App/Origin TBD).
+KNOWN_RETAIL_SHA256: dict[str, str] = {
+    "10b2423e2368e161774462b0ef1960231ad0af298d564a7bb6a6e78c5e880609": "Steam 1.67.2.024037 (MSVC 8.0)",
+}
 
 
 def compute_sha256(path: Path) -> str:
