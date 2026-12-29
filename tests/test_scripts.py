@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import progress as progress_mod  # noqa: E402
 import setup as setup_mod  # noqa: E402
 import verify_fn  # noqa: E402
 
@@ -92,10 +93,51 @@ class TestTooling(unittest.TestCase):
                 encoding="utf-8",
             )
 
+            progress_path = tmp_path / "progress.json"
+            progress_path.write_text(
+                json.dumps({"target": "test", "total_functions": 10, "total_bytes": 100, "functions": {}}),
+                encoding="utf-8",
+            )
             rc = verify_fn.main(
-                ["0x00401000", "--obj", str(obj_path), "--manifest", str(manifest_path)]
+                [
+                    "0x00401000",
+                    "--obj",
+                    str(obj_path),
+                    "--manifest",
+                    str(manifest_path),
+                    "--progress",
+                    str(progress_path),
+                ]
             )
             self.assertEqual(rc, 0)
+            saved = json.loads(progress_path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["functions"]["sub_00401000"]["status"], "MATCH")
+            self.assertEqual(saved["functions"]["sub_00401000"]["size"], len(target))
+
+    def test_progress_stats_and_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            p_json = tmp_path / "progress.json"
+            p_md = tmp_path / "PROGRESS.md"
+            p_json.write_text(
+                json.dumps({"target": "Steam 1.67", "total_functions": 4, "total_bytes": 100, "functions": {}}),
+                encoding="utf-8",
+            )
+            data = progress_mod.record_match(
+                "sub_00401000",
+                "0x00401000",
+                25,
+                source_path=ROOT / "src" / "core" / "sub_00401000.cpp",
+                progress_path=p_json,
+                md_path=p_md,
+            )
+            stats = progress_mod.compute_stats(data)
+            self.assertEqual(stats["matched_fns"], 1)
+            self.assertAlmostEqual(stats["fn_pct"], 25.0)
+            self.assertAlmostEqual(stats["byte_pct"], 25.0)
+            md_text = p_md.read_text(encoding="utf-8")
+            self.assertIn("sub_00401000", md_text)
+            self.assertIn("`core`", md_text)
 
     def test_diff_detects_real_mismatch(self) -> None:
         target = bytes.fromhex("558bec5dc3")

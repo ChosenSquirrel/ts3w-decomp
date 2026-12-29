@@ -19,4 +19,4 @@ You are performing **Phase 1 byte-exact decompilation** of a single 32-bit x86 f
 2. Write the minimal C++ function in `src/<subsystem>/sub_<ADDR>.cpp` with the exact calling convention (`__cdecl`, `__stdcall`, `__thiscall`, `__fastcall`) and stack/register shape.
 3. Run `scripts/verify_fn.py` and read any size or byte-offset mismatch.
 4. Adjust control flow, signedness, temporary lifetimes, or register ordering until every unmasked byte matches.
-5. Stop as soon as `verify_fn.py` outputs `MATCH`. Leave naming and struct recovery for a separate Phase 2 PR.
+5. Stop as soon as `verify_fn.py` outputs `MATCH` (it automatically updates `docs/progress.json` and `docs/PROGRESS.md`). Leave naming and struct recovery for a separate Phase 2 PR.

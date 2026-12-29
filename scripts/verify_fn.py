@@ -155,6 +155,17 @@ def main(argv: list[str] | None = None) -> int:
         help="Extra compiler flags (split with shlex)",
     )
     parser.add_argument("--max-diffs", type=int, default=32, help="Max byte diffs to display")
+    parser.add_argument(
+        "--progress",
+        type=Path,
+        default=ROOT / "docs" / "progress.json",
+        help="Progress ledger to update on MATCH",
+    )
+    parser.add_argument(
+        "--no-record",
+        action="store_true",
+        help="Do not record MATCH into docs/progress.json or docs/PROGRESS.md",
+    )
     args = parser.parse_args(argv)
 
     if not args.obj and not args.source:
@@ -196,6 +207,18 @@ def main(argv: list[str] | None = None) -> int:
 
     if len(actual) == len(target) and not mismatches:
         print(f"MATCH {key} ({len(target)} bytes, {len(obj_masked)} reloc bytes masked)")
+        if not args.no_record:
+            import progress as progress_mod
+
+            md_out = ROOT / "docs" / "PROGRESS.md" if args.progress == ROOT / "docs" / "progress.json" else None
+            progress_mod.record_match(
+                fn_key=key,
+                address=entry.get("address", ""),
+                size=len(target),
+                source_path=args.source,
+                progress_path=args.progress,
+                md_path=md_out,
+            )
         return 0
 
     print(f"MISMATCH {key}: expected {len(target)} bytes, got {len(actual)} bytes")
