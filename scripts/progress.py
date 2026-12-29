@@ -5,16 +5,19 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import http.server
 import json
 import os
 import sys
 import time
+import webbrowser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PROGRESS = ROOT / "docs" / "progress.json"
 DEFAULT_PROGRESS_MD = ROOT / "docs" / "PROGRESS.md"
 DEFAULT_MANIFEST = ROOT / "work" / "manifest.json"
+DASHBOARD_HTML = Path(__file__).resolve().parent / "dashboard.html"
 
 
 def _utc_now() -> str:
@@ -88,6 +91,10 @@ def sync_manifest_totals(
     data = load_progress(progress_path)
     data["total_functions"] = len(fns)
     data["total_bytes"] = sum(int(v.get("size", 0)) for v in fns.values())
+    addrs = [int(v["address"], 16) for v in fns.values() if v.get("address")]
+    if addrs:
+        data["min_address"] = f"0x{min(addrs):08X}"
+        data["max_address"] = f"0x{max(addrs):08X}"
     save_progress(data, progress_path)
     return data
 
@@ -100,6 +107,7 @@ def compute_stats(data: dict) -> dict:
     matched_fns = 0
     clean_fns = 0
     matched_bytes = 0
+    clean_bytes = 0
     subsystems: dict[str, dict[str, int]] = {}
     recent: list[tuple[str, str, dict]] = []
 
@@ -112,6 +120,7 @@ def compute_stats(data: dict) -> dict:
             matched_bytes += size
         if status == "CLEAN":
             clean_fns += 1
+            clean_bytes += size
         bucket = subsystems.setdefault(sub, {"matched": 0, "clean": 0, "bytes": 0})
         if status in ("MATCH", "CLEAN"):
             bucket["matched"] += 1
@@ -141,18 +150,112 @@ def compute_stats(data: dict) -> dict:
 
     return {
         "target": data.get("target", ""),
+        "min_address": data.get("min_address", ""),
+        "max_address": data.get("max_address", ""),
         "total_fns": total_fns,
         "total_bytes": total_bytes,
         "matched_fns": matched_fns,
         "clean_fns": clean_fns,
         "matched_bytes": matched_bytes,
+        "clean_bytes": clean_bytes,
         "fn_pct": (100.0 * matched_fns / total_fns) if total_fns else 0.0,
         "byte_pct": (100.0 * matched_bytes / total_bytes) if total_bytes else 0.0,
         "last_hr_fns": last_hr_fns,
         "last_hr_bytes": last_hr_bytes,
         "subsystems": subsystems,
         "recent": recent[:10],
+        "all_recent": recent,
     }
+
+
+def build_api_payload(data: dict, num_buckets: int = 512) -> dict:
+    s = compute_stats(data)
+    min_a = int(s["min_address"], 16) if s["min_address"] else 0x00401000
+    max_a = int(s["max_address"], 16) if s["max_address"] else 0x01000000
+    span = max(1, max_a - min_a)
+
+    buckets = [
+        {
+            "start": f"0x{min_a + (span * i) // num_buckets:08X}",
+            "end": f"0x{min_a + (span * (i + 1)) // num_buckets:08X}",
+            "matched": 0,
+            "clean": 0,
+            "bytes": 0,
+        }
+        for i in range(num_buckets)
+    ]
+
+    for info in data.get("functions", {}).values():
+        addr_str = info.get("address", "")
+        if not addr_str:
+            continue
+        try:
+            addr = int(addr_str, 16)
+        except ValueError:
+            continue
+        idx = min(num_buckets - 1, max(0, (addr - min_a) * num_buckets // span))
+        status = info.get("status", "MATCH")
+        if status in ("MATCH", "CLEAN"):
+            buckets[idx]["matched"] += 1
+            buckets[idx]["bytes"] += int(info.get("size", 0))
+        if status == "CLEAN":
+            buckets[idx]["clean"] += 1
+
+    functions_list = [
+        {
+            "key": key,
+            "address": info.get("address", ""),
+            "subsystem": info.get("subsystem", ""),
+            "size": int(info.get("size", 0)),
+            "status": info.get("status", "MATCH"),
+            "file": info.get("file", ""),
+            "updated_at": ts,
+        }
+        for ts, key, info in s["all_recent"]
+    ]
+
+    return {
+        **{k: v for k, v in s.items() if k not in ("recent", "all_recent")},
+        "buckets": buckets,
+        "functions_list": functions_list,
+    }
+
+
+def serve_dashboard(progress_path: Path, port: int = 8765, open_browser: bool = True) -> None:
+    html_bytes = DASHBOARD_HTML.read_bytes()
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            if self.path in ("/", "/index.html"):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(html_bytes)
+            elif self.path.startswith("/api/progress"):
+                payload = json.dumps(build_api_payload(load_progress(progress_path))).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(payload)
+            else:
+                self.send_error(404)
+
+        def log_message(self, fmt: str, *args: object) -> None:
+            return
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    url = f"http://127.0.0.1:{server.server_address[1]}"
+    print(f"[progress] Live dashboard running at {url} (Ctrl-C to stop)", flush=True)
+    if open_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 def _bar(pct: float, width: int = 30) -> str:
@@ -266,6 +369,13 @@ def main(argv: list[str] | None = None) -> int:
         metavar="SECONDS",
         help="Refresh terminal view every N seconds (default: 5)",
     )
+    parser.add_argument(
+        "--serve",
+        action="store_true",
+        help="Launch the live local web progress dashboard in your browser",
+    )
+    parser.add_argument("--port", type=int, default=8765, help="Port for --serve (default: 8765)")
+    parser.add_argument("--no-open", action="store_true", help="Do not auto-open browser with --serve")
     args = parser.parse_args(argv)
 
     if args.sync_manifest:
@@ -285,7 +395,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.update_md:
         write_markdown(load_progress(args.progress), args.md)
 
-    if args.watch is not None:
+    if args.serve:
+        serve_dashboard(args.progress, port=args.port, open_browser=not args.no_open)
+    elif args.watch is not None:
         try:
             while True:
                 data = load_progress(args.progress)

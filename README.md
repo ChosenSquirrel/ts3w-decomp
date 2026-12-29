@@ -28,7 +28,8 @@ ts3w-decomp/
 │   ├── setup.py               # Verifies TS3W.exe SHA-256 & invokes Ghidra export
 │   ├── export_functions.py    # Ghidra headless slicer -> work/manifest.json
 │   ├── verify_fn.py           # Compiles candidate .cpp & diffs masked bytes
-│   └── progress.py            # Live progress watcher & PROGRESS.md generator
+│   ├── progress.py            # Live progress CLI/web server & PROGRESS.md generator
+│   └── dashboard.html         # Browser progress map UI served by progress.py --serve
 ├── src/
 │   └── <subsystem>/
 │       └── sub_00401000.cpp   # One function per file until linked
@@ -61,7 +62,8 @@ ts3w-decomp/
    Override the compiler with `--compiler` or `TS3W_CL` (e.g., `wine cl.exe` or `clang-cl`), or pass a precompiled `--obj build/sub_00401000.obj`.
 4. Watch live decompilation progress (auto-updated whenever `verify_fn.py` hits `MATCH`):
    ```bash
-   python3 scripts/progress.py --watch
+   python3 scripts/progress.py --serve   # Live browser dashboard + binary address map
+   python3 scripts/progress.py --watch   # Terminal watcher
    ```
 5. Run tooling self-tests:
    ```bash

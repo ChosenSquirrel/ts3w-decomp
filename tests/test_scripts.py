@@ -139,6 +139,10 @@ class TestTooling(unittest.TestCase):
             self.assertIn("sub_00401000", md_text)
             self.assertIn("`core`", md_text)
 
+            payload = progress_mod.build_api_payload(data, num_buckets=16)
+            self.assertEqual(len(payload["buckets"]), 16)
+            self.assertEqual(sum(b["matched"] for b in payload["buckets"]), 1)
+
     def test_diff_detects_real_mismatch(self) -> None:
         target = bytes.fromhex("558bec5dc3")
         actual = bytes.fromhex("558bec90c3")

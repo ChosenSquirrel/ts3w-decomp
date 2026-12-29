@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TS3W.exe Decompilation Progress</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --border: #223042;
+    --text: #e6edf3;
+    --muted: #8b9bb0;
+    --match: #22c55e;
+    --clean: #38bdf8;
+    --amber: #f59e0b;
+    --empty: #1b2431;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px;
+  }
+  h1 { margin: 0; font-size: 22px; letter-spacing: 0.3px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .live {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #102418; border: 1px solid #1f5132; color: #86efac;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--match);
+    box-shadow: 0 0 8px var(--match); animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card, .panel {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
+  }
+  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .big { font-size: 28px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .bar-row { margin-top: 12px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .track {
+    height: 16px; background: var(--empty); border-radius: 8px; overflow: hidden;
+    border: 1px solid var(--border); display: flex;
+  }
+  .fill-clean { background: var(--clean); transition: width 0.35s ease; }
+  .fill-match { background: var(--match); transition: width 0.35s ease; }
+  .panel h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .heatmap {
+    display: grid; grid-template-columns: repeat(64, minmax(0, 1fr)); gap: 2px;
+    background: #0d1219; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .cell {
+    aspect-ratio: 1 / 1; border-radius: 2px; background: var(--empty);
+    transition: transform 0.1s ease, background 0.3s ease;
+  }
+  .cell:hover { transform: scale(1.6); z-index: 2; outline: 1px solid #fff; }
+  .split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge {
+    display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .badge.MATCH { background: #102a1a; color: #4ade80; border: 1px solid #1f5c35; }
+  .badge.CLEAN { background: #0d2536; color: #38bdf8; border: 1px solid #1a4f73; }
+  .search {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px; font-size: 13px; width: 220px;
+  }
+  .empty-note { color: var(--muted); padding: 18px 0; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>TS3W.exe Byte-Exact Decompilation</h1>
+      <div class="sub" id="targetLine">Loading progress...</div>
+    </div>
+    <div class="live"><span class="dot"></span><span id="liveStatus">LIVE · polling 3s</span></div>
+  </header>
+
+  <section class="cards">
+    <div class="card">
+      <div class="label">Code Bytes Matched</div>
+      <div class="big mono" id="bytePct">0.000%</div>
+      <div class="sub mono" id="byteCount">0 / 0 B</div>
+    </div>
+    <div class="card">
+      <div class="label">Functions Matched</div>
+      <div class="big mono" id="fnPct">0.000%</div>
+      <div class="sub mono" id="fnCount">0 / 0 funcs</div>
+    </div>
+    <div class="card">
+      <div class="label">Phase 2 Clean</div>
+      <div class="big mono" style="color:var(--clean)" id="cleanCount">0</div>
+      <div class="sub" id="phase1Count">0 Phase 1 locked</div>
+    </div>
+    <div class="card">
+      <div class="label">Velocity (Last Hour)</div>
+      <div class="big mono" style="color:var(--amber)" id="velFns">0/hr</div>
+      <div class="sub mono" id="velBytes">0 B/hr</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Overall Completion</h2>
+    <div class="bar-row">
+      <div class="bar-head"><span>Code Bytes</span><span class="mono" id="barByteLabel">0.000%</span></div>
+      <div class="track">
+        <div class="fill-clean" id="barByteClean" style="width:0%"></div>
+        <div class="fill-match" id="barByteMatch" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-head"><span>Functions</span><span class="mono" id="barFnLabel">0.000%</span></div>
+      <div class="track">
+        <div class="fill-clean" id="barFnClean" style="width:0%"></div>
+        <div class="fill-match" id="barFnMatch" style="width:0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>
+      <span>Binary Address Map <span class="sub mono" id="addrRange"></span></span>
+      <span class="legend">
+        <span><i class="swatch" style="background:var(--empty)"></i>Unmatched</span>
+        <span><i class="swatch" style="background:var(--match)"></i>Phase 1 MATCH</span>
+        <span><i class="swatch" style="background:var(--clean)"></i>Phase 2 CLEAN</span>
+      </span>
+    </h2>
+    <div class="heatmap" id="heatmap"></div>
+  </section>
+
+  <section class="split">
+    <div class="panel">
+      <h2>Subsystems</h2>
+      <table>
+        <thead><tr><th>Subsystem</th><th class="num">Matched</th><th class="num">Clean</th><th class="num">Bytes</th></tr></thead>
+        <tbody id="subsystemsBody"></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>
+        <span>Matched Functions</span>
+        <input class="search" id="filterInput" type="search" placeholder="Filter address, subsystem, file..." />
+      </h2>
+      <table>
+        <thead><tr><th>Address</th><th>Subsystem</th><th class="num">Size</th><th>Status</th><th>File</th></tr></thead>
+        <tbody id="recentBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script>
+let lastData = null;
+const fmt = n => Number(n || 0).toLocaleString();
+
+function cellColor(b) {
+  if (!b.matched) return 'var(--empty)';
+  const intensity = Math.min(1, 0.35 + Math.log10(b.matched + 1) * 0.45);
+  return b.clean === b.matched
+    ? `rgba(56, 189, 248, ${intensity})`
+    : `rgba(34, 197, 94, ${intensity})`;
+}
+
+function render(d) {
+  lastData = d;
+  document.getElementById('targetLine').textContent =
+    `${d.target || 'TS3W.exe'} · updated ${new Date().toLocaleTimeString()}`;
+  document.getElementById('bytePct').textContent = `${d.byte_pct.toFixed(3)}%`;
+  document.getElementById('byteCount').textContent = `${fmt(d.matched_bytes)} / ${fmt(d.total_bytes)} B`;
+  document.getElementById('fnPct').textContent = `${d.fn_pct.toFixed(3)}%`;
+  document.getElementById('fnCount').textContent = `${fmt(d.matched_fns)} / ${fmt(d.total_fns)} funcs`;
+  document.getElementById('cleanCount').textContent = fmt(d.clean_fns);
+  document.getElementById('phase1Count').textContent = `${fmt(d.matched_fns - d.clean_fns)} Phase 1 locked`;
+  document.getElementById('velFns').textContent = `${fmt(d.last_hr_fns)}/hr`;
+  document.getElementById('velBytes').textContent = `${fmt(d.last_hr_bytes)} B/hr`;
+
+  const cleanBytePct = d.total_bytes ? (100 * d.clean_bytes / d.total_bytes) : 0;
+  const matchOnlyBytePct = Math.max(0, d.byte_pct - cleanBytePct);
+  document.getElementById('barByteLabel').textContent = `${d.byte_pct.toFixed(3)}%`;
+  document.getElementById('barByteClean').style.width = `${cleanBytePct}%`;
+  document.getElementById('barByteMatch').style.width = `${matchOnlyBytePct}%`;
+
+  const cleanFnPct = d.total_fns ? (100 * d.clean_fns / d.total_fns) : 0;
+  const matchOnlyFnPct = Math.max(0, d.fn_pct - cleanFnPct);
+  document.getElementById('barFnLabel').textContent = `${d.fn_pct.toFixed(3)}%`;
+  document.getElementById('barFnClean').style.width = `${cleanFnPct}%`;
+  document.getElementById('barFnMatch').style.width = `${matchOnlyFnPct}%`;
+
+  document.getElementById('addrRange').textContent =
+    d.min_address && d.max_address ? `(${d.min_address} – ${d.max_address})` : '';
+
+  const hm = document.getElementById('heatmap');
+  hm.innerHTML = d.buckets.map(b =>
+    `<div class="cell" style="background:${cellColor(b)}" title="${b.start}–${b.end}: ${b.matched} matched (${b.clean} clean), ${fmt(b.bytes)} B"></div>`
+  ).join('');
+
+  const subBody = document.getElementById('subsystemsBody');
+  const subs = Object.entries(d.subsystems || {}).sort((a, b) => b[1].bytes - a[1].bytes);
+  subBody.innerHTML = subs.length
+    ? subs.map(([name, s]) =>
+        `<tr><td class="mono">${name}</td><td class="num">${fmt(s.matched)}</td><td class="num">${fmt(s.clean)}</td><td class="num">${fmt(s.bytes)}</td></tr>`
+      ).join('')
+    : `<tr><td colspan="4" class="empty-note">Waiting for first Phase 1 MATCH...</td></tr>`;
+
+  renderFunctions(d);
+}
+
+function renderFunctions(d) {
+  const q = document.getElementById('filterInput').value.trim().toLowerCase();
+  const rows = (d.functions_list || []).filter(f =>
+    !q || f.key.toLowerCase().includes(q) || (f.subsystem || '').toLowerCase().includes(q) || (f.file || '').toLowerCase().includes(q)
+  );
+  const body = document.getElementById('recentBody');
+  body.innerHTML = rows.length
+    ? rows.slice(0, 100).map(f =>
+        `<tr><td class="mono">${f.key}</td><td class="mono">${f.subsystem || '-'}</td><td class="num mono">${fmt(f.size)}</td><td><span class="badge ${f.status}">${f.status}</span></td><td class="mono">${f.file || '—'}</td></tr>`
+      ).join('')
+    : `<tr><td colspan="5" class="empty-note">No matched functions yet — run scripts/verify_fn.py to light up the board!</td></tr>`;
+}
+
+document.getElementById('filterInput').addEventListener('input', () => { if (lastData) renderFunctions(lastData); });
+
+async function poll() {
+  try {
+    const res = await fetch('/api/progress', { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.statusText);
+    render(await res.json());
+    document.getElementById('liveStatus').textContent = 'LIVE · polling 3s';
+  } catch (err) {
+    document.getElementById('liveStatus').textContent = 'DISCONNECTED';
+  }
+}
+poll();
+setInterval(poll, 3000);
+</script>
+</body>
+</html>
