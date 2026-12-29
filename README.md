@@ -45,9 +45,13 @@ ts3w-decomp/
 ## 3. Quick Start
 
 1. Place your legally owned retail `TS3W.exe` into `retail/TS3W.exe` (gitignored).
-2. Export the local function manifest with Ghidra headless:
+2. Export the local function manifest with Ghidra headless (requires Python 3 and Ghidra; uses a 6 GB JVM heap by default via `--maxmem`):
    ```bash
+   # Linux / macOS (or omit GHIDRA_HOME if analyzeHeadless is on PATH)
    GHIDRA_HOME=/path/to/ghidra python3 scripts/setup.py
+
+   # Windows (PowerShell / CMD)
+   python scripts/setup.py --ghidra-headless C:\path\to\ghidra\support\analyzeHeadless.bat
    ```
    Use `--check-only` to compute/verify the SHA-256 without launching Ghidra.
 3. Implement a single function in `src/<subsystem>/sub_<ADDR>.cpp` (Phase 1 rules) and verify it against your local manifest:

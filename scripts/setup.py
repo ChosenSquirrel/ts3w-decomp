@@ -120,12 +120,13 @@ def run_ghidra_export(
         str(manifest_path),
     ]
 
-    # NixOS/upstream analyzeHeadless hardcodes MAXMEM=2G, which OOMs on 14.5MB TS3W.exe.
-    # Call sibling launch.sh directly when present so MAXMEM is honored without editing /nix/store.
-    launch_sh = analyze_headless.resolve().parent / "launch.sh"
-    if launch_sh.is_file():
+    # Upstream analyzeHeadless hardcodes MAXMEM=2G, which OOMs on 14.5MB TS3W.exe.
+    # Call sibling launch.sh / launch.bat directly so MAXMEM is honored without editing the Ghidra install.
+    support_dir = analyze_headless.resolve().parent
+    launcher = support_dir / ("launch.bat" if os.name == "nt" else "launch.sh")
+    if launcher.is_file():
         cmd = [
-            str(launch_sh),
+            str(launcher),
             "fg",
             "jdk",
             "Ghidra-Headless",
