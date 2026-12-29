@@ -1,0 +1,38 @@
+# Hard block on retail binaries, managed DLLs, symbols, & local dumps
+retail/
+work/
+build/
+
+# Executable, library, object, and reverse-engineering artifacts
+*.exe
+*.dll
+*.pdb
+*.obj
+*.o
+*.lib
+*.exp
+*.ilk
+*.idb
+*.i64
+*.til
+*.nam
+*.gpr
+*.rep/
+*.gzf
+*.bin
+*.dmp
+*.raw
+*.asm
+*.s
+*.lst
+manifest.json
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

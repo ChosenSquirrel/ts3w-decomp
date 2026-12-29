@@ -1,0 +1,57 @@
+# TS3W.exe Byte-Exact Decompilation (`ts3w-decomp`)
+
+> **Legal / BYO-Binary Notice:** This repository contains **source code, tooling, and documentation only**. It does **not** include retail game executables (`TS3W.exe`), managed DLLs, assets, or raw disassembly/byte dumps. Every contributor must supply their own legally owned copy of *The Sims 3* locally.
+
+Target binary: `TS3W.exe` (Retail 32-bit x86)
+Companion projects: **s3al (Sims 3 Address Library)**
+
+## 1. Core Philosophy (The Two-Phase Rule)
+
+Modeled on the automated matching-decomp pipeline popularized by the *Fallout: New Vegas*, *Fallout 3*, and *Fallout 4* community projects:
+
+1. **Phase 1 — Byte-Exact Match Only:** Do **not** guess human-readable names, classes, or comments while matching. Write minimal, assembly-faithful C++ using generic types and raw offsets (`int`, `uintptr_t`, `*(int*)(this + 0x14)`) until the compiled `.obj` matches the target function byte-for-byte.
+2. **Phase 2 — Cleanup & Annotation (Separate PR):** Only *after* a function is locked at `MATCH` may a contributor recover struct names, rename variables, document calling conventions, and cross-link signatures for ecosystem tools like **s3al (Sims 3 Address Library)**.
+
+**Never mix Phase 1 matching and Phase 2 refactoring in the same commit or Pull Request.**
+
+## 2. Repository Structure
+
+```text
+ts3w-decomp/
+├── .gitignore                 # Hard block on binaries & local dumps
+├── retail/                    # [GITIGNORED] Contributor drops local TS3W.exe here
+├── work/                      # [GITIGNORED] Local manifest.json & Ghidra project
+├── build/                     # [GITIGNORED] Compiled .obj artifacts
+├── scripts/
+│   ├── setup.py               # Verifies TS3W.exe SHA-256 & invokes Ghidra export
+│   ├── export_functions.py    # Ghidra headless slicer -> work/manifest.json
+│   └── verify_fn.py           # Compiles candidate .cpp & diffs masked bytes
+├── src/
+│   └── <subsystem>/
+│       └── sub_00401000.cpp   # One function per file until linked
+├── docs/
+│   ├── PROGRESS.md            # Address table & subsystem completion tracker
+│   ├── structs/               # Recovered struct layouts (Phase 2)
+│   └── s3al_notes/            # Verified signatures/calling conventions for s3al
+├── tests/
+│   └── test_scripts.py        # Self-tests for tooling (no retail binary required)
+└── agent_prompt.md            # Tight single-function prompt for AI agents
+```
+
+## 3. Quick Start
+
+1. Place your legally owned retail `TS3W.exe` into `retail/TS3W.exe` (gitignored).
+2. Export the local function manifest with Ghidra headless:
+   ```bash
+   GHIDRA_HOME=/path/to/ghidra python3 scripts/setup.py
+   ```
+   Use `--check-only` to compute/verify the SHA-256 without launching Ghidra.
+3. Implement a single function in `src/<subsystem>/sub_<ADDR>.cpp` (Phase 1 rules) and verify it against your local manifest:
+   ```bash
+   python3 scripts/verify_fn.py sub_00401000 src/<subsystem>/sub_00401000.cpp
+   ```
+   Override the compiler with `--compiler` or `TS3W_CL` (e.g., `wine cl.exe` or `clang-cl`), or pass a precompiled `--obj build/sub_00401000.obj`.
+4. Run tooling self-tests:
+   ```bash
+   python3 -m unittest discover -s tests -v
+   ```
