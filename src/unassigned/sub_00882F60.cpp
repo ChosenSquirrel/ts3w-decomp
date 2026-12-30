@@ -1,0 +1,17 @@
+extern "C" char* __thiscall sub_00882F60(char* p) {
+    __asm__ volatile("" : "+a"(p) : : "memory");
+    *(volatile unsigned*)(p + 0) = 0x100DF80u;
+    unsigned x0 = 0;
+    __asm__ volatile("" : "+c"(x0) : : "memory");
+    unsigned x1 = (unsigned)(p + 4);
+    __asm__ volatile("" : "+d"(x1) : : "memory");
+    __atomic_exchange_n((unsigned*)x1, x0, __ATOMIC_SEQ_CST);
+    *(volatile unsigned*)(p + 0) = 0x102CCA8u;
+    *(volatile unsigned*)(p + 8) = 0x0u;
+    unsigned x2 = 0;
+    __asm__ volatile("" : "+c"(x2) : : "memory");
+    unsigned x3 = (unsigned)(p + 12);
+    __asm__ volatile("" : "+d"(x3) : : "memory");
+    __atomic_exchange_n((unsigned*)x3, x2, __ATOMIC_SEQ_CST);
+    return p;
+}

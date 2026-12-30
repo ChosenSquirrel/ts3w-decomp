@@ -1,0 +1,54 @@
+#include <stdint.h>
+extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __thiscall sub_00935770(char* a0, volatile unsigned a1) {
+    unsigned r_ecx = (unsigned)a0;
+    unsigned r_eax;
+    unsigned r_edx;
+    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x2Cu);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_eax = a1;
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    if (__builtin_expect((((r_eax) & (r_edx)) == 0), 0)) goto L_4A;
+    r_eax = r_eax + (-0x1);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = r_eax & (r_edx);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = r_eax;
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx >> (1u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx & (0x55555555u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_eax = r_eax - (r_edx);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = r_eax;
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_eax = r_eax & (0x33333333u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = r_edx >> (2u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx & (0x33333333u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx + (r_eax);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_eax = r_edx;
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = r_eax >> (4u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = r_eax + (r_edx);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = r_eax & (0xF0F0F0Fu);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = (unsigned)(((int)r_eax) * 0x1010101);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = r_eax >> (0x18u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + ((uintptr_t)r_eax * 4u) + 0x34u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    __asm__ volatile("#1");
+    return r_eax;
+    L_4A:
+    r_eax = 0;
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    __asm__ volatile("#2");
+    return r_eax;
+}

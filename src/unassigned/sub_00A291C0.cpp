@@ -1,0 +1,18 @@
+extern "C" void* __thiscall sub_00580420(void*, int);
+extern "C" void* __thiscall sub_009EF8A0(void*);
+extern "C" void __thiscall sub_00A1A790(void*);
+extern "C" void __thiscall sub_00893740(char*);
+extern "C" void __cdecl sub_004E3F70(void*);
+
+extern "C" char* __thiscall sub_00A291C0(char* p, unsigned int a) {
+    __asm__("" : "+S"(p));
+    int x = *(int*)(p + 0x20);
+    __asm__("" : "+a"(x));
+    *(unsigned int*)p = 0x105A090;
+    *(unsigned int*)(p + 0x08) = 0x105A08C;
+    sub_00A1A790(sub_009EF8A0(sub_00580420(*(void**)0x11EADA0, x)));
+    sub_00893740(p);
+    if (a & 1)
+        sub_004E3F70(p);
+    return p;
+}

@@ -1,0 +1,10 @@
+extern "C" void __thiscall sub_0059F6C0(char*);
+extern "C" void __thiscall sub_00731CF0(char*);
+
+extern "C" void __thiscall sub_0059F730(char* p) {
+    char* q = p;
+    __asm__("" : "+S"(q));
+    *(unsigned int*)q = 0xFDDED0;
+    sub_0059F6C0(p);
+    sub_00731CF0(q);
+}

@@ -1,0 +1,36 @@
+extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00615B00(volatile unsigned a1) {
+    unsigned r_eax;
+    unsigned r_ecx;
+    unsigned r_edx;
+    r_ecx = a1;
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    r_eax = r_ecx;
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = r_ecx;
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_eax = r_eax >> (0x10u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = r_edx >> (0xCu);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx & (0xF00u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_eax = r_eax & (0xF000u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_eax = r_eax + (r_edx);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = r_ecx;
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx >> (8u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = r_edx & (0xF0u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_ecx = r_ecx >> (4u);
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    r_eax = r_eax + (r_edx);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_ecx = r_ecx & (0xFu);
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    r_eax = r_eax + (r_ecx);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    return r_eax;
+}

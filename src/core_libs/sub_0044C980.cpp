@@ -1,0 +1,55 @@
+#include <stdint.h>
+extern "C" __attribute__((no_stack_protector)) void __thiscall sub_0044C980(char* a0, volatile unsigned a1, volatile unsigned a2) {
+    unsigned r_ecx = (unsigned)a0;
+    unsigned r_edx = 0;
+    unsigned r_eax = 0;
+    unsigned r_esi = 0;
+    r_eax = r_ecx;
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_esi = *(const volatile unsigned*)((uintptr_t)r_eax + 0xCu);
+    __asm__ volatile("" : "+S"(r_esi) : : "memory");
+    r_ecx = *(const volatile unsigned*)((uintptr_t)r_eax + 8u);
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    r_eax = *(const volatile unsigned*)((uintptr_t)r_eax + 0x10u);
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_edx = *(const volatile unsigned*)((uintptr_t)r_edx + 8u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    unsigned p1 = r_esi;
+    unsigned p2 = r_eax;
+    using F3 = unsigned (__thiscall*)(char*, unsigned, unsigned, unsigned);
+    r_eax = ((F3)r_edx)((char*)r_ecx, 0x1Cu, p2, p1);
+    r_ecx = (unsigned)((uintptr_t)r_eax + 8u);
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    if (((r_ecx) == 0)) goto L_3E;
+    r_edx = a2;
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    r_esi = *(const volatile unsigned*)((uintptr_t)r_edx);
+    __asm__ volatile("" : "+S"(r_esi) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_ecx) = r_esi;
+    r_esi = *(const volatile unsigned*)((uintptr_t)r_edx + 4u);
+    __asm__ volatile("" : "+S"(r_esi) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_ecx + 4u) = r_esi;
+    r_esi = *(const volatile unsigned*)((uintptr_t)r_edx + 8u);
+    __asm__ volatile("" : "+S"(r_esi) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_ecx + 8u) = r_esi;
+    r_esi = *(const volatile unsigned*)((uintptr_t)r_edx + 0xCu);
+    __asm__ volatile("" : "+S"(r_esi) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_ecx + 0xCu) = r_esi;
+    r_edx = *(const volatile unsigned*)((uintptr_t)r_edx + 0x10u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_ecx + 0x10u) = r_edx;
+    L_3E:
+    r_ecx = a1;
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_eax) = r_ecx;
+    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx + 4u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_eax + 4u) = r_edx;
+    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx + 4u);
+    __asm__ volatile("" : "+d"(r_edx) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_edx) = r_eax;
+    *(volatile unsigned*)((uintptr_t)r_ecx + 4u) = r_eax;
+    return;
+}

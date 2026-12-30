@@ -1,0 +1,30 @@
+extern "C" char* __thiscall sub_007A0150(char* p) {
+    __asm__ volatile("" : "+a"(p) : : "memory");
+    unsigned x0 = 0;
+    __asm__ volatile("" : "+c"(x0) : : "memory");
+    *(volatile unsigned*)(p + 0) = x0;
+    *(volatile unsigned*)(p + 4) = x0;
+    *(volatile unsigned*)(p + 8) = x0;
+    *(volatile unsigned*)(p + 12) = 0x1015D78u;
+    *(volatile unsigned*)(p + 16) = x0;
+    *(volatile unsigned*)(p + 20) = x0;
+    *(volatile unsigned*)(p + 24) = x0;
+    *(volatile unsigned*)(p + 28) = 0x1015D50u;
+    *(volatile unsigned*)(p + 44) = 0x1015D3Cu;
+    unsigned x1 = 0x11C7E54u;
+    __asm__ volatile("" : "+c"(x1) : : "memory");
+    *(volatile unsigned*)(p + 32) = x1;
+    *(volatile unsigned*)(p + 36) = x1;
+    unsigned x2 = 0x11C7E56u;
+    __asm__ volatile("" : "+d"(x2) : : "memory");
+    *(volatile unsigned*)(p + 40) = x2;
+    *(volatile unsigned*)(p + 60) = 0x1015D3Cu;
+    *(volatile unsigned*)(p + 48) = x1;
+    *(volatile unsigned*)(p + 52) = x1;
+    *(volatile unsigned*)(p + 56) = x2;
+    *(volatile unsigned*)(p + 76) = 0x1015D3Cu;
+    *(volatile unsigned*)(p + 64) = x1;
+    *(volatile unsigned*)(p + 68) = x1;
+    *(volatile unsigned*)(p + 72) = x2;
+    return p;
+}

@@ -1,0 +1,33 @@
+extern "C" char* __thiscall sub_0067E650(char* p) {
+    __asm__ volatile("" : "+a"(p) : : "memory");
+    *(volatile unsigned*)(p + 0) = 0xFB2C04u;
+    unsigned x0 = 0;
+    __asm__ volatile("" : "+c"(x0) : : "memory");
+    unsigned x1 = (unsigned)(p + 4);
+    __asm__ volatile("" : "+d"(x1) : : "memory");
+    __atomic_exchange_n((unsigned*)x1, x0, __ATOMIC_SEQ_CST);
+    unsigned x2 = 0;
+    __asm__ volatile("" : "+c"(x2) : : "memory");
+    *(volatile unsigned*)(p + 8) = x2;
+    *(volatile unsigned*)(p + 12) = x2;
+    *(volatile unsigned*)(p + 16) = x2;
+    *(volatile unsigned*)(p + 20) = x2;
+    *(volatile unsigned*)(p + 32) = x2;
+    *(volatile unsigned*)(p + 36) = x2;
+    *(volatile unsigned*)(p + 28) = x2;
+    *(volatile unsigned*)(p + 24) = x2;
+    *(volatile unsigned*)(p + 0) = 0xFEFA5Cu;
+    *(volatile unsigned*)(p + 128) = x2;
+    *(volatile unsigned*)(p + 132) = x2;
+    *(volatile unsigned*)(p + 136) = x2;
+    *(volatile unsigned*)(p + 140) = 0xFEFABCu;
+    *(volatile unsigned*)(p + 144) = x2;
+    *(volatile unsigned*)(p + 148) = x2;
+    *(volatile unsigned*)(p + 152) = x2;
+    *(volatile unsigned*)(p + 156) = 0xFEFAA4u;
+    *(volatile unsigned*)(p + 160) = x2;
+    *(volatile unsigned*)(p + 164) = x2;
+    *(volatile unsigned*)(p + 168) = x2;
+    *(volatile unsigned*)(p + 172) = 0xFEFA8Cu;
+    return p;
+}

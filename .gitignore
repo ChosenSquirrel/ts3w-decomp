@@ -2,6 +2,7 @@
 retail/
 work/
 build/
+_site/
 
 # Executable, library, object, and reverse-engineering artifacts
 *.exe

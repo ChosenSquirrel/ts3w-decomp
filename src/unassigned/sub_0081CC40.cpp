@@ -1,0 +1,32 @@
+extern "C" char* __thiscall sub_0081CC40(char* p) {
+    unsigned int a = 0;
+    __asm__("" : "+a"(p), "+c"(a));
+    *(unsigned int*)p = 0x10213E4;
+    *(unsigned int*)(p + 0x8) = a;
+    *(unsigned int*)(p + 0xC) = a;
+    *(unsigned int*)(p + 0x10) = a;
+    *(unsigned int*)(p + 0x14) = 0x10213C0;
+    *(unsigned int*)(p + 0x28) = a;
+    *(unsigned int*)(p + 0x2C) = a;
+    *(unsigned int*)(p + 0x30) = a;
+    *(unsigned int*)(p + 0x34) = a;
+    *(unsigned int*)(p + 0x38) = a;
+    *(unsigned int*)(p + 0x3C) = a;
+    *(unsigned int*)(p + 0x40) = a;
+    *(unsigned int*)(p + 0x44) = 0x1021398;
+    *(unsigned int*)(p + 0x48) = a;
+    *(unsigned int*)(p + 0x4C) = a;
+    *(unsigned int*)(p + 0x50) = a;
+    *(unsigned int*)(p + 0x54) = 0x1021368;
+    *(unsigned int*)(p + 0x58) = a;
+    *(unsigned int*)(p + 0x5C) = a;
+    *(unsigned int*)(p + 0x60) = a;
+    *(unsigned int*)(p + 0x64) = 0x102133C;
+    *(unsigned int*)(p + 0x68) = a;
+    *(unsigned int*)(p + 0x6C) = a;
+    *(unsigned int*)(p + 0x70) = a;
+    *(unsigned int*)(p + 0x74) = 0x1021310;
+    *(unsigned int*)(p + 0x78) = a;
+    *(unsigned int*)(p + 0x7C) = a;
+    return p;
+}

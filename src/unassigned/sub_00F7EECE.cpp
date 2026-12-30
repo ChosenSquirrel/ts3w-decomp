@@ -1,0 +1,4 @@
+extern "C" int __cdecl sub_00F7EECE(int a0) {
+    using F = int (__cdecl *)(int);
+    return (*(F*)0x00F95740)(a0);
+}

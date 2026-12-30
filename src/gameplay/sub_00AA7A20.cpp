@@ -1,0 +1,44 @@
+#include <stdint.h>
+extern "C" __attribute__((target("sse2"), no_stack_protector)) void __thiscall sub_00AA7A20(char* a0) {
+    unsigned r_ecx = (unsigned)a0;
+    unsigned r_eax;
+    float f1 = *(const volatile float*)(uintptr_t)0x107A538u;
+    __asm__ volatile("" : "+x"(f1), "+c"(r_ecx) : : "memory");
+    r_eax = r_ecx;
+    __asm__ volatile("" : "+a"(r_eax) : : "memory");
+    r_ecx = 0;
+    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_eax) = 0x1063DF4u;
+    *(volatile unsigned*)((uintptr_t)r_eax + 4u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 8u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0xCu) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x10u) = r_ecx;
+    *(volatile unsigned char*)((uintptr_t)r_eax + 0x20u) = (unsigned char)r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x24u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x28u) = r_ecx;
+    *(volatile float*)((uintptr_t)r_eax + 0x3Cu) = f1;
+    float f2 = *(const volatile float*)(uintptr_t)0xF98A58u;
+    __asm__ volatile("" : "+x"(f2) : : "memory");
+    *(volatile float*)((uintptr_t)r_eax + 0x40u) = f2;
+    float f3 = 0;
+    __asm__ volatile("" : "+x"(f3) : : "memory");
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x48u) = 0x1063E44u;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x34u) = 1u;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x30u) = 0x114C900u;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x38u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x44u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x4Cu) = 0x1063DF0u;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x50u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x54u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x58u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x5Cu) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x60u) = r_ecx;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x64u) = 0x1063E10u;
+    *(volatile float*)((uintptr_t)r_eax + 0x70u) = f3;
+    *(volatile float*)((uintptr_t)r_eax + 0x74u) = f3;
+    *(volatile float*)((uintptr_t)r_eax + 0x78u) = f3;
+    *(volatile float*)((uintptr_t)r_eax + 0x7Cu) = f3;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x68u) = 0x7FFFFFFFu;
+    *(volatile unsigned*)((uintptr_t)r_eax + 0x6Cu) = 0x80000000u;
+    return;
+}

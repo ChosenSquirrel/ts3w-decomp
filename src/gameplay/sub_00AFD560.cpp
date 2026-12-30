@@ -1,0 +1,42 @@
+#include <stdint.h>
+extern "C" __attribute__((no_stack_protector)) unsigned long long __thiscall sub_00AFD560(char* a0) {
+    unsigned x1 = (unsigned)a0;
+    __asm__ volatile("" : "+a"(x1) : : "memory");
+    unsigned x2 = *(const volatile unsigned*)(uintptr_t)0x11EB8D0u;
+    __asm__ volatile("" : "+c"(x2) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1) = (unsigned)x2;
+    unsigned x3 = *(const volatile unsigned*)(uintptr_t)0x11EB8D4u;
+    __asm__ volatile("" : "+d"(x3) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 4u) = (unsigned)x3;
+    unsigned x4 = *(const volatile unsigned*)(uintptr_t)0x11EB8D8u;
+    __asm__ volatile("" : "+c"(x4) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 8u) = (unsigned)x4;
+    unsigned x5 = *(const volatile unsigned*)(uintptr_t)0x11EB8DCu;
+    __asm__ volatile("" : "+d"(x5) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0xCu) = (unsigned)x5;
+    unsigned x6 = *(const volatile unsigned*)(uintptr_t)0x11EB8D0u;
+    __asm__ volatile("" : "+c"(x6) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x10u) = (unsigned)x6;
+    unsigned x7 = *(const volatile unsigned*)(uintptr_t)0x11EB8D4u;
+    __asm__ volatile("" : "+d"(x7) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x14u) = (unsigned)x7;
+    unsigned x8 = *(const volatile unsigned*)(uintptr_t)0x11EB8D8u;
+    __asm__ volatile("" : "+c"(x8) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x18u) = (unsigned)x8;
+    unsigned x9 = *(const volatile unsigned*)(uintptr_t)0x11EB8DCu;
+    __asm__ volatile("" : "+d"(x9) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x1Cu) = (unsigned)x9;
+    unsigned x10 = *(const volatile unsigned*)(uintptr_t)0x11EB8D0u;
+    __asm__ volatile("" : "+c"(x10) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x20u) = (unsigned)x10;
+    unsigned x11 = *(const volatile unsigned*)(uintptr_t)0x11EB8D4u;
+    __asm__ volatile("" : "+d"(x11) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x24u) = (unsigned)x11;
+    unsigned x12 = *(const volatile unsigned*)(uintptr_t)0x11EB8D8u;
+    __asm__ volatile("" : "+c"(x12) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x28u) = (unsigned)x12;
+    unsigned x13 = *(const volatile unsigned*)(uintptr_t)0x11EB8DCu;
+    __asm__ volatile("" : "+d"(x13) : : "memory");
+    *(volatile unsigned*)((uintptr_t)x1 + 0x2Cu) = (unsigned)x13;
+    return ((unsigned long long)(unsigned)x13 << 32) | (unsigned)x1;
+}

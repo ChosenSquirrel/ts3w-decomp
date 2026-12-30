@@ -1,0 +1,48 @@
+#include <stdint.h>
+extern "C" __attribute__((target("sse2"), no_stack_protector)) void __thiscall sub_00903760(char* a0) {
+    unsigned r_ecx = (unsigned)a0;
+    unsigned r_edx = 0;
+    unsigned r_eax = 0;
+    float f1 = *(const volatile float*)(uintptr_t)0x11DAFD0u;
+    __asm__ volatile("" : "+x"(f1) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x14u) = f1;
+    float f2 = *(const volatile float*)(uintptr_t)0x11DAFD4u;
+    __asm__ volatile("" : "+x"(f2) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x18u) = f2;
+    float f3 = *(const volatile float*)(uintptr_t)0x11DAFD8u;
+    __asm__ volatile("" : "+x"(f3) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x1Cu) = f3;
+    float f4 = *(const volatile float*)(uintptr_t)0x11DAFDCu;
+    __asm__ volatile("" : "+x"(f4) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x20u) = f4;
+    float f5 = *(const volatile float*)(uintptr_t)0x11DAFE0u;
+    __asm__ volatile("" : "+x"(f5) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x24u) = f5;
+    float f6 = *(const volatile float*)(uintptr_t)0x11DAFE4u;
+    __asm__ volatile("" : "+x"(f6) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x28u) = f6;
+    float f7 = *(const volatile float*)(uintptr_t)0x11DAFE8u;
+    __asm__ volatile("" : "+x"(f7) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x2Cu) = f7;
+    float f8 = *(const volatile float*)(uintptr_t)0x11DAFECu;
+    __asm__ volatile("" : "+x"(f8) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x30u) = f8;
+    float f9 = *(const volatile float*)(uintptr_t)0x11DAFF0u;
+    __asm__ volatile("" : "+x"(f9) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x34u) = f9;
+    float f10 = *(const volatile float*)(uintptr_t)0x107A538u;
+    __asm__ volatile("" : "+x"(f10) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0x10u) = f10;
+    float f11 = *(const volatile float*)(uintptr_t)0x11DAFB0u;
+    __asm__ volatile("" : "+x"(f11) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 4u) = f11;
+    float f12 = *(const volatile float*)(uintptr_t)0x11DAFB4u;
+    __asm__ volatile("" : "+x"(f12) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 8u) = f12;
+    float f13 = *(const volatile float*)(uintptr_t)0x11DAFB8u;
+    __asm__ volatile("" : "+x"(f13) : : "memory");
+    *(volatile float*)((uintptr_t)r_ecx + 0xCu) = f13;
+    *(volatile unsigned short*)((uintptr_t)r_ecx) = 0u;
+    *(volatile unsigned short*)((uintptr_t)r_ecx + 2u) = 0u;
+    return;
+}

@@ -1,0 +1,42 @@
+#include <stdint.h>
+extern "C" __attribute__((no_stack_protector)) unsigned long long __cdecl sub_00AFE000(volatile unsigned a1) {
+    unsigned x1 = a1;
+    __asm__ volatile("" : "+c"(x1) : : "memory");
+    unsigned x2 = (unsigned)x1;
+    __asm__ volatile("" : "+a"(x2) : : "memory");
+    unsigned x3 = (unsigned)(x2) << (0xFu);
+    __asm__ volatile("" : "+a"(x3) : : "memory");
+    unsigned x4 = ~(unsigned)x3;
+    __asm__ volatile("" : "+a"(x4) : : "memory");
+    unsigned x5 = (unsigned)(x1) + ((unsigned)x4);
+    __asm__ volatile("" : "+c"(x5) : : "memory");
+    unsigned x6 = (unsigned)x5;
+    __asm__ volatile("" : "+a"(x6) : : "memory");
+    unsigned x7 = (unsigned)(x6) >> (0xAu);
+    __asm__ volatile("" : "+a"(x7) : : "memory");
+    unsigned x8 = (unsigned)(x7) ^ ((unsigned)x5);
+    __asm__ volatile("" : "+a"(x8) : : "memory");
+    unsigned x9 = (unsigned)((uintptr_t)x8 + ((uintptr_t)x8 * 8u));
+    __asm__ volatile("" : "+c"(x9) : : "memory");
+    unsigned x10 = (unsigned)x9;
+    __asm__ volatile("" : "+d"(x10) : : "memory");
+    unsigned x11 = (unsigned)(x10) >> (6u);
+    __asm__ volatile("" : "+d"(x11) : : "memory");
+    unsigned x12 = (unsigned)(x9) ^ ((unsigned)x11);
+    __asm__ volatile("" : "+c"(x12) : : "memory");
+    unsigned x13 = (unsigned)x12;
+    __asm__ volatile("" : "+a"(x13) : : "memory");
+    unsigned x14 = (unsigned)(x13) << (0xBu);
+    __asm__ volatile("" : "+a"(x14) : : "memory");
+    unsigned x15 = ~(unsigned)x14;
+    __asm__ volatile("" : "+a"(x15) : : "memory");
+    unsigned x16 = (unsigned)(x12) + ((unsigned)x15);
+    __asm__ volatile("" : "+c"(x16) : : "memory");
+    unsigned x17 = (unsigned)x16;
+    __asm__ volatile("" : "+a"(x17) : : "memory");
+    unsigned x18 = (unsigned)(x17) >> (0x10u);
+    __asm__ volatile("" : "+a"(x18) : : "memory");
+    unsigned x19 = (unsigned)(x18) ^ ((unsigned)x16);
+    __asm__ volatile("" : "+a"(x19) : : "memory");
+    return ((unsigned long long)(unsigned)x11 << 32) | (unsigned)x19;
+}
