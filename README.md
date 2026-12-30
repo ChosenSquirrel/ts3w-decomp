@@ -4,8 +4,10 @@
 
 Target binary: `TS3W.exe` (Retail 32-bit x86, MSVC 8.0 / linker 8.0, image base `0x00400000`)
 - **Primary target (pinned):** Steam `1.67.2.024037` (`sha256: 10b2423e2368e161774462b0ef1960231ad0af298d564a7bb6a6e78c5e880609`)
-- **Planned:** EA App / Origin retail build (to be pinned after Steam)
-Companion projects: **s3al (Sims 3 Address Library)**
+- **Live Progress Dashboard (GitHub Pages):** [chosensquirrel.github.io/ts3w-decomp](https://chosensquirrel.github.io/ts3w-decomp/) · [docs/PROGRESS.md](docs/PROGRESS.md)
+- **Automated Agent & Contributor Claims:** See [AGENTS.md](AGENTS.md) (`scripts/claim.py` + automatic overlap bot + byte-exact SHA-256 PR verification in CI)
+
+[Sims 3 Address Library (s3al)](https://github.com/minervamagicka/s3al) by the s3al Contributors provides [cross-version symbol mappings](https://minervamagicka.github.io/s3al/) for Phase 2 reference. The library is released under the [MIT License](https://github.com/minervamagicka/s3al/blob/main/LICENSE).
 
 ## 1. Core Philosophy (The Two-Phase Rule)
 
@@ -62,8 +64,9 @@ ts3w-decomp/
    Override the compiler with `--compiler` or `TS3W_CL` (e.g., `wine cl.exe` or `clang-cl`), or pass a precompiled `--obj build/sub_00401000.obj`.
 4. Watch live decompilation progress (auto-updated whenever `verify_fn.py` hits `MATCH`):
    ```bash
-   python3 scripts/progress.py --serve   # Live browser dashboard + binary address map
-   python3 scripts/progress.py --watch   # Terminal watcher
+   python3 scripts/progress.py --serve       # Live browser dashboard + binary sections map
+   python3 scripts/progress.py --build-site  # Build static GitHub Pages bundle in _site/
+   python3 scripts/progress.py --watch       # Terminal watcher
    ```
 5. Run tooling self-tests:
    ```bash

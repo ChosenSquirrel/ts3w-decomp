@@ -6,7 +6,7 @@ You are performing **Phase 1 byte-exact decompilation** of a single 32-bit x86 f
 
 1. **Byte-Exact Match Only:** Do **not** guess human-readable names, class/struct layouts, enums, or explanatory comments. Keep generic types and raw pointer arithmetic (`int`, `unsigned int`, `uintptr_t`, `*(int*)(this_ptr + 0x14)`).
 2. **One Function, One File:** Edit only `src/<subsystem>/sub_<ADDR>.cpp`. Do not refactor unrelated files or perform Phase 2 cleanup.
-3. **Never Commit Retail Material:** Never copy raw disassembly dumps, binaries, or `work/manifest.json` entries into tracked repository files.
+3. **Never Commit Retail Material or Inline x86 Assembly:** Never copy raw disassembly dumps, binaries, `work/manifest.json` entries, or inline x86 assembly instruction blocks (`__asm__("movl ...")`) into tracked repository files. Write readable C++ (zero `__asm__` preferred; CI rejects any non-empty inline assembly instructions).
 4. **Verify Every Iteration:** Run:
    ```bash
    python3 scripts/verify_fn.py sub_<ADDR> src/<subsystem>/sub_<ADDR>.cpp

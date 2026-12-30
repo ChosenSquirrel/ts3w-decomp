@@ -4,18 +4,32 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import shlex
 import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = ROOT / "work" / "manifest.json"
+DEFAULT_HASHES = ROOT / "docs" / "target_hashes.json"
 DEFAULT_BUILD_DIR = ROOT / "build"
+
+# Raw machine-code directives forbidden in Phase 1/2 C++ sources.
+FORBIDDEN_ASM_RE = re.compile(
+    r"(?i)(?:\.(?:byte|2byte|4byte|8byte|short|word|long|quad|int|ascii|asciz|string|incbin)\b|\b__?emit\b)"
+)
+_CPP_COMMENT_RE = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+_ASM_KEYWORD_RE = re.compile(r"\b(?:__asm__|__asm|_asm|asm)\b")
+_ASM_VOLATILE_RE = re.compile(r"\s*(?:(?:__volatile__|volatile)\s*)?\(")
+_BARRIER_ONLY_RE = re.compile(r"^(?:#\d+)?$")
+FN_FILE_RE = re.compile(r"^sub_[0-9A-Fa-f]{8}\.cpp$")
 
 IMAGE_FILE_MACHINE_I386 = 0x014C
 IMAGE_SCN_CNT_CODE = 0x00000020
@@ -173,12 +187,148 @@ def lookup_function(manifest: dict, fn_id: str) -> tuple[str, dict]:
     raise KeyError(f"Function '{fn_id}' not found in manifest")
 
 
+def check_source_hygiene(cpp_path: Path) -> str | None:
+    """Return an error if a candidate .cpp contains raw machine-code directives or inline x86 asm."""
+    try:
+        text = cpp_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return f"cannot read {cpp_path}: {exc}"
+    hit = FORBIDDEN_ASM_RE.search(text)
+    if hit:
+        return f"forbidden raw machine-code directive '{hit.group(0)}' in {cpp_path}"
+    stripped = _CPP_COMMENT_RE.sub("", text)
+    for m in _ASM_KEYWORD_RE.finditer(stripped):
+        vm = _ASM_VOLATILE_RE.match(stripped, m.end())
+        if not vm:
+            return f"forbidden inline assembly block ('{m.group(0)}') in {cpp_path}"
+        pos = vm.end()
+        lits: list[str] = []
+        while pos < len(stripped):
+            while pos < len(stripped) and stripped[pos].isspace():
+                pos += 1
+            if pos < len(stripped) and stripped[pos] == '"':
+                pos += 1
+                buf: list[str] = []
+                while pos < len(stripped) and stripped[pos] != '"':
+                    if stripped[pos] == "\\" and pos + 1 < len(stripped):
+                        buf.append(stripped[pos : pos + 2])
+                        pos += 2
+                    else:
+                        buf.append(stripped[pos])
+                        pos += 1
+                if pos >= len(stripped):
+                    return f"unterminated inline assembly literal in {cpp_path}"
+                pos += 1
+                lits.append("".join(buf))
+            else:
+                break
+        joined = "".join(lits).strip()
+        if not lits or not _BARRIER_ONLY_RE.fullmatch(joined):
+            preview = joined[:40]
+            return f"forbidden inline x86 assembly ('{preview}') in {cpp_path}; write pure C++ instead"
+    return None
+
+
+def verify_against_hash_entry(
+    key: str,
+    entry: list,
+    actual: bytes,
+    obj_masked: set[int],
+) -> tuple[bool, str]:
+    """Verify compiled COFF code bytes against a zero-knowledge [size, sha256, relocs] receipt."""
+    exp_size, exp_hash, relocs = int(entry[0]), str(entry[1]), [int(r) for r in entry[2]]
+    if len(actual) != exp_size:
+        return False, f"MISMATCH {key}: expected {exp_size} bytes, got {len(actual)} bytes"
+    allowed = {i for s in relocs for i in range(s, min(exp_size, s + 4))}
+    if len(allowed) >= exp_size:
+        return False, f"ERROR {key}: receipt has no unmasked bytes"
+    extra_relocs = obj_masked - allowed
+    if extra_relocs:
+        return (
+            False,
+            f"REJECTED {key}: unexpected COFF relocation at non-relocatable byte offset(s) {sorted(extra_relocs)[:8]}",
+        )
+    buf = bytearray(actual)
+    for i in allowed:
+        buf[i] = 0
+    got_hash = hashlib.sha256(buf).hexdigest()
+    if got_hash != exp_hash:
+        return False, f"MISMATCH {key}: {exp_size} bytes compiled, masked SHA-256 mismatch ({got_hash[:12]} != {exp_hash[:12]})"
+    return True, f"MATCH {key} ({exp_size} bytes, {len(obj_masked)} reloc bytes verified via SHA-256)"
+
+
+def verify_files_with_hashes(
+    files: list[Path],
+    hashes_path: Path,
+    compiler: str,
+    extra_flags: list[str],
+) -> int:
+    """Batch-verify candidate .cpp files against docs/target_hashes.json (for public CI)."""
+    if not hashes_path.is_file():
+        print(f"[verify] ERROR: Missing target hashes file {hashes_path}", file=sys.stderr)
+        return 1
+    receipts = json.loads(hashes_path.read_text(encoding="utf-8")).get("functions", {})
+    if not files:
+        print("[verify] No candidate .cpp files to verify.")
+        return 0
+
+    passed = 0
+    failed = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        for src in files:
+            if not FN_FILE_RE.match(src.name):
+                print(f"[verify] FAIL {src}: filename must match sub_XXXXXXXX.cpp", file=sys.stderr)
+                failed += 1
+                continue
+            key = "sub_" + src.stem[4:].upper()
+            if key not in receipts:
+                print(f"[verify] FAIL {src}: {key} not found in {hashes_path.name}", file=sys.stderr)
+                failed += 1
+                continue
+            hygiene_err = check_source_hygiene(src)
+            if hygiene_err:
+                print(f"[verify] FAIL {src}: {hygiene_err}", file=sys.stderr)
+                failed += 1
+                continue
+            obj_path = tmp_dir / f"{key}.obj"
+            try:
+                compile_candidate(src, obj_path, compiler, extra_flags)
+                actual, obj_masked = extract_coff_code_section(obj_path.read_bytes())
+            except (FileNotFoundError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+                print(f"[verify] FAIL {src}: compile/COFF error: {exc}", file=sys.stderr)
+                failed += 1
+                continue
+            ok, msg = verify_against_hash_entry(key, receipts[key], actual, obj_masked)
+            print(f"[verify] {msg}", file=sys.stdout if ok else sys.stderr)
+            if ok:
+                passed += 1
+            else:
+                failed += 1
+
+    print(f"[verify] Batch summary: {passed}/{passed + failed} verified byte-exact ({failed} failed)")
+    return 0 if failed == 0 else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("function", help="Function key (e.g. sub_00401000 or 0x00401000)")
+    parser.add_argument("function", nargs="?", help="Function key (e.g. sub_00401000 or 0x00401000)")
     parser.add_argument("source", nargs="?", type=Path, help="Candidate .cpp file to compile")
     parser.add_argument("--obj", type=Path, help="Compare a precompiled COFF .obj directly")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument(
+        "--hashes",
+        type=Path,
+        default=None,
+        help="Verify via non-reversible SHA-256 receipts (e.g. docs/target_hashes.json) without manifest.json",
+    )
+    parser.add_argument(
+        "--verify-files",
+        nargs="+",
+        type=Path,
+        metavar="CPP",
+        help="Batch-verify one or more src/.../sub_XXXXXXXX.cpp files against --hashes",
+    )
     parser.add_argument(
         "--compiler",
         default=default_compiler(),
@@ -203,8 +353,46 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    if args.verify_files:
+        hashes_path = args.hashes or DEFAULT_HASHES
+        return verify_files_with_hashes(args.verify_files, hashes_path, args.compiler, shlex.split(args.flags))
+
+    if not args.function:
+        parser.error("Provide a function key (or use --verify-files)")
     if not args.obj and not args.source:
         parser.error("Provide either a candidate .cpp source file or --obj <file.obj>")
+
+    if args.hashes is not None:
+        if not args.hashes.is_file():
+            print(f"[verify] ERROR: Missing target hashes file {args.hashes}", file=sys.stderr)
+            return 1
+        receipts = json.loads(args.hashes.read_text(encoding="utf-8"))
+        try:
+            key, entry = lookup_function(receipts, args.function)
+        except KeyError as exc:
+            print(f"[verify] ERROR: {exc}", file=sys.stderr)
+            return 1
+        obj_path = args.obj
+        if obj_path is None:
+            assert args.source is not None
+            hygiene_err = check_source_hygiene(args.source)
+            if hygiene_err:
+                print(f"[verify] ERROR: {hygiene_err}", file=sys.stderr)
+                return 1
+            obj_path = DEFAULT_BUILD_DIR / f"{key}.obj"
+            try:
+                compile_candidate(args.source, obj_path, args.compiler, shlex.split(args.flags))
+            except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+                print(f"[verify] ERROR: Compilation failed: {exc}", file=sys.stderr)
+                return 1
+        try:
+            actual, obj_masked = extract_coff_code_section(obj_path.read_bytes())
+        except (OSError, ValueError) as exc:
+            print(f"[verify] ERROR: Failed reading {obj_path}: {exc}", file=sys.stderr)
+            return 1
+        ok, msg = verify_against_hash_entry(key, entry, actual, obj_masked)
+        print(msg, file=sys.stdout if ok else sys.stderr)
+        return 0 if ok else 1
 
     if not args.manifest.is_file():
         print(

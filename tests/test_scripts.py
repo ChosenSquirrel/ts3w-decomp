@@ -13,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import claim as claim_mod  # noqa: E402
+import export_hashes  # noqa: E402
 import progress as progress_mod  # noqa: E402
 import setup as setup_mod  # noqa: E402
 import verify_fn  # noqa: E402
@@ -114,6 +116,34 @@ class TestTooling(unittest.TestCase):
             self.assertEqual(saved["functions"]["sub_00401000"]["status"], "MATCH")
             self.assertEqual(saved["functions"]["sub_00401000"]["size"], len(target))
 
+    def test_invalid_relocations(self) -> None:
+        obj = make_minimal_coff_obj(b"abcd", [(0, 6)])
+        overflow = bytearray(obj)
+        struct.pack_into("<H", overflow, 52, 0xFFFF)
+        struct.pack_into("<I", overflow, 56, 0x01000020)
+        for invalid in (
+            make_minimal_coff_obj(b"abcd", [(1, 6)]),
+            make_minimal_coff_obj(b"abcd", [(0, 99)]),
+            obj[:44] + bytes(4) + obj[48:],
+            obj[:-1], overflow, overflow[:-9],
+        ):
+            with self.subTest(obj=invalid), self.assertRaises(ValueError):
+                verify_fn.extract_coff_code_section(invalid)
+
+    def test_unverifiable_candidates_leave_ledger_untouched(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            obj, manifest, ledger = (Path(tmp) / name for name in ("a.obj", "manifest", "ledger"))
+            obj.write_bytes(make_minimal_coff_obj(b"abcde", [(1, 6)]))
+            for mask in ("00ffffffff", "ff", "01ffffffff", "zz"):
+                entry = {"bytes": b"abcde".hex(), "mask": mask}
+                manifest.write_text(json.dumps({"functions": {"sub_00401000": entry}}))
+                with self.subTest(mask=mask):
+                    self.assertEqual(verify_fn.main([
+                        "sub_00401000", "--obj", str(obj), "--manifest", str(manifest),
+                        "--progress", str(ledger),
+                    ]), 1)
+                    self.assertFalse(ledger.exists())
+
     def test_progress_stats_and_markdown(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -142,12 +172,193 @@ class TestTooling(unittest.TestCase):
             payload = progress_mod.build_api_payload(data, num_buckets=16)
             self.assertEqual(len(payload["buckets"]), 16)
             self.assertEqual(sum(b["matched"] for b in payload["buckets"]), 1)
+            self.assertEqual(len(payload["sections"]), len(progress_mod.SECTIONS))
+            low_sec = next(s for s in payload["sections"] if s["slug"] == "low_engine")
+            self.assertEqual(low_sec["matched_fns"], 1)
+            self.assertEqual(low_sec["matched_bytes"], 25)
+            self.assertEqual(len(payload["timeline"]["points"]), 1)
+            self.assertIn("## Binary Sections", md_text)
+
+            site_dir = tmp_path / "site"
+            progress_mod.build_site(p_json, site_dir)
+            self.assertTrue((site_dir / "index.html").is_file())
+            self.assertTrue((site_dir / ".nojekyll").is_file())
+            site_data = json.loads((site_dir / "progress-data.json").read_text(encoding="utf-8"))
+            self.assertEqual(site_data["matched_fns"], 1)
+            self.assertEqual(site_data["functions_list"][0]["section"], "low_engine")
+
+    def test_sync_manifest_records_section_totals(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            manifest_path = tmp_path / "manifest.json"
+            p_json = tmp_path / "progress.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "functions": {
+                            "sub_00401000": {"address": "0x00401000", "size": 20},
+                            "sub_00E44100": {"address": "0x00E44100", "size": 80},
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            data = progress_mod.sync_manifest_totals(manifest_path, p_json)
+            self.assertEqual(data["total_functions"], 2)
+            self.assertEqual(data["total_bytes"], 100)
+            self.assertEqual(data["sections"]["low_engine"]["total_functions"], 1)
+            self.assertEqual(data["sections"]["mono_vm"]["total_bytes"], 80)
+            self.assertEqual(data["size_totals"]["small"]["total_functions"], 1)
+            self.assertEqual(data["size_totals"]["medium"]["total_functions"], 1)
 
     def test_diff_detects_real_mismatch(self) -> None:
         target = bytes.fromhex("558bec5dc3")
         actual = bytes.fromhex("558bec90c3")
         diffs = verify_fn.diff_masked_bytes(target, b"\xff" * len(target), actual, set())
         self.assertEqual(diffs, [(3, 0x5D, 0x90)])
+
+    def test_zero_knowledge_target_hashes_and_reloc_cheat_guard(self) -> None:
+        # Target: call <rel32>; ret -> e8 11 22 33 44 c3
+        target = bytes.fromhex("e811223344c3")
+        manifest = {
+            "program": "TS3W.exe",
+            "functions": {
+                "sub_00401000": {
+                    "address": "0x00401000",
+                    "size": len(target),
+                    "bytes": target.hex(),
+                    "mask": "ff" * len(target),
+                }
+            },
+        }
+        receipts = export_hashes.build_target_hashes(manifest)
+        entry = receipts["functions"]["sub_00401000"]
+        self.assertEqual(entry[0], len(target))
+        self.assertEqual(entry[2], [1])  # rel32 at offset 1..4
+
+        # Valid compiled obj with REL32 relocation at offset 1 passes
+        ok, _ = verify_fn.verify_against_hash_entry("sub_00401000", entry, bytes.fromhex("e800000000c3"), {1, 2, 3, 4})
+        self.assertTrue(ok)
+
+        # Tampered obj trying to mask opcode byte 0 with a fake relocation is REJECTED
+        ok_cheat, msg = verify_fn.verify_against_hash_entry("sub_00401000", entry, bytes.fromhex("0000000000c3"), {0, 1, 2, 3})
+        self.assertFalse(ok_cheat)
+        self.assertIn("REJECTED", msg)
+
+        # Forbidden raw machine-code directive and inline x86 assembly check
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_cpp = Path(tmp) / "sub_00401000.cpp"
+            bad_cpp.write_text('void f() { __asm__(".byte 0xc3"); }\n', encoding="utf-8")
+            self.assertIsNotNone(verify_fn.check_source_hygiene(bad_cpp))
+            bad_x86 = Path(tmp) / "sub_00401001.cpp"
+            bad_x86.write_text('void f() { __asm__ volatile("movl %ecx, %eax"); }\n', encoding="utf-8")
+            self.assertIsNotNone(verify_fn.check_source_hygiene(bad_x86))
+            bad_msvc = Path(tmp) / "sub_00401002.cpp"
+            bad_msvc.write_text("void f() { __asm { nop } }\n", encoding="utf-8")
+            self.assertIsNotNone(verify_fn.check_source_hygiene(bad_msvc))
+            good_cpp = Path(tmp) / "sub_00401004.cpp"
+            good_cpp.write_text('void f(int x) { __asm__("" : "+a"(x)); }\n', encoding="utf-8")
+            self.assertIsNone(verify_fn.check_source_hygiene(good_cpp))
+            good_tag = Path(tmp) / "sub_00401008.cpp"
+            good_tag.write_text('void f() { __asm__ volatile("#1"); }\n', encoding="utf-8")
+            self.assertIsNone(verify_fn.check_source_hygiene(good_tag))
+            good_pure = Path(tmp) / "sub_0040100C.cpp"
+            good_pure.write_text("int f(int x) { return x + 1; }\n", encoding="utf-8")
+            self.assertIsNone(verify_fn.check_source_hygiene(good_pure))
+
+    def test_claim_picker_skips_matched_and_claimed_and_sync_src(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            hashes_path = tmp_path / "target_hashes.json"
+            p_json = tmp_path / "progress.json"
+            p_md = tmp_path / "PROGRESS.md"
+            src_dir = tmp_path / "src"
+            (src_dir / "utfwin_ui").mkdir(parents=True)
+            hashes_path.write_text(
+                json.dumps(
+                    {
+                        "functions": {
+                            "sub_00501000": [16, "a" * 64, []],
+                            "sub_00501020": [24, "b" * 64, []],
+                            "sub_00501040": [32, "c" * 64, []],
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            p_json.write_text(
+                json.dumps(
+                    {
+                        "target": "test",
+                        "total_functions": 3,
+                        "total_bytes": 72,
+                        "functions": {"sub_00501000": {"address": "0x00501000", "size": 16, "status": "MATCH"}},
+                    }
+                ),
+                encoding="utf-8",
+            )
+            # Claim blocks sub_00501020 -> picker must return only sub_00501040
+            claims = [{"section": "utfwin_ui", "start": 0x00501010, "end": 0x00501030}]
+            chunk = claim_mod.pick_next_chunk("utfwin_ui", count=10, hashes_path=hashes_path, progress_path=p_json, claims=claims)
+            self.assertEqual([f["key"] for f in chunk["functions"]], ["sub_00501040"])
+            self.assertEqual(claim_mod.parse_claim_title(chunk["title"]), ("utfwin_ui", 0x00501040, 0x00501040))
+
+            # Syncing newly merged src/utfwin_ui/sub_00501040.cpp updates progress.json automatically
+            (src_dir / "utfwin_ui" / "sub_00501040.cpp").write_text("void sub_00501040() {}\n", encoding="utf-8")
+            updated, changed = progress_mod.sync_from_src(src_dir, hashes_path, p_json, p_md)
+            self.assertEqual(changed, 1)
+            self.assertIn("sub_00501040", updated["functions"])
+            self.assertEqual(updated["functions"]["sub_00501040"]["size"], 32)
+
+    def test_pure_cpp_vs_barrier_classification_prune_and_claim(self) -> None:
+        self.assertEqual(progress_mod.classify_cpp_source("int f(int x) { return x + 1; }\n"), "pure_cpp")
+        self.assertEqual(progress_mod.classify_cpp_source("// no __asm__ here\nint f() { return 0; }\n"), "pure_cpp")
+        self.assertEqual(progress_mod.classify_cpp_source('void f(int x) { __asm__ volatile("" : "+a"(x)); }\n'), "barrier_cpp")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            hashes_path = tmp_path / "target_hashes.json"
+            p_json = tmp_path / "progress.json"
+            p_md = tmp_path / "PROGRESS.md"
+            src_dir = tmp_path / "src"
+            (src_dir / "utfwin_ui").mkdir(parents=True)
+            hashes_path.write_text(
+                json.dumps(
+                    {
+                        "functions": {
+                            "sub_00501000": [10, "a" * 64, []],
+                            "sub_00501020": [30, "b" * 64, []],
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            p_json.write_text(
+                json.dumps({"target": "test", "total_functions": 2, "total_bytes": 40, "functions": {}}),
+                encoding="utf-8",
+            )
+            f1 = src_dir / "utfwin_ui" / "sub_00501000.cpp"
+            f2 = src_dir / "utfwin_ui" / "sub_00501020.cpp"
+            f1.write_text("int sub_00501000() { return 1; }\n", encoding="utf-8")
+            f2.write_text('void sub_00501020(int x) { __asm__("" : "+a"(x)); }\n', encoding="utf-8")
+
+            data, changed = progress_mod.sync_from_src(src_dir, hashes_path, p_json, p_md)
+            self.assertEqual(changed, 2)
+            stats = progress_mod.compute_stats(data)
+            self.assertEqual(stats["pure_fns"], 1)
+            self.assertEqual(stats["pure_bytes"], 10)
+            self.assertEqual(stats["asm_fns"], 1)
+            self.assertEqual(stats["asm_bytes"], 30)
+            self.assertAlmostEqual(stats["pure_fn_pct"], 50.0)
+            self.assertAlmostEqual(stats["pure_byte_pct"], 25.0)
+            # Claim picker must still offer barrier_cpp functions for lifting to pure C++
+            chunk = claim_mod.pick_next_chunk("utfwin_ui", count=10, hashes_path=hashes_path, progress_path=p_json, claims=[])
+            self.assertEqual([f["key"] for f in chunk["functions"]], ["sub_00501020"])
+            # Deleting a file prunes it from progress.json on sync_from_src
+            f2.unlink()
+            data2, changed2 = progress_mod.sync_from_src(src_dir, hashes_path, p_json, p_md)
+            self.assertEqual(changed2, 1)
+            self.assertNotIn("sub_00501020", data2["functions"])
 
 
 if __name__ == "__main__":

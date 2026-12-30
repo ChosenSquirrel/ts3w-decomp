@@ -1,0 +1,51 @@
+name: Verify Decomp PR (Byte-Exact SHA-256)
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-matches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed files and enforce Phase 1 PR boundaries
+        id: changes
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" > changed_am.txt
+          git diff --name-only "origin/${BASE_REF}...HEAD" > changed_all.txt
+
+          grep -E '^src/.*\.cpp$' changed_am.txt > changed_cpp.txt || true
+          cpp_count=$(wc -l < changed_cpp.txt | tr -d ' ')
+          echo "cpp_count=${cpp_count}" >> "$GITHUB_OUTPUT"
+          echo "Found ${cpp_count} added/modified candidate .cpp file(s)."
+
+          if [ "${cpp_count}" -gt 0 ]; then
+            if grep -Eq '^docs/(progress\.json|PROGRESS\.md|target_hashes\.json)$' changed_all.txt; then
+              echo "::error::PRs adding/editing src/**/*.cpp must not edit docs/progress.json, docs/PROGRESS.md, or docs/target_hashes.json. CI updates progress and GitHub Pages automatically on merge to avoid merge conflicts."
+              exit 1
+            fi
+          fi
+
+      - name: Install clang-cl and 32-bit MinGW assembler
+        if: steps.changes.outputs.cpp_count != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang binutils-mingw-w64-i686
+
+      - name: Cryptographically verify byte-exact matches against docs/target_hashes.json
+        if: steps.changes.outputs.cpp_count != '0'
+        run: |
+          mapfile -t files < changed_cpp.txt
+          python3 scripts/verify_fn.py \
+            --hashes docs/target_hashes.json \
+            --compiler "python3 scripts/compile_msvc_compat.py" \
+            --verify-files "${files[@]}"

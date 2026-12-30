@@ -19,7 +19,7 @@ MANIFEST_PATH = WORK_DIR / "manifest.json"
 GHIDRA_PROJECT_DIR = WORK_DIR / "ghidra"
 GHIDRA_PROJECT_NAME = "ts3w"
 
-# Verified retail TS3W.exe SHA-256 digests (Steam 1.67 pinned; EA App/Origin TBD).
+# Verified retail TS3W.exe SHA-256 digests (Steam 1.67 pinned).
 KNOWN_RETAIL_SHA256: dict[str, str] = {
     "10b2423e2368e161774462b0ef1960231ad0af298d564a7bb6a6e78c5e880609": "Steam 1.67.2.024037 (MSVC 8.0)",
 }

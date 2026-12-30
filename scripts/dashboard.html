@@ -3,256 +3,1129 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>TS3W.exe Decompilation Progress</title>
+<title>TS3W.exe Decompilation Progress — The Sims 3</title>
+<meta name="description" content="Byte-exact decompilation progress tracker and binary section breakdown for The Sims 3 (TS3W.exe, Steam 1.67.2.024037)." />
 <style>
   :root {
     --bg: #0b0f14;
+    --bg-alt: #0e141c;
     --panel: #121821;
+    --panel-hover: #17202c;
     --border: #223042;
+    --border-hi: #354c68;
     --text: #e6edf3;
     --muted: #8b9bb0;
     --match: #22c55e;
+    --match-dim: rgba(34, 197, 94, 0.16);
     --clean: #38bdf8;
+    --clean-dim: rgba(56, 189, 248, 0.16);
     --amber: #f59e0b;
+    --purple: #a78bfa;
     --empty: #1b2431;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    padding: 24px;
-    background: var(--bg);
+    padding: 0 20px 48px;
+    background: radial-gradient(1200px 600px at 15% -10%, #132232 0%, var(--bg) 55%);
     color: var(--text);
     font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   }
-  .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
-  header {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 14px;
+  a { color: var(--clean); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 18px; }
+
+  /* Sticky top bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    margin: 0 -20px; padding: 12px 20px;
+    background: rgba(11, 15, 20, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
-  h1 { margin: 0; font-size: 22px; letter-spacing: 0.3px; }
-  .sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .live {
-    display: inline-flex; align-items: center; gap: 8px;
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .plumbob {
+    width: 16px; height: 22px; flex-shrink: 0;
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 60%, #15803d 100%);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+  }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; }
+  .nav a { color: var(--muted); font-weight: 500; }
+  .nav a:hover { color: var(--text); text-decoration: none; }
+  .nav .ext { color: var(--clean); }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
     background: #102418; border: 1px solid #1f5132; color: #86efac;
-    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
   }
-  .dot {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--match);
-    box-shadow: 0 0 8px var(--match); animation: pulse 1.8s infinite;
-  }
+  .pill.static { background: #102232; border-color: #1e4b6e; color: #7dd3fc; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--match); }
+  .pill.live .dot { box-shadow: 0 0 8px var(--match); animation: pulse 1.8s infinite; }
+  .pill.static .dot { background: var(--clean); }
   @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+  /* Hero / target banner */
+  .banner {
+    background: linear-gradient(180deg, #141d29 0%, var(--panel) 100%);
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .meta-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .tag {
+    font-size: 12px; color: var(--muted);
+    background: var(--bg-alt); border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 6px;
+  }
+  .disclaimer {
+    max-width: 440px; font-size: 12px; color: var(--muted);
+    border-left: 2px solid var(--border-hi); padding-left: 12px;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .card, .panel {
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 10px; padding: 16px;
+    border-radius: 12px; padding: 16px 18px;
   }
-  .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
-  .big { font-size: 28px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .card.primary { border-color: #1f5132; background: linear-gradient(180deg, #112219 0%, var(--panel) 100%); }
+  .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px; font-weight: 600; }
+  .big { font-size: 30px; font-weight: 700; margin: 4px 0 2px; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .sub { color: var(--muted); font-size: 12.5px; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  .panel-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .panel h2 { margin: 0; font-size: 15.5px; letter-spacing: 0.15px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+  /* Progress bars */
   .bar-row { margin-top: 12px; }
-  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .bar-row:first-of-type { margin-top: 4px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; gap: 10px; }
   .track {
     height: 16px; background: var(--empty); border-radius: 8px; overflow: hidden;
     border: 1px solid var(--border); display: flex;
   }
+  .track.mini { height: 8px; border-radius: 4px; min-width: 90px; }
   .fill-clean { background: var(--clean); transition: width 0.35s ease; }
   .fill-match { background: var(--match); transition: width 0.35s ease; }
-  .panel h2 { margin: 0 0 10px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
-  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); font-weight: 400; }
-  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .fill-asm { background: rgba(167, 139, 250, 0.35); transition: width 0.35s ease; }
+
+  .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px; }
+  .phase {
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+  }
+  .phase.active { border-color: #1f5132; }
+  .phase-title { font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+  .phase-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  /* Sections table */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn-group {
+    display: inline-flex; background: var(--bg-alt); border: 1px solid var(--border);
+    border-radius: 7px; overflow: hidden;
+  }
+  .btn {
+    background: transparent; color: var(--muted); border: 0; padding: 5px 10px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { color: var(--text); }
+  .btn.active { background: #1e2d3f; color: var(--text); }
+  .btn-outline {
+    background: var(--bg-alt); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-outline:hover { border-color: var(--border-hi); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.sec-row { cursor: pointer; transition: background 0.12s ease; }
+  tr.sec-row:hover { background: var(--panel-hover); }
+  tr.sec-row.selected { background: rgba(56, 189, 248, 0.10); outline: 1px solid rgba(56, 189, 248, 0.35); }
+  .sec-name { font-weight: 600; color: var(--text); }
+  .sec-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; max-width: 360px; }
+  .bar-cell { min-width: 145px; }
+  .bar-cell-meta { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; gap: 8px; }
+
+  /* Two-column mid grid */
+  .grid-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
+  @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  /* Chart */
+  .chart-box { position: relative; width: 100%; height: 240px; }
+  .chart-box svg { width: 100%; height: 100%; display: block; }
+  .chart-tip {
+    position: absolute; pointer-events: none; display: none;
+    background: #0b1118; border: 1px solid var(--border-hi); border-radius: 7px;
+    padding: 7px 10px; font-size: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    white-space: nowrap; z-index: 5;
+  }
+
+  /* Size breakdown */
+  .size-rows { display: grid; gap: 11px; margin-top: 6px; }
+  .size-row-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; gap: 8px; }
+
+  /* Heatmap + section strip */
+  .sec-strip {
+    display: flex; width: 100%; height: 22px; border-radius: 6px; overflow: hidden;
+    border: 1px solid var(--border); margin-bottom: 8px; background: var(--bg-alt);
+  }
+  .sec-seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 600; color: #cbd5e1;
+    border-right: 1px solid rgba(11, 15, 20, 0.8);
+    overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 4px;
+    cursor: pointer; transition: filter 0.12s ease;
+  }
+  .sec-seg:last-child { border-right: 0; }
+  .sec-seg:hover { filter: brightness(1.3); }
+  .sec-seg.selected { outline: 2px solid var(--clean); outline-offset: -2px; color: #fff; }
   .heatmap {
     display: grid; grid-template-columns: repeat(64, minmax(0, 1fr)); gap: 2px;
     background: #0d1219; padding: 8px; border-radius: 8px; border: 1px solid var(--border);
   }
   .cell {
-    aspect-ratio: 1 / 1; border-radius: 2px; background: var(--empty);
-    transition: transform 0.1s ease, background 0.3s ease;
+    aspect-ratio: 1 / 1; border-radius: 2px; background: var(--empty); cursor: pointer;
+    transition: transform 0.1s ease, background 0.25s ease;
   }
-  .cell:hover { transform: scale(1.6); z-index: 2; outline: 1px solid #fff; }
-  .split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; }
-  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
-  th { color: var(--muted); font-weight: 600; font-size: 12px; }
-  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cell:hover { transform: scale(1.65); z-index: 3; outline: 1px solid #fff; }
+  .cell.dim { opacity: 0.28; }
+
+  /* Filters & badges */
+  .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .search, select.search {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 6px 10px; font-size: 12.5px;
+  }
+  .search { width: 230px; }
+  select.search { width: auto; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #bae6fd; border-radius: 999px; padding: 3px 10px; font-size: 12px;
+  }
+  .chip button {
+    background: none; border: 0; color: inherit; cursor: pointer; font-weight: 700; padding: 0 2px;
+  }
   .badge {
     display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
   }
   .badge.MATCH { background: #102a1a; color: #4ade80; border: 1px solid #1f5c35; }
   .badge.CLEAN { background: #0d2536; color: #38bdf8; border: 1px solid #1a4f73; }
-  .search {
-    background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    border-radius: 6px; padding: 5px 10px; font-size: 13px; width: 220px;
+  .badge.PURE { background: #102a1a; color: #4ade80; border: 1px solid #1f5c35; }
+  .badge.ASM { background: #1e1936; color: #c4b5fd; border: 1px solid #4c3a8a; }
+  .sec-pill {
+    display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 11.5px;
+    background: var(--bg-alt); border: 1px solid var(--border); color: var(--muted);
   }
-  .empty-note { color: var(--muted); padding: 18px 0; text-align: center; }
+  .claim-btn {
+    background: #102a1a; color: #86efac; border: 1px solid #1f5c35;
+    border-radius: 6px; padding: 3px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    white-space: nowrap;
+  }
+  .claim-btn:hover { background: #163b24; border-color: #22c55e; color: #fff; }
+  .claim-badge {
+    display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    background: rgba(245, 158, 11, 0.14); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35);
+    margin-right: 6px; white-space: nowrap;
+  }
+  .claims-box {
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+    display: grid; gap: 8px;
+  }
+  .claim-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .claim-drawer {
+    margin-top: 12px; background: #0e1925; border: 1px solid #1e4b6e; border-radius: 10px;
+    padding: 12px 14px; display: none; gap: 10px;
+  }
+  .claim-drawer.open { display: grid; }
+  .cmd-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px;
+  }
+  .empty-note { color: var(--muted); padding: 20px 0; text-align: center; }
+  .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+
+  footer {
+    margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 12px; color: var(--muted);
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>TS3W.exe Byte-Exact Decompilation</h1>
-      <div class="sub" id="targetLine">Loading progress...</div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="plumbob" aria-hidden="true"></div>
+      <h1>TS3W.exe Decompilation</h1>
+      <span class="pill static" id="modePill"><span class="dot"></span><span id="liveStatus">Loading...</span></span>
     </div>
-    <div class="live"><span class="dot"></span><span id="liveStatus">LIVE · polling 3s</span></div>
-  </header>
+    <nav class="nav">
+      <a href="#overview">Overview</a>
+      <a href="#sections">Sections</a>
+      <a href="#burndown">Burndown</a>
+      <a href="#heatmap-sec">Address Map</a>
+      <a href="#functions">Functions</a>
+      <a class="ext" href="https://github.com/ChosenSquirrel/ts3w-decomp" target="_blank" rel="noopener">GitHub</a>
+      <a class="ext" href="https://github.com/ChosenSquirrel/ts3w-decomp/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a>
+      <a class="ext" href="https://github.com/ChosenSquirrel/ts3w-decomp/blob/main/docs/PROGRESS.md" target="_blank" rel="noopener">PROGRESS.md</a>
+      <a class="ext" href="https://minervamagicka.github.io/s3al/" target="_blank" rel="noopener">s3al</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap" style="margin-top: 18px;">
+
+  <section class="banner" id="overview">
+    <div>
+      <div class="sub" id="targetLine">Target: Steam 1.67.2.024037 · Loading progress...</div>
+      <div class="meta-tags">
+        <span class="tag mono">TS3W.exe · x86 32-bit</span>
+        <span class="tag mono">MSVC 8.0 / Linker 8.0</span>
+        <span class="tag mono">ImageBase 0x00400000</span>
+        <span class="tag mono" id="addrTag">0x00401000 – 0x00F908F0</span>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <strong>Source &amp; metadata only (BYO-Binary):</strong> This site and repository contain no retail executables, assets, or raw disassembly. Contributors supply their own legally owned copy of <em>The Sims 3</em>.
+    </div>
+  </section>
 
   <section class="cards">
-    <div class="card">
-      <div class="label">Code Bytes Matched</div>
-      <div class="big mono" id="bytePct">0.000%</div>
+    <div class="card primary">
+      <div class="label">Pure C++ Bytes (Zero __asm__)</div>
+      <div class="big mono" style="color:var(--match)" id="bytePct">0.000%</div>
       <div class="sub mono" id="byteCount">0 / 0 B</div>
     </div>
     <div class="card">
-      <div class="label">Functions Matched</div>
-      <div class="big mono" id="fnPct">0.000%</div>
+      <div class="label">Pure C++ Functions (Zero __asm__)</div>
+      <div class="big mono" style="color:var(--match)" id="fnPct">0.000%</div>
       <div class="sub mono" id="fnCount">0 / 0 funcs</div>
     </div>
     <div class="card">
-      <div class="label">Phase 2 Clean</div>
-      <div class="big mono" style="color:var(--clean)" id="cleanCount">0</div>
-      <div class="sub" id="phase1Count">0 Phase 1 locked</div>
+      <div class="label">Barrier C++ (Empty Reg-Pins)</div>
+      <div class="big mono" style="color:var(--purple)" id="asmCount">0</div>
+      <div class="sub mono" id="asmSub">0 B C++ w/ empty barriers (zero x86 asm)</div>
     </div>
     <div class="card">
-      <div class="label">Velocity (Last Hour)</div>
-      <div class="big mono" style="color:var(--amber)" id="velFns">0/hr</div>
-      <div class="sub mono" id="velBytes">0 B/hr</div>
+      <div class="label">Phase 2 Cleaned &amp; Avg Pure Size</div>
+      <div class="big mono" style="color:var(--clean)" id="cleanCount">0</div>
+      <div class="sub mono" id="avgSizeLine">avg 0 B · 0/11 sections</div>
     </div>
   </section>
 
   <section class="panel">
-    <h2>Overall Completion</h2>
+    <div class="panel-head">
+      <h2>Overall Completion <span class="sub">(headline = pure C++ with zero <span class="mono">__asm__</span>)</span></h2>
+      <span class="legend">
+        <span><i class="swatch" style="background:var(--clean)"></i>Phase 2 CLEAN</span>
+        <span><i class="swatch" style="background:var(--match)"></i>Pure C++ (zero __asm__)</span>
+        <span><i class="swatch" style="background:rgba(167,139,250,0.45)"></i>Barrier C++ (empty pins only)</span>
+        <span><i class="swatch" style="background:var(--empty)"></i>Unmatched</span>
+      </span>
+    </div>
     <div class="bar-row">
-      <div class="bar-head"><span>Code Bytes</span><span class="mono" id="barByteLabel">0.000%</span></div>
+      <div class="bar-head"><span><strong>Code Bytes</strong> <span class="sub">(pure C++ primary · purple = barrier C++)</span></span><span class="mono" id="barByteLabel">0.000%</span></div>
       <div class="track">
         <div class="fill-clean" id="barByteClean" style="width:0%"></div>
         <div class="fill-match" id="barByteMatch" style="width:0%"></div>
+        <div class="fill-asm" id="barByteAsm" style="width:0%"></div>
       </div>
     </div>
     <div class="bar-row">
-      <div class="bar-head"><span>Functions</span><span class="mono" id="barFnLabel">0.000%</span></div>
+      <div class="bar-head"><span><strong>Functions</strong> <span class="sub">(pure C++ subroutine count)</span></span><span class="mono" id="barFnLabel">0.000%</span></div>
       <div class="track">
         <div class="fill-clean" id="barFnClean" style="width:0%"></div>
         <div class="fill-match" id="barFnMatch" style="width:0%"></div>
+        <div class="fill-asm" id="barFnAsm" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-title"><span>Phase 1a · Barrier C++</span><span class="mono" style="color:var(--purple)" id="p0Pct">0.00%</span></div>
+        <div class="phase-desc">Byte-exact C++ with empty compiler-barrier pins only (zero x86 asm instructions).</div>
+      </div>
+      <div class="phase active">
+        <div class="phase-title"><span>Phase 1b · Pure C++ (Zero __asm__)</span><span class="mono" style="color:var(--match)" id="p1Pct">0.00%</span></div>
+        <div class="phase-desc">Readable byte-exact C++ with zero inline assembly or register-pin barriers.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-title"><span>Phase 2 · Cleanup &amp; Naming</span><span class="mono" style="color:var(--clean)" id="p2Pct">0.00%</span></div>
+        <div class="phase-desc">Recover structs, rename symbols, cross-link with s3al while preserving byte match.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-title"><span>Phase 3 · Linkable Binary</span><span class="mono" style="color:var(--muted)">Planned</span></div>
+        <div class="phase-desc">Assemble pure C++ translation units into a linkable, verifiable executable.</div>
       </div>
     </div>
   </section>
 
-  <section class="panel">
-    <h2>
-      <span>Binary Address Map <span class="sub mono" id="addrRange"></span></span>
+  <section class="panel" id="sections">
+    <div class="panel-head">
+      <div>
+        <h2>Binary Sections Breakdown <span class="sub">(click any section to filter functions)</span></h2>
+      </div>
+      <div class="controls">
+        <span class="sub">Sort:</span>
+        <div class="btn-group" id="secSortGroup">
+          <button class="btn active" data-sort="address">Address</button>
+          <button class="btn" data-sort="byte_pct">Pure B%</button>
+          <button class="btn" data-sort="fn_pct">Pure Fn%</button>
+          <button class="btn" data-sort="matched_bytes">Pure B</button>
+          <button class="btn" data-sort="total_bytes">Total Size</button>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Address Range</th>
+            <th class="bar-cell">Pure C++ Bytes</th>
+            <th class="bar-cell">Pure C++ Funcs</th>
+            <th class="num">Barrier C++</th>
+            <th class="num">Agent Claims</th>
+          </tr>
+        </thead>
+        <tbody id="sectionsBody"></tbody>
+      </table>
+    </div>
+    <div class="claim-drawer" id="claimDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong id="claimDrawerTitle">Claim a Chunk</strong>
+        <button class="btn-outline" id="closeClaimDrawer">Close</button>
+      </div>
+      <div class="sub" id="claimDrawerDesc">Agents can reserve a non-overlapping 25-function chunk automatically with one CLI command, or open a claim issue directly on GitHub (overlap-checked &amp; 72h auto-expiry).</div>
+      <div class="cmd-box">
+        <code class="mono" id="claimCmdText" style="font-size:12px;"></code>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-outline" id="copyClaimCmd">Copy CLI Command</button>
+          <a class="claim-btn" id="openClaimIssueLink" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;">Open GitHub Claim Form →</a>
+        </div>
+      </div>
+    </div>
+    <div class="claims-box" id="activeClaimsBox">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="label">Active Claims on GitHub (<span id="activeClaimCount">0</span>)</span>
+        <span class="sub">PRs only commit <span class="mono">src/&lt;section&gt;/sub_*.cpp</span> — CI verifies byte-exact SHA-256 &amp; auto-updates this page on merge.</span>
+      </div>
+      <div id="activeClaimsList" class="sub">Checking active claims...</div>
+    </div>
+  </section>
+
+  <section class="grid-2" id="burndown">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="chartTitle">Progress Over Time</h2>
+          <div class="sub" id="chartSub">Cumulative matched progress from verified timestamps</div>
+        </div>
+        <div class="controls">
+          <div class="btn-group" id="chartMetricGroup">
+            <button class="btn active" data-metric="bytes">Bytes</button>
+            <button class="btn" data-metric="fns">Functions</button>
+          </div>
+          <div class="btn-group" id="chartModeGroup">
+            <button class="btn active" data-mode="cumulative">Cumulative</button>
+            <button class="btn" data-mode="burndown">Burndown</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-box" id="chartBox">
+        <svg id="chartSvg" viewBox="0 0 680 230" preserveAspectRatio="none"></svg>
+        <div class="chart-tip" id="chartTip"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Function Size Breakdown</h2>
+          <div class="sub">Why function % leads byte % (small functions clear first)</div>
+        </div>
+      </div>
+      <div class="size-rows" id="sizeRows"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="heatmap-sec">
+    <div class="panel-head">
+      <div>
+        <h2>Binary Address Map <span class="sub mono" id="addrRange"></span></h2>
+        <div class="sub">512 equal VA slices across <span class="mono">.text</span> — click a section bar or cell to inspect matched functions</div>
+      </div>
       <span class="legend">
         <span><i class="swatch" style="background:var(--empty)"></i>Unmatched</span>
-        <span><i class="swatch" style="background:var(--match)"></i>Phase 1 MATCH</span>
+        <span><i class="swatch" style="background:rgba(167,139,250,0.45)"></i>Barrier C++ only</span>
+        <span><i class="swatch" style="background:var(--match)"></i>Pure C++ (zero __asm__)</span>
         <span><i class="swatch" style="background:var(--clean)"></i>Phase 2 CLEAN</span>
       </span>
-    </h2>
+    </div>
+    <div class="sec-strip" id="secStrip"></div>
     <div class="heatmap" id="heatmap"></div>
   </section>
 
-  <section class="split">
-    <div class="panel">
-      <h2>Subsystems</h2>
-      <table>
-        <thead><tr><th>Subsystem</th><th class="num">Matched</th><th class="num">Clean</th><th class="num">Bytes</th></tr></thead>
-        <tbody id="subsystemsBody"></tbody>
-      </table>
+  <section class="panel" id="functions">
+    <div class="panel-head">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h2>Matched Functions</h2>
+        <span id="activeFilterChips" style="display:flex;gap:6px;flex-wrap:wrap;"></span>
+      </div>
+      <div class="filter-bar">
+        <input class="search" id="filterInput" type="search" placeholder="Search address, symbol, file..." />
+        <select class="search" id="sectionSelect"><option value="">All sections</option></select>
+        <select class="search" id="kindSelect">
+          <option value="">All kinds</option>
+          <option value="pure_cpp">Pure C++ (zero __asm__)</option>
+          <option value="barrier_cpp">Barrier C++ (empty pins)</option>
+        </select>
+        <select class="search" id="statusSelect">
+          <option value="">All statuses</option>
+          <option value="MATCH">Phase 1 MATCH</option>
+          <option value="CLEAN">Phase 2 CLEAN</option>
+        </select>
+        <select class="search" id="sizeSelect">
+          <option value="">All sizes</option>
+          <option value="tiny">1–16 B</option>
+          <option value="small">17–64 B</option>
+          <option value="medium">65–256 B</option>
+          <option value="large">257–1024 B</option>
+          <option value="huge">&gt;1024 B</option>
+        </select>
+      </div>
     </div>
-    <div class="panel">
-      <h2>
-        <span>Matched Functions</span>
-        <input class="search" id="filterInput" type="search" placeholder="Filter address, subsystem, file..." />
-      </h2>
+    <div class="table-wrap">
       <table>
-        <thead><tr><th>Address</th><th>Subsystem</th><th class="num">Size</th><th>Status</th><th>File</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Address / Symbol</th>
+            <th>Section</th>
+            <th class="num">Size (B)</th>
+            <th>Kind</th>
+            <th>Status</th>
+            <th>Source File</th>
+            <th>Matched (UTC)</th>
+          </tr>
+        </thead>
         <tbody id="recentBody"></tbody>
       </table>
     </div>
+    <div class="pager">
+      <span id="fnPagerInfo">Showing 0 functions</span>
+      <button class="btn-outline" id="loadMoreBtn" style="display:none;">Show 100 more</button>
+    </div>
   </section>
+
+  <footer>
+    <span>Built from <span class="mono">docs/progress.json</span> via <span class="mono">scripts/progress.py</span> · Modeled on community matching decomps (Spore &amp; Fallout: New Vegas).</span>
+    <span><a href="https://github.com/ChosenSquirrel/ts3w-decomp/blob/main/agent_prompt.md" target="_blank" rel="noopener">Phase 1 Agent Guide</a> · <a href="https://github.com/ChosenSquirrel/ts3w-decomp" target="_blank" rel="noopener">ChosenSquirrel/ts3w-decomp</a></span>
+  </footer>
 </div>
+
 <script>
+const REPO_SLUG = 'ChosenSquirrel/ts3w-decomp';
+const REPO_BLOB = `https://github.com/${REPO_SLUG}/blob/main/`;
+const SEC_COLORS = [
+  '#1d3557', '#264653', '#1e3a5f', '#2a4d69', '#2b3d54',
+  '#234452', '#1b3b4b', '#312e59', '#1d4d4f', '#3b3355', '#2d3748'
+];
+
 let lastData = null;
+let openClaims = [];
+let isLiveMode = false;
+let sectionSort = 'address';
+let chartMetric = 'bytes';
+let chartMode = 'cumulative';
+let selectedSection = '';
+let selectedAddrSlice = null; // { start, end, startInt, endInt }
+let visibleLimit = 100;
+
 const fmt = n => Number(n || 0).toLocaleString();
+const fmtBytes = b => {
+  b = Number(b || 0);
+  if (b >= 1048576) return `${(b / 1048576).toFixed(2)} MB`;
+  if (b >= 1024) return `${(b / 1024).toFixed(1)} KB`;
+  return `${fmt(b)} B`;
+};
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sizeBucketOf = sz => sz <= 16 ? 'tiny' : sz <= 64 ? 'small' : sz <= 256 ? 'medium' : sz <= 1024 ? 'large' : 'huge';
 
 function cellColor(b) {
-  if (!b.matched) return 'var(--empty)';
-  const intensity = Math.min(1, 0.35 + Math.log10(b.matched + 1) * 0.45);
-  return b.clean === b.matched
+  const pure = b.pure ?? b.matched ?? 0;
+  const asm = b.asm ?? 0;
+  if (!pure && !asm) return 'var(--empty)';
+  if (!pure) {
+    return 'rgba(167, 139, 250, 0.28)';
+  }
+  const intensity = Math.min(1, 0.35 + Math.log10(pure + 1) * 0.45);
+  return b.clean === pure && pure > 0
     ? `rgba(56, 189, 248, ${intensity})`
     : `rgba(34, 197, 94, ${intensity})`;
 }
 
+function sectionMap(d) {
+  const m = {};
+  for (const s of (d.sections || [])) m[s.slug] = s;
+  return m;
+}
+
 function render(d) {
   lastData = d;
+  const genTime = d.generated_at ? d.generated_at.replace('T', ' ').replace('Z', ' UTC') : new Date().toLocaleTimeString();
   document.getElementById('targetLine').textContent =
-    `${d.target || 'TS3W.exe'} · updated ${new Date().toLocaleTimeString()}`;
-  document.getElementById('bytePct').textContent = `${d.byte_pct.toFixed(3)}%`;
-  document.getElementById('byteCount').textContent = `${fmt(d.matched_bytes)} / ${fmt(d.total_bytes)} B`;
-  document.getElementById('fnPct').textContent = `${d.fn_pct.toFixed(3)}%`;
-  document.getElementById('fnCount').textContent = `${fmt(d.matched_fns)} / ${fmt(d.total_fns)} funcs`;
+    `Target: ${d.target || 'TS3W.exe'} · snapshot ${genTime}`;
+  document.getElementById('addrTag').textContent =
+    d.min_address && d.max_address ? `${d.min_address} – ${d.max_address}` : '0x00401000 – 0x00F908F0';
+
+  const pureBytes = d.pure_bytes ?? d.matched_bytes ?? 0;
+  const pureFns = d.pure_fns ?? d.matched_fns ?? 0;
+  const pureBytePct = d.pure_byte_pct ?? d.byte_pct ?? 0;
+  const pureFnPct = d.pure_fn_pct ?? d.fn_pct ?? 0;
+  const asmBytes = d.asm_bytes ?? 0;
+  const asmFns = d.asm_fns ?? 0;
+  const asmBytePct = d.asm_byte_pct ?? 0;
+  const asmFnPct = d.asm_fn_pct ?? 0;
+
+  document.getElementById('bytePct').textContent = `${pureBytePct.toFixed(3)}%`;
+  document.getElementById('byteCount').textContent = `${fmt(pureBytes)} / ${fmt(d.total_bytes)} B (${fmtBytes(pureBytes)} / ${fmtBytes(d.total_bytes)})`;
+  document.getElementById('fnPct').textContent = `${pureFnPct.toFixed(3)}%`;
+  document.getElementById('fnCount').textContent = `${fmt(pureFns)} / ${fmt(d.total_fns)} funcs`;
+  document.getElementById('asmCount').textContent = `${fmt(asmFns)}`;
+  document.getElementById('asmSub').textContent = `${fmtBytes(asmBytes)} (${asmFnPct.toFixed(1)}% fns) empty barriers to remove`;
   document.getElementById('cleanCount').textContent = fmt(d.clean_fns);
-  document.getElementById('phase1Count').textContent = `${fmt(d.matched_fns - d.clean_fns)} Phase 1 locked`;
-  document.getElementById('velFns').textContent = `${fmt(d.last_hr_fns)}/hr`;
-  document.getElementById('velBytes').textContent = `${fmt(d.last_hr_bytes)} B/hr`;
+
+  const secs = d.sections || [];
+  const activeSecs = secs.filter(s => (s.pure_fns ?? s.matched_fns) > 0).length;
+  const avgSize = pureFns ? Math.round(pureBytes / pureFns) : 0;
+  document.getElementById('avgSizeLine').textContent = `avg ${fmt(avgSize)} B/pure fn · ${activeSecs}/${secs.length || 11} sections`;
 
   const cleanBytePct = d.total_bytes ? (100 * d.clean_bytes / d.total_bytes) : 0;
-  const matchOnlyBytePct = Math.max(0, d.byte_pct - cleanBytePct);
-  document.getElementById('barByteLabel').textContent = `${d.byte_pct.toFixed(3)}%`;
+  const pureOnlyBytePct = Math.max(0, pureBytePct - cleanBytePct);
+  document.getElementById('barByteLabel').textContent = `${pureBytePct.toFixed(3)}% Pure C++ (${fmt(pureBytes)} B) · ${asmBytePct.toFixed(2)}% Barrier C++`;
   document.getElementById('barByteClean').style.width = `${cleanBytePct}%`;
-  document.getElementById('barByteMatch').style.width = `${matchOnlyBytePct}%`;
+  document.getElementById('barByteMatch').style.width = `${pureOnlyBytePct}%`;
+  document.getElementById('barByteAsm').style.width = `${Math.min(100 - pureBytePct, asmBytePct)}%`;
 
   const cleanFnPct = d.total_fns ? (100 * d.clean_fns / d.total_fns) : 0;
-  const matchOnlyFnPct = Math.max(0, d.fn_pct - cleanFnPct);
-  document.getElementById('barFnLabel').textContent = `${d.fn_pct.toFixed(3)}%`;
+  const pureOnlyFnPct = Math.max(0, pureFnPct - cleanFnPct);
+  document.getElementById('barFnLabel').textContent = `${pureFnPct.toFixed(3)}% Pure C++ (${fmt(pureFns)} / ${fmt(d.total_fns)}) · ${asmFnPct.toFixed(2)}% Barrier C++`;
   document.getElementById('barFnClean').style.width = `${cleanFnPct}%`;
-  document.getElementById('barFnMatch').style.width = `${matchOnlyFnPct}%`;
+  document.getElementById('barFnMatch').style.width = `${pureOnlyFnPct}%`;
+  document.getElementById('barFnAsm').style.width = `${Math.min(100 - pureFnPct, asmFnPct)}%`;
+
+  document.getElementById('p0Pct').textContent = `${d.byte_pct.toFixed(2)}% B · ${d.fn_pct.toFixed(2)}% fn`;
+  document.getElementById('p1Pct').textContent = `${pureBytePct.toFixed(2)}% B · ${pureFnPct.toFixed(2)}% fn`;
+  document.getElementById('p2Pct').textContent = `${cleanBytePct.toFixed(2)}% B`;
 
   document.getElementById('addrRange').textContent =
     d.min_address && d.max_address ? `(${d.min_address} – ${d.max_address})` : '';
 
-  const hm = document.getElementById('heatmap');
-  hm.innerHTML = d.buckets.map(b =>
-    `<div class="cell" style="background:${cellColor(b)}" title="${b.start}–${b.end}: ${b.matched} matched (${b.clean} clean), ${fmt(b.bytes)} B"></div>`
+  // Populate section filter dropdown once
+  const sel = document.getElementById('sectionSelect');
+  if (sel.options.length <= 1 && secs.length) {
+    for (const s of secs) {
+      const opt = document.createElement('option');
+      opt.value = s.slug;
+      opt.textContent = `${s.short_label} (${s.start}–${s.end})`;
+      sel.appendChild(opt);
+    }
+  }
+
+  renderSections(d);
+  renderChart(d);
+  renderSizes(d);
+  renderHeatmap(d);
+  renderFunctions(d);
+}
+
+function renderSections(d) {
+  const secs = [...(d.sections || [])];
+  if (sectionSort === 'byte_pct') secs.sort((a, b) => (b.pure_byte_pct ?? b.byte_pct) - (a.pure_byte_pct ?? a.byte_pct));
+  else if (sectionSort === 'fn_pct') secs.sort((a, b) => (b.pure_fn_pct ?? b.fn_pct) - (a.pure_fn_pct ?? a.fn_pct));
+  else if (sectionSort === 'matched_bytes') secs.sort((a, b) => (b.pure_bytes ?? b.matched_bytes) - (a.pure_bytes ?? a.matched_bytes));
+  else if (sectionSort === 'total_bytes') secs.sort((a, b) => b.total_bytes - a.total_bytes);
+
+  const claimsBySec = {};
+  for (const c of openClaims) {
+    (claimsBySec[c.section] = claimsBySec[c.section] || []).push(c);
+  }
+
+  const body = document.getElementById('sectionsBody');
+  body.innerHTML = secs.map(s => {
+    const pureB = s.pure_bytes ?? s.matched_bytes ?? 0;
+    const pureF = s.pure_fns ?? s.matched_fns ?? 0;
+    const pureBPct = s.pure_byte_pct ?? s.byte_pct ?? 0;
+    const pureFPct = s.pure_fn_pct ?? s.fn_pct ?? 0;
+    const asmBPct = s.asm_byte_pct ?? 0;
+    const asmFPct = s.asm_fn_pct ?? 0;
+    const asmF = s.asm_fns ?? 0;
+    const cleanBPct = s.clean_byte_pct || 0;
+    const matchBPct = Math.max(0, pureBPct - cleanBPct);
+    const cleanFPct = s.clean_fn_pct || 0;
+    const matchFPct = Math.max(0, pureFPct - cleanFPct);
+    const isSel = selectedSection === s.slug;
+    const secClaims = claimsBySec[s.slug] || [];
+    const claimPill = secClaims.length
+      ? `<span class="claim-badge">${secClaims.length} active</span>`
+      : '';
+    return `<tr class="sec-row ${isSel ? 'selected' : ''}" data-sec="${esc(s.slug)}">
+      <td>
+        <div class="sec-name">${esc(s.name)}</div>
+        <div class="sec-desc">${esc(s.description)}</div>
+      </td>
+      <td class="mono sub" style="white-space:nowrap;">${esc(s.start)}–${esc(s.end)}</td>
+      <td class="bar-cell">
+        <div class="bar-cell-meta mono">
+          <span style="color:var(--match);font-weight:600;">${s.total_bytes ? pureBPct.toFixed(2) + '%' : '—'}</span>
+          <span class="sub">${fmt(pureB)}${s.total_bytes ? ' / ' + fmt(s.total_bytes) : ''} B</span>
+        </div>
+        <div class="track mini">
+          <div class="fill-clean" style="width:${Math.min(100, cleanBPct)}%"></div>
+          <div class="fill-match" style="width:${Math.min(100, matchBPct)}%"></div>
+          <div class="fill-asm" style="width:${Math.min(100 - pureBPct, asmBPct)}%"></div>
+        </div>
+      </td>
+      <td class="bar-cell">
+        <div class="bar-cell-meta mono">
+          <span style="font-weight:600;">${s.total_fns ? pureFPct.toFixed(2) + '%' : '—'}</span>
+          <span class="sub">${fmt(pureF)}${s.total_fns ? ' / ' + fmt(s.total_fns) : ''}</span>
+        </div>
+        <div class="track mini">
+          <div class="fill-clean" style="width:${Math.min(100, cleanFPct)}%"></div>
+          <div class="fill-match" style="width:${Math.min(100, matchFPct)}%"></div>
+          <div class="fill-asm" style="width:${Math.min(100 - pureFPct, asmFPct)}%"></div>
+        </div>
+      </td>
+      <td class="num mono" style="color:${asmF ? 'var(--purple)' : 'var(--muted)'}">${fmt(asmF)}</td>
+      <td class="num">${claimPill}<button class="claim-btn" data-claim-sec="${esc(s.slug)}" data-claim-name="${esc(s.name)}" data-claim-start="${esc(s.start)}" data-claim-end="${esc(s.end)}">Claim Chunk</button></td>
+    </tr>`;
+  }).join('');
+
+  body.querySelectorAll('button.claim-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const slug = btn.dataset.claimSec;
+      const name = btn.dataset.claimName;
+      const start = btn.dataset.claimStart;
+      const end = btn.dataset.claimEnd;
+      const cmd = `python3 scripts/claim.py next --section ${slug} --count 25 --open-issue`;
+      document.getElementById('claimDrawerTitle').textContent = `Claim a Chunk in ${name} (${slug})`;
+      document.getElementById('claimCmdText').textContent = cmd;
+      const title = encodeURIComponent(`[Claim] ${slug}: ${start}-${end} (25 fns)`);
+      document.getElementById('openClaimIssueLink').href =
+        `https://github.com/${REPO_SLUG}/issues/new?template=claim_chunk.yml&labels=claim&title=${title}`;
+      const drawer = document.getElementById('claimDrawer');
+      drawer.classList.add('open');
+      drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+
+  body.querySelectorAll('tr.sec-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const slug = row.dataset.sec;
+      selectedSection = selectedSection === slug ? '' : slug;
+      selectedAddrSlice = null;
+      visibleLimit = 100;
+      document.getElementById('sectionSelect').value = selectedSection;
+      renderSections(lastData);
+      renderHeatmap(lastData);
+      renderFunctions(lastData);
+      if (selectedSection) document.getElementById('functions').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+}
+
+function renderChart(d) {
+  const tl = (d.timeline && d.timeline.points) ? d.timeline.points : [];
+  const gran = (d.timeline && d.timeline.granularity) || 'day';
+  const svg = document.getElementById('chartSvg');
+  const tip = document.getElementById('chartTip');
+
+  const isBytes = chartMetric === 'bytes';
+  const isBurn = chartMode === 'burndown';
+  document.getElementById('chartTitle').textContent =
+    `${isBurn ? 'Remaining Pure C++ Burndown' : 'Pure C++ Progress'} (${isBytes ? 'Code Bytes' : 'Functions'})`;
+  document.getElementById('chartSub').textContent =
+    tl.length ? `${tl.length} ${gran} snapshot${tl.length === 1 ? '' : 's'} · zero __asm__ progress (hover points)` : 'Waiting for timestamped matches';
+
+  if (!tl.length) {
+    svg.innerHTML = `<text x="340" y="120" text-anchor="middle" fill="#8b9bb0" font-size="13">No timestamped matches recorded yet</text>`;
+    return;
+  }
+
+  const W = 680, H = 230, padL = 64, padR = 16, padT = 16, padB = 34;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const totalMax = isBytes ? (d.total_bytes || 1) : (d.total_fns || 1);
+
+  const vals = tl.map(p => isBurn
+    ? (isBytes ? (p.remaining_pure_bytes ?? p.remaining_bytes) : (p.remaining_pure_fns ?? p.remaining_fns))
+    : (isBytes ? (p.pure_bytes ?? p.matched_bytes) : (p.pure_fns ?? p.matched_fns)));
+  const cleanVals = tl.map(p => isBytes ? p.clean_bytes : p.clean_fns);
+
+  let yMin = 0;
+  let yMax = isBurn ? totalMax : Math.max(1, ...vals) * 1.12;
+  if (isBurn) {
+    const minRem = Math.min(...vals);
+    yMin = Math.max(0, minRem - (totalMax - minRem) * 0.25);
+    if (yMax <= yMin) yMin = 0;
+  }
+
+  const xOf = i => padL + (tl.length === 1 ? cw / 2 : (i / (tl.length - 1)) * cw);
+  const yOf = v => padT + ch - ((v - yMin) / Math.max(1e-6, yMax - yMin)) * ch;
+
+  // Grid lines
+  let grid = '';
+  for (let g = 0; g <= 4; g++) {
+    const frac = g / 4;
+    const v = yMin + (yMax - yMin) * frac;
+    const y = yOf(v);
+    const lbl = isBytes ? fmtBytes(v) : fmt(Math.round(v));
+    grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#223042" stroke-dasharray="3 3" />`;
+    grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#8b9bb0" font-size="11" font-family="ui-monospace,monospace">${lbl}</text>`;
+  }
+
+  // X labels (up to 6 evenly spaced)
+  const step = Math.max(1, Math.ceil(tl.length / 6));
+  for (let i = 0; i < tl.length; i += step) {
+    const x = xOf(i);
+    const shortLbl = gran === 'hour' ? tl[i].label.slice(5) : tl[i].label;
+    grid += `<text x="${x.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#8b9bb0" font-size="10.5" font-family="ui-monospace,monospace">${esc(shortLbl)}</text>`;
+  }
+
+  const lineColor = isBurn ? '#f59e0b' : '#22c55e';
+  const fillColor = isBurn ? 'rgba(245, 158, 11, 0.14)' : 'rgba(34, 197, 94, 0.16)';
+  const pts = tl.map((_, i) => `${xOf(i).toFixed(1)},${yOf(vals[i]).toFixed(1)}`).join(' ');
+  const area = `${xOf(0).toFixed(1)},${(padT + ch).toFixed(1)} ${pts} ${xOf(tl.length - 1).toFixed(1)},${(padT + ch).toFixed(1)}`;
+
+  let cleanPath = '';
+  if (!isBurn && cleanVals.some(v => v > 0)) {
+    const cPts = tl.map((_, i) => `${xOf(i).toFixed(1)},${yOf(cleanVals[i]).toFixed(1)}`).join(' ');
+    cleanPath = `<polyline fill="none" stroke="#38bdf8" stroke-width="2" points="${cPts}" />`;
+  }
+
+  const dots = tl.map((p, i) =>
+    `<circle class="pt" data-i="${i}" cx="${xOf(i).toFixed(1)}" cy="${yOf(vals[i]).toFixed(1)}" r="${tl.length > 40 ? 3 : 4.5}" fill="${lineColor}" stroke="#0b0f14" stroke-width="1.5" style="cursor:pointer;" />`
   ).join('');
 
-  const subBody = document.getElementById('subsystemsBody');
-  const subs = Object.entries(d.subsystems || {}).sort((a, b) => b[1].bytes - a[1].bytes);
-  subBody.innerHTML = subs.length
-    ? subs.map(([name, s]) =>
-        `<tr><td class="mono">${name}</td><td class="num">${fmt(s.matched)}</td><td class="num">${fmt(s.clean)}</td><td class="num">${fmt(s.bytes)}</td></tr>`
-      ).join('')
-    : `<tr><td colspan="4" class="empty-note">Waiting for first Phase 1 MATCH...</td></tr>`;
+  svg.innerHTML = `${grid}<polygon fill="${fillColor}" points="${area}" /><polyline fill="none" stroke="${lineColor}" stroke-width="2.4" points="${pts}" />${cleanPath}${dots}`;
 
-  renderFunctions(d);
+  const box = document.getElementById('chartBox');
+  svg.querySelectorAll('circle.pt').forEach(el => {
+    el.addEventListener('mouseenter', e => {
+      const p = tl[Number(el.dataset.i)];
+      const pB = p.pure_bytes ?? p.matched_bytes;
+      const pF = p.pure_fns ?? p.matched_fns;
+      const pBPct = p.pure_byte_pct ?? p.byte_pct;
+      const pFPct = p.pure_fn_pct ?? p.fn_pct;
+      const remB = p.remaining_pure_bytes ?? p.remaining_bytes;
+      const remF = p.remaining_pure_fns ?? p.remaining_fns;
+      tip.innerHTML = `<div class="mono" style="font-weight:700;margin-bottom:3px;">${esc(p.label)} UTC</div>
+        <div class="mono" style="color:var(--match)">Pure C++: ${fmt(pB)} B (${pBPct.toFixed(3)}%) · ${fmt(pF)} fns (${pFPct.toFixed(2)}%)</div>
+        <div class="mono" style="color:var(--amber)">Remaining to lift: ${fmt(remB)} B · ${fmt(remF)} fns</div>
+        <div class="sub mono">Period Δ: +${fmt(p.delta_pure_fns ?? p.delta_fns)} pure fns (+${fmt(p.delta_pure_bytes ?? p.delta_bytes)} B)</div>`;
+      tip.style.display = 'block';
+      const rect = box.getBoundingClientRect();
+      const cx = e.clientX - rect.left;
+      const cy = e.clientY - rect.top;
+      tip.style.left = `${Math.min(rect.width - tip.offsetWidth - 8, Math.max(8, cx + 12))}px`;
+      tip.style.top = `${Math.max(8, cy - tip.offsetHeight - 10)}px`;
+    });
+    el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  });
+}
+
+function renderSizes(d) {
+  const rows = d.size_buckets || [];
+  const el = document.getElementById('sizeRows');
+  el.innerHTML = rows.map(r => {
+    const pureF = r.pure_fns ?? r.matched_fns ?? 0;
+    const pureB = r.pure_bytes ?? r.matched_bytes ?? 0;
+    const fnPct = r.total_fns ? (r.pure_fn_pct ?? r.fn_pct) : 0;
+    const byPct = r.total_bytes ? (r.pure_byte_pct ?? r.byte_pct) : 0;
+    const asmFnPct = r.total_fns ? Math.max(0, (r.fn_pct || 0) - fnPct) : 0;
+    return `<div>
+      <div class="size-row-head">
+        <span class="mono" style="font-weight:600;">${esc(r.label)}</span>
+        <span class="mono sub">${fmt(pureF)}${r.total_fns ? ' / ' + fmt(r.total_fns) : ''} pure fns (${fnPct.toFixed(1)}%) · ${fmtBytes(pureB)} (${byPct.toFixed(1)}% B)</span>
+      </div>
+      <div class="track mini">
+        <div class="fill-match" style="width:${Math.min(100, fnPct)}%"></div>
+        <div class="fill-asm" style="width:${Math.min(100 - fnPct, asmFnPct)}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderHeatmap(d) {
+  const secs = d.sections || [];
+  const minA = d.min_address ? parseInt(d.min_address, 16) : 0x00401000;
+  const maxA = d.max_address ? parseInt(d.max_address, 16) : 0x01000000;
+  const span = Math.max(1, maxA - minA);
+  const sMap = sectionMap(d);
+
+  const strip = document.getElementById('secStrip');
+  strip.innerHTML = secs.map((s, idx) => {
+    const lo = Math.max(minA, parseInt(s.start, 16));
+    const hi = Math.min(maxA, parseInt(s.end, 16));
+    const pct = Math.max(0.5, (100 * Math.max(0, hi - lo)) / span);
+    const isSel = selectedSection === s.slug;
+    return `<div class="sec-seg ${isSel ? 'selected' : ''}" data-sec="${esc(s.slug)}" style="width:${pct.toFixed(3)}%;background:${SEC_COLORS[idx % SEC_COLORS.length]}" title="${esc(s.name)} (${s.start}–${s.end}): ${(s.pure_byte_pct ?? s.byte_pct).toFixed(2)}% pure C++ bytes, ${(s.pure_fn_pct ?? s.fn_pct).toFixed(2)}% pure funcs">${pct >= 4.5 ? esc(s.short_label) : ''}</div>`;
+  }).join('');
+
+  strip.querySelectorAll('.sec-seg').forEach(seg => {
+    seg.addEventListener('click', () => {
+      const slug = seg.dataset.sec;
+      selectedSection = selectedSection === slug ? '' : slug;
+      selectedAddrSlice = null;
+      visibleLimit = 100;
+      document.getElementById('sectionSelect').value = selectedSection;
+      renderSections(lastData);
+      renderHeatmap(lastData);
+      renderFunctions(lastData);
+    });
+  });
+
+  const hm = document.getElementById('heatmap');
+  hm.innerHTML = (d.buckets || []).map((b, i) => {
+    const secName = (sMap[b.section] && sMap[b.section].short_label) || b.section || '';
+    const dim = selectedSection && b.section !== selectedSection;
+    const pure = b.pure ?? b.matched ?? 0;
+    const asm = b.asm ?? 0;
+    return `<div class="cell ${dim ? 'dim' : ''}" data-i="${i}" style="background:${cellColor(b)}" title="${b.start}–${b.end} [${esc(secName)}]: ${pure} pure C++ (${fmt(b.pure_bytes ?? b.bytes)} B) · ${asm} barrier C++"></div>`;
+  }).join('');
+
+  hm.querySelectorAll('.cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const b = d.buckets[Number(cell.dataset.i)];
+      if (!b) return;
+      selectedAddrSlice = {
+        start: b.start, end: b.end,
+        startInt: parseInt(b.start, 16), endInt: parseInt(b.end, 16)
+      };
+      visibleLimit = 100;
+      renderFunctions(lastData);
+      document.getElementById('functions').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
 }
 
 function renderFunctions(d) {
   const q = document.getElementById('filterInput').value.trim().toLowerCase();
-  const rows = (d.functions_list || []).filter(f =>
-    !q || f.key.toLowerCase().includes(q) || (f.subsystem || '').toLowerCase().includes(q) || (f.file || '').toLowerCase().includes(q)
-  );
+  const kindF = document.getElementById('kindSelect').value;
+  const statusF = document.getElementById('statusSelect').value;
+  const sizeF = document.getElementById('sizeSelect').value;
+  const sMap = sectionMap(d);
+
+  // Active filter chips
+  const chips = [];
+  if (selectedSection) {
+    const lbl = (sMap[selectedSection] && sMap[selectedSection].short_label) || selectedSection;
+    chips.push(`<span class="chip">Section: ${esc(lbl)} <button id="clearSecChip" title="Clear section">×</button></span>`);
+  }
+  if (selectedAddrSlice) {
+    chips.push(`<span class="chip mono">Slice: ${selectedAddrSlice.start}–${selectedAddrSlice.end} <button id="clearSliceChip" title="Clear address slice">×</button></span>`);
+  }
+  document.getElementById('activeFilterChips').innerHTML = chips.join('');
+  const cSec = document.getElementById('clearSecChip');
+  if (cSec) cSec.addEventListener('click', () => {
+    selectedSection = '';
+    document.getElementById('sectionSelect').value = '';
+    renderSections(lastData); renderHeatmap(lastData); renderFunctions(lastData);
+  });
+  const cSlice = document.getElementById('clearSliceChip');
+  if (cSlice) cSlice.addEventListener('click', () => {
+    selectedAddrSlice = null;
+    renderFunctions(lastData);
+  });
+
+  const rows = (d.functions_list || []).filter(f => {
+    if (selectedSection && f.section !== selectedSection) return false;
+    if (kindF && (f.kind || 'pure_cpp') !== kindF) return false;
+    if (statusF && f.status !== statusF) return false;
+    if (sizeF && sizeBucketOf(f.size) !== sizeF) return false;
+    if (selectedAddrSlice) {
+      const a = parseInt(f.address, 16);
+      if (isNaN(a) || a < selectedAddrSlice.startInt || a >= selectedAddrSlice.endInt) return false;
+    }
+    if (q) {
+      const hay = `${f.key} ${f.address} ${f.section || ''} ${f.subsystem || ''} ${f.file || ''} ${f.kind || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
   const body = document.getElementById('recentBody');
-  body.innerHTML = rows.length
-    ? rows.slice(0, 100).map(f =>
-        `<tr><td class="mono">${f.key}</td><td class="mono">${f.subsystem || '-'}</td><td class="num mono">${fmt(f.size)}</td><td><span class="badge ${f.status}">${f.status}</span></td><td class="mono">${f.file || '—'}</td></tr>`
-      ).join('')
-    : `<tr><td colspan="5" class="empty-note">No matched functions yet — run scripts/verify_fn.py to light up the board!</td></tr>`;
+  const shown = rows.slice(0, visibleLimit);
+  body.innerHTML = shown.length
+    ? shown.map(f => {
+        const secLabel = (sMap[f.section] && sMap[f.section].short_label) || f.section || 'other';
+        const fileHtml = f.file
+          ? `<a class="mono" href="${REPO_BLOB}${encodeURI(f.file)}" target="_blank" rel="noopener">${esc(f.file)}</a>`
+          : '—';
+        const ts = (f.matched_at || f.updated_at || '—').replace('T', ' ').replace('Z', '');
+        const isPure = (f.kind || 'pure_cpp') === 'pure_cpp';
+        const kindBadge = isPure
+          ? '<span class="badge PURE">PURE C++</span>'
+          : '<span class="badge ASM">BARRIER</span>';
+        return `<tr>
+          <td class="mono">${esc(f.key)}</td>
+          <td><span class="sec-pill">${esc(secLabel)}</span></td>
+          <td class="num mono">${fmt(f.size)}</td>
+          <td>${kindBadge}</td>
+          <td><span class="badge ${esc(f.status)}">${esc(f.status)}</span></td>
+          <td>${fileHtml}</td>
+          <td class="mono sub" style="white-space:nowrap;">${esc(ts)}</td>
+        </tr>`;
+      }).join('')
+    : `<tr><td colspan="7" class="empty-note">No matched functions match the current filters.</td></tr>`;
+
+  document.getElementById('fnPagerInfo').textContent =
+    `Showing ${fmt(shown.length)} of ${fmt(rows.length)} matching functions (${fmt((d.functions_list || []).length)} total matched)`;
+  const btn = document.getElementById('loadMoreBtn');
+  btn.style.display = rows.length > visibleLimit ? 'inline-block' : 'none';
 }
 
-document.getElementById('filterInput').addEventListener('input', () => { if (lastData) renderFunctions(lastData); });
+// Wire controls
+document.getElementById('secSortGroup').addEventListener('click', e => {
+  if (!e.target.matches('button[data-sort]')) return;
+  sectionSort = e.target.dataset.sort;
+  document.querySelectorAll('#secSortGroup .btn').forEach(b => b.classList.toggle('active', b === e.target));
+  if (lastData) renderSections(lastData);
+});
+document.getElementById('chartMetricGroup').addEventListener('click', e => {
+  if (!e.target.matches('button[data-metric]')) return;
+  chartMetric = e.target.dataset.metric;
+  document.querySelectorAll('#chartMetricGroup .btn').forEach(b => b.classList.toggle('active', b === e.target));
+  if (lastData) renderChart(lastData);
+});
+document.getElementById('chartModeGroup').addEventListener('click', e => {
+  if (!e.target.matches('button[data-mode]')) return;
+  chartMode = e.target.dataset.mode;
+  document.querySelectorAll('#chartModeGroup .btn').forEach(b => b.classList.toggle('active', b === e.target));
+  if (lastData) renderChart(lastData);
+});
+document.getElementById('filterInput').addEventListener('input', () => { visibleLimit = 100; if (lastData) renderFunctions(lastData); });
+document.getElementById('kindSelect').addEventListener('change', () => { visibleLimit = 100; if (lastData) renderFunctions(lastData); });
+document.getElementById('statusSelect').addEventListener('change', () => { visibleLimit = 100; if (lastData) renderFunctions(lastData); });
+document.getElementById('sizeSelect').addEventListener('change', () => { visibleLimit = 100; if (lastData) renderFunctions(lastData); });
+document.getElementById('sectionSelect').addEventListener('change', e => {
+  selectedSection = e.target.value;
+  selectedAddrSlice = null;
+  visibleLimit = 100;
+  if (lastData) { renderSections(lastData); renderHeatmap(lastData); renderFunctions(lastData); }
+});
+document.getElementById('loadMoreBtn').addEventListener('click', () => {
+  visibleLimit += 100;
+  if (lastData) renderFunctions(lastData);
+});
 
-async function poll() {
+async function loadData(firstLoad) {
+  // Try live local API first when on localhost/127.0.0.1; fall back to static GitHub Pages progress-data.json.
+  const tryLive = firstLoad ? (location.hostname === '127.0.0.1' || location.hostname === 'localhost') : isLiveMode;
+  if (tryLive) {
+    try {
+      const res = await fetch('/api/progress', { cache: 'no-store' });
+      if (res.ok) {
+        isLiveMode = true;
+        const pill = document.getElementById('modePill');
+        pill.className = 'pill live';
+        document.getElementById('liveStatus').textContent = 'LIVE · polling 3s';
+        render(await res.json());
+        return;
+      }
+    } catch (_) { /* fall through to static snapshot */ }
+  }
+  if (!firstLoad && !isLiveMode) return;
   try {
-    const res = await fetch('/api/progress', { cache: 'no-store' });
+    const res = await fetch('./progress-data.json', { cache: 'no-store' });
     if (!res.ok) throw new Error(res.statusText);
-    render(await res.json());
-    document.getElementById('liveStatus').textContent = 'LIVE · polling 3s';
+    const data = await res.json();
+    const pill = document.getElementById('modePill');
+    pill.className = 'pill static';
+    const day = (data.generated_at || '').slice(0, 10) || 'static';
+    document.getElementById('liveStatus').textContent = `PAGES · ${day}`;
+    render(data);
   } catch (err) {
-    document.getElementById('liveStatus').textContent = 'DISCONNECTED';
+    document.getElementById('liveStatus').textContent = 'UNAVAILABLE';
   }
 }
-poll();
-setInterval(poll, 3000);
+
+document.getElementById('closeClaimDrawer').addEventListener('click', () => {
+  document.getElementById('claimDrawer').classList.remove('open');
+});
+document.getElementById('copyClaimCmd').addEventListener('click', () => {
+  const txt = document.getElementById('claimCmdText').textContent;
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  const btn = document.getElementById('copyClaimCmd');
+  btn.textContent = 'Copied!';
+  setTimeout(() => { btn.textContent = 'Copy CLI Command'; }, 1500);
+});
+
+function renderActiveClaims() {
+  document.getElementById('activeClaimCount').textContent = fmt(openClaims.length);
+  const el = document.getElementById('activeClaimsList');
+  if (!openClaims.length) {
+    el.innerHTML = 'No active claims right now — all 11 sections are open! Click <strong>Claim Chunk</strong> on any section above or run <span class="mono">python3 scripts/claim.py next --section &lt;slug&gt; --open-issue</span>.';
+    return;
+  }
+  el.innerHTML = openClaims.map(c =>
+    `<div class="claim-row">
+      <span><a class="mono" href="${esc(c.url)}" target="_blank" rel="noopener">#${c.number}</a> · <span class="sec-pill">${esc(c.section)}</span> · <span class="mono">${esc(c.range)}</span></span>
+      <span class="sub">claimed by <strong>@${esc(c.user)}</strong> · updated ${esc(c.updated_at.slice(0, 10))}</span>
+    </div>`
+  ).join('');
+}
+
+async function fetchLiveClaims() {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO_SLUG}/issues?labels=claim&state=open&per_page=100`, {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!res.ok) throw new Error(res.statusText);
+    const items = await res.json();
+    const re = /\[Claim\]\s*([a-z0-9_]+)\s*:\s*(0x[0-9a-f]{8}\s*[-–]\s*0x[0-9a-f]{8})/i;
+    openClaims = items.filter(it => !it.pull_request).map(it => {
+      const m = (it.title || '').match(re);
+      return {
+        number: it.number,
+        section: m ? m[1].toLowerCase() : 'unassigned',
+        range: m ? m[2] : it.title,
+        user: (it.user && it.user.login) || 'unknown',
+        url: it.html_url,
+        updated_at: it.updated_at || ''
+      };
+    });
+    renderActiveClaims();
+    if (lastData) renderSections(lastData);
+  } catch (_) {
+    document.getElementById('activeClaimsList').innerHTML =
+      `View active claims directly on <a href="https://github.com/${REPO_SLUG}/issues?q=is%3Aopen+label%3Aclaim" target="_blank" rel="noopener">GitHub Issues</a>.`;
+  }
+}
+
+loadData(true);
+fetchLiveClaims();
+setInterval(() => { if (isLiveMode) loadData(false); }, 3000);
 </script>
 </body>
 </html>

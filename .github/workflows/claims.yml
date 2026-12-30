@@ -1,0 +1,141 @@
+name: Decomp Chunk Claims Bot
+
+on:
+  issues:
+    types: [opened, reopened]
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  manage-claims:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Process claim lifecycle
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const VALID_SECTIONS = new Set([
+              "low_engine", "media_codecs", "core_libs", "utfwin_ui",
+              "anim_cas_gfx", "script_audio", "gameplay", "mono_vm",
+              "audio_dsp", "lua_runtime", "crt_stl"
+            ]);
+            const RANGE_RE = /\[Claim\]\s*([a-z0-9_]+)\s*:\s*(0x[0-9a-f]{8})\s*[-–]\s*(0x[0-9a-f]{8})/i;
+
+            function parseClaim(title) {
+              const m = (title || "").match(RANGE_RE);
+              if (!m) return null;
+              const section = m[1].toLowerCase();
+              let start = parseInt(m[2], 16);
+              let end = parseInt(m[3], 16);
+              if (start > end) [start, end] = [end, start];
+              return { section, start, end };
+            }
+
+            async function ensureLabel(name, color, description) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch {
+                await github.rest.issues.createLabel({ owner, repo, name, color, description }).catch(() => {});
+              }
+            }
+
+            // 1. Scheduled / manual stale-claim cleanup (> 72h inactive)
+            if (context.eventName === "schedule" || context.eventName === "workflow_dispatch") {
+              const cutoff = Date.now() - 72 * 3600 * 1000;
+              const open = await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, state: "open", labels: "claim", per_page: 100
+              });
+              for (const iss of open) {
+                if (iss.pull_request) continue;
+                const updated = Date.parse(iss.updated_at);
+                if (updated < cutoff) {
+                  await github.rest.issues.createComment({
+                    owner, repo, issue_number: iss.number,
+                    body: "Releasing this claim automatically after **72 hours** of inactivity so other contributors/agents can pick up the range. Re-open or run `scripts/claim.py next` anytime to claim a fresh chunk."
+                  });
+                  await github.rest.issues.removeLabel({ owner, repo, issue_number: iss.number, name: "active-claim" }).catch(() => {});
+                  await github.rest.issues.update({ owner, repo, issue_number: iss.number, state: "closed", state_reason: "not_planned" });
+                }
+              }
+              return;
+            }
+
+            // 2. Manual /unclaim command on a claim issue
+            if (context.eventName === "issue_comment") {
+              const iss = context.payload.issue;
+              const body = (context.payload.comment.body || "").trim().toLowerCase();
+              const actor = context.payload.comment.user.login;
+              const hasClaimLabel = (iss.labels || []).some(l => l.name === "claim");
+              if (!hasClaimLabel || iss.state !== "open" || body !== "/unclaim") return;
+              if (actor !== iss.user.login && actor !== owner) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: iss.number,
+                  body: `Only @${iss.user.login} (or the repo maintainer) can \`/unclaim\` this chunk.`
+                });
+                return;
+              }
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: iss.number,
+                body: `Claim released by @${actor}. This address range is now available again.`
+              });
+              await github.rest.issues.removeLabel({ owner, repo, issue_number: iss.number, name: "active-claim" }).catch(() => {});
+              await github.rest.issues.update({ owner, repo, issue_number: iss.number, state: "closed", state_reason: "not_planned" });
+              return;
+            }
+
+            // 3. New or reopened claim issue: validate format + check for address-range overlap
+            if (context.eventName === "issues") {
+              const iss = context.payload.issue;
+              const hasClaimLabel = (iss.labels || []).some(l => l.name === "claim");
+              if (!hasClaimLabel) return;
+
+              const parsed = parseClaim(iss.title);
+              if (!parsed || !VALID_SECTIONS.has(parsed.section)) {
+                await github.rest.issues.createComment({
+                  owner, repo, issue_number: iss.number,
+                  body: "Could not parse claim range from issue title. Expected `[Claim] <section>: 0xSTART-0xEND (N fns)` with a valid section slug (run `python3 scripts/claim.py next --section <slug> --open-issue` to generate automatically)."
+                });
+                return;
+              }
+
+              const open = await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, state: "open", labels: "claim", per_page: 100
+              });
+              for (const other of open) {
+                if (other.number === iss.number || other.pull_request) continue;
+                const op = parseClaim(other.title);
+                if (!op) continue;
+                if (parsed.start <= op.end && op.start <= parsed.end) {
+                  await github.rest.issues.createComment({
+                    owner, repo, issue_number: iss.number,
+                    body: `Address range overlaps active claim #${other.number} (\`${other.title}\` by @${other.user.login}). Closing to prevent duplicate work — run \`python3 scripts/claim.py next --section ${parsed.section} --open-issue\` to pick the next free chunk.`
+                  });
+                  await github.rest.issues.update({ owner, repo, issue_number: iss.number, state: "closed", state_reason: "not_planned" });
+                  return;
+                }
+              }
+
+              await ensureLabel("active-claim", "16a34a", "Verified non-overlapping decomp chunk claim");
+              await github.rest.issues.addLabels({ owner, repo, issue_number: iss.number, labels: ["active-claim"] });
+              await github.rest.issues.addAssignees({ owner, repo, issue_number: iss.number, assignees: [iss.user.login] }).catch(() => {});
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: iss.number,
+                body: [
+                  `Claim locked for @${iss.user.login} (**\`${parsed.section}\`** \`0x${parsed.start.toString(16).toUpperCase().padStart(8, "0")}-0x${parsed.end.toString(16).toUpperCase().padStart(8, "0")}\`).`,
+                  "",
+                  "### Agent / Contributor Checklist",
+                  `1. Write Phase 1 byte-exact functions in \`src/${parsed.section}/sub_XXXXXXXX.cpp\` (see \`AGENTS.md\` & \`agent_prompt.md\`).`,
+                  "2. Verify locally with `python3 scripts/verify_fn.py --no-record sub_XXXXXXXX src/.../sub_XXXXXXXX.cpp` (or `--hashes docs/target_hashes.json`).",
+                  `3. Open a PR referencing \`Closes #${iss.number}\` containing **only** your \`.cpp\` files (do **not** edit \`docs/progress.json\` or \`docs/PROGRESS.md\` — CI verifies byte-exact SHA-256 hashes and updates progress + GitHub Pages automatically on merge).`,
+                  "",
+                  "_Comment `/unclaim` to release early; inactive claims auto-release after 72 hours._"
+                ].join("\n")
+              });
+            }

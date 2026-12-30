@@ -1,0 +1,58 @@
+name: Sync Progress & Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "docs/progress.json"
+      - "docs/target_hashes.json"
+      - "scripts/progress.py"
+      - "scripts/dashboard.html"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Sync merged src/ matches into progress ledger and build site
+        run: |
+          python3 scripts/progress.py --sync-src --update-md --build-site _site
+          if [ -n "$(git status --porcelain docs/progress.json docs/PROGRESS.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/progress.json docs/PROGRESS.md
+            git commit -m "chore: sync progress ledger from merged src/ matches [skip ci]"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

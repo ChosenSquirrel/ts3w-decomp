@@ -23,5 +23,5 @@ jobs:
 
       - name: Check Python syntax & run self-tests
         run: |
-          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/verify_fn.py scripts/progress.py tests/test_scripts.py
+          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/export_hashes.py scripts/compile_msvc_compat.py scripts/verify_fn.py scripts/progress.py scripts/claim.py tests/test_scripts.py
           python3 -m unittest discover -s tests -v

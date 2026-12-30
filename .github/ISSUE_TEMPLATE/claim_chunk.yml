@@ -1,0 +1,41 @@
+name: Claim Decompilation Chunk
+description: Reserve a non-overlapping function range in a TS3W.exe section for yourself or your AI agent.
+title: "[Claim] <section>: 0x00500000-0x00504000 (25 fns)"
+labels: ["claim"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tip: Run `python3 scripts/claim.py next --section <slug> --count 25 --open-issue` to auto-select an unclaimed address range and fill this form automatically.
+        Our claim bot automatically checks for overlaps and releases inactive claims after **72 hours** (or when you comment `/unclaim`).
+  - type: dropdown
+    id: section
+    attributes:
+      label: Target Binary Section
+      options:
+        - low_engine (0x00401000-0x00419000)
+        - media_codecs (0x00419000-0x00446000)
+        - core_libs (0x00446000-0x00500000)
+        - utfwin_ui (0x00500000-0x00570000)
+        - anim_cas_gfx (0x00570000-0x00740000)
+        - script_audio (0x00740000-0x00930000)
+        - gameplay (0x00930000-0x00E44000)
+        - mono_vm (0x00E44000-0x00EC2000)
+        - audio_dsp (0x00EC2000-0x00F4A600)
+        - lua_runtime (0x00F4A600-0x00F6A500)
+        - crt_stl (0x00F6A500-0x01000000)
+    validations:
+      required: true
+  - type: input
+    id: range
+    attributes:
+      label: Address Range (inclusive)
+      description: Must match the title format `[Claim] <section>: 0xSTART-0xEND (N fns)`.
+      placeholder: "0x00500000-0x00504000"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Target Functions / Agent Notes (optional)
+      placeholder: Paste the function list from `scripts/claim.py next` or note which agent/model is running.
