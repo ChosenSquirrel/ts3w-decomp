@@ -7,14 +7,12 @@ Target binary: `TS3W.exe` (Retail 32-bit x86, MSVC 8.0 / linker 8.0, image base 
 - **Live Progress Dashboard (GitHub Pages):** [chosensquirrel.github.io/ts3w-decomp](https://chosensquirrel.github.io/ts3w-decomp/) · [docs/PROGRESS.md](docs/PROGRESS.md)
 - **Automated Agent & Contributor Claims:** See [AGENTS.md](AGENTS.md) (`scripts/claim.py` + automatic overlap bot + byte-exact SHA-256 PR verification in CI)
 
-[Sims 3 Address Library (s3al)](https://github.com/minervamagicka/s3al) by the s3al Contributors provides [cross-version symbol mappings](https://minervamagicka.github.io/s3al/) for Phase 2 reference. The library is released under the [MIT License](https://github.com/minervamagicka/s3al/blob/main/LICENSE).
-
 ## 1. Core Philosophy (The Two-Phase Rule)
 
 Modeled on the automated matching-decomp pipeline popularized by the *Fallout: New Vegas*, *Fallout 3*, and *Fallout 4* community projects:
 
 1. **Phase 1 — Byte-Exact Readable Pure C++ Only:** Do **not** guess human-readable names, classes, or comments while matching. Write minimal, readable C++ with **zero `__asm__`** (no inline assembly, no empty register-pin barriers, no register-SSA dumps like `r_eax`/`r_esi`, no `goto L_...`, no `volatile unsigned a1` hacks) until the compiled `.obj` matches the target function byte-for-byte. CI enforces both byte-exact SHA-256 verification and readability/hygiene checks on every PR.
-2. **Phase 2 — Cleanup & Annotation (Separate PR):** Only *after* a function is locked at `MATCH` may a contributor recover struct names, rename variables, document calling conventions, and cross-link signatures for ecosystem tools like **s3al (Sims 3 Address Library)**.
+2. **Phase 2 — Cleanup & Annotation (Separate PR):** Only *after* a function is locked at `MATCH` may a contributor recover struct names, rename variables, and document calling conventions while preserving byte match.
 
 **Never mix Phase 1 matching and Phase 2 refactoring in the same commit or Pull Request.**
 
@@ -44,8 +42,7 @@ ts3w-decomp/
 │   ├── target_hashes.json       # Zero-knowledge masked SHA-256 receipts for CI verification
 │   ├── progress.json            # Auto-updated match ledger (safe metadata only)
 │   ├── PROGRESS.md              # Auto-generated address & subsystem tracker
-│   ├── structs/                 # Recovered struct layouts (Phase 2)
-│   └── s3al_notes/              # Verified signatures/calling conventions for s3al
+│   └── structs/                 # Recovered struct layouts (Phase 2)
 ├── tests/
 │   └── test_scripts.py          # Self-tests for tooling (no retail binary required)
 └── agent_prompt.md              # Tight single-function prompt for AI agents
@@ -87,3 +84,7 @@ ts3w-decomp/
    ```bash
    python3 -m unittest discover -s tests -v
    ```
+
+## 4. External Naming References
+
+This project is independent and is not affiliated with any third-party Sims 3 modding or address-library project. For Phase 2 function/symbol naming reference, we cite the [Sims 3 Address Library (s3al)](https://github.com/minervamagicka/s3al) by the s3al Contributors ([MIT License](https://github.com/minervamagicka/s3al/blob/main/LICENSE)).
