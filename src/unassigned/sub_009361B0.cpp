@@ -1,14 +1,8 @@
-extern "C" char* __thiscall sub_009361B0(char* p, volatile unsigned a1) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
-    unsigned x0 = 0;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 0) = x0;
-    *(volatile unsigned*)(p + 4) = x0;
-    *(volatile unsigned*)(p + 8) = x0;
-    unsigned x1 = a1;
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    unsigned x2 = *(const volatile unsigned*)(x1 + 0);
-    __asm__ volatile("" : "+d"(x2) : : "memory");
-    *(volatile unsigned*)(p + 12) = x2;
-    return p;
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-misched=ilpmax
+extern "C" unsigned long long __thiscall sub_009361B0(char* self, unsigned a1) {
+    *(unsigned*)self = 0;
+    *(unsigned*)(self + 4) = 0;
+    *(unsigned*)(self + 8) = 0;
+    *(unsigned*)(self + 0xC) = *(const unsigned*)a1;
+    return ((unsigned long long)(*(const unsigned*)a1) << 32) | (unsigned)self;
 }

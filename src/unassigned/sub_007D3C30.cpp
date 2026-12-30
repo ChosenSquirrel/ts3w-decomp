@@ -1,17 +1,13 @@
-extern "C" char* __thiscall sub_007D3C30(char* p) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0x101A1F4u;
-    unsigned x0 = 0;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 12) = x0;
-    *(volatile unsigned*)(p + 16) = x0;
-    *(volatile unsigned*)(p + 20) = x0;
-    unsigned x1 = 0x101A1DCu;
-    __asm__ volatile("" : "+d"(x1) : : "memory");
-    *(volatile unsigned*)(p + 24) = x1;
-    *(volatile unsigned*)(p + 28) = x0;
-    *(volatile unsigned*)(p + 32) = x0;
-    *(volatile unsigned*)(p + 36) = x0;
-    *(volatile unsigned*)(p + 40) = x1;
-    return p;
+// compiler: clang-cl /GS- /O1 /clang:-mllvm /clang:-disable-copyprop
+extern "C" unsigned long long __thiscall sub_007D3C30(char* self) {
+    *(unsigned*)self = 0x101A1F4u;
+    *(unsigned*)(self + 0xC) = 0;
+    *(unsigned*)(self + 0x10) = 0;
+    *(unsigned*)(self + 0x14) = 0;
+    *(unsigned*)(self + 0x18) = 0x101A1DCu;
+    *(unsigned*)(self + 0x1C) = 0;
+    *(unsigned*)(self + 0x20) = 0;
+    *(unsigned*)(self + 0x24) = 0;
+    *(unsigned*)(self + 0x28) = 0x101A1DCu;
+    return ((unsigned long long)0x101A1DCu << 32) | (unsigned)self;
 }

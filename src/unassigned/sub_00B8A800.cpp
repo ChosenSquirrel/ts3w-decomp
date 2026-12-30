@@ -1,8 +1,8 @@
-extern "C" char* __thiscall sub_00B8A800(char* p) {
-    unsigned int a = 0;
-    __asm__("" : "+a"(p), "+c"(a));
-    *(unsigned int*)p = 0x106F8F8;
-    *(unsigned int*)(p + 0x4) = a;
-    *(unsigned int*)(p + 0x8) = a;
-    return p;
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-disable-copyprop
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_00B8A800(char* self) {
+    *(unsigned*)self = 0x106F8F8u;
+    *(unsigned*)(self + 4) = 0;
+    *(unsigned*)(self + 8) = 0;
+    return (unsigned)self;
 }

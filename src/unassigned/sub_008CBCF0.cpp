@@ -1,21 +1,16 @@
-extern "C" unsigned __thiscall sub_00406680(char*);
-extern "C" unsigned __thiscall sub_008CBA50(char*);
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-misched=ilpmin
+extern "C" void __thiscall sub_00406680(void*);
+extern "C" void __thiscall sub_008CBA50(void*);
 
-extern "C" char* __thiscall sub_008CBCF0(char* a) {
-    char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
-    sub_00406680(a);
-    *(volatile unsigned*)(p + 0) = 0x103C630u;
-    unsigned x1 = (unsigned)(p + 64);
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    *(volatile unsigned*)(p + 56) = 0xEE94EB82u;
-    sub_008CBA50((char*)x1);
-    *(volatile unsigned*)(p + 376) = 0x0u;
-    *(volatile unsigned*)(p + 396) = 0x103C604u;
-    unsigned x3 = 0x11C7E54u;
-    __asm__ volatile("" : "+a"(x3) : : "memory");
-    *(volatile unsigned*)(p + 384) = x3;
-    *(volatile unsigned*)(p + 388) = x3;
-    *(volatile unsigned*)(p + 392) = 0x11C7E55u;
-    return p;
+extern "C" unsigned __thiscall sub_008CBCF0(char* self) {
+    sub_00406680(self);
+    *(unsigned*)self = 0x103C630u;
+    *(unsigned*)(self + 0x38) = 0xEE94EB82u;
+    sub_008CBA50((void*)((unsigned)(self + 0x40)));
+    *(unsigned*)(self + 0x178) = 0;
+    *(unsigned*)(self + 0x18C) = 0x103C604u;
+    *(unsigned*)(self + 0x180) = 0x11C7E54u;
+    *(unsigned*)(self + 0x184) = 0x11C7E54u;
+    *(unsigned*)(self + 0x188) = 0x11C7E55u;
+    return (unsigned)self;
 }

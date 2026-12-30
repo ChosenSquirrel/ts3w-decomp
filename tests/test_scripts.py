@@ -292,10 +292,10 @@ class TestTooling(unittest.TestCase):
             self.assertEqual(flags, ["/clang:-mllvm", "/clang:-disable-copyprop"])
 
             f_msvc = tmp_path / "sub_00501010.cpp"
-            f_msvc.write_text("// compiler: msvc8 /arch:SSE2\nint f() { return 0; }\n", encoding="utf-8")
+            f_msvc.write_text("// compiler: msvc8 /GS- /arch:SSE2\nint f() { return 0; }\n", encoding="utf-8")
             comp2, flags2 = verify_fn.resolve_file_compiler(f_msvc, "clang-compat", [], "msvc8-wrap")
             self.assertEqual(comp2, "msvc8-wrap")
-            self.assertEqual(flags2, ["/arch:SSE2"])
+            self.assertEqual(flags2, ["/GS-", "/arch:SSE2"])
 
             for bad_dir in (
                 "// compiler: gcc -O2\nint f() { return 0; }\n",

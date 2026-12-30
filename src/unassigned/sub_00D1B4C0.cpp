@@ -1,12 +1,9 @@
-extern "C" void __thiscall sub_00D1B270(char*);
+// compiler: clang-cl /O1
+extern "C" void __thiscall sub_00D1B270(void*);
 
-extern "C" void __thiscall sub_00D1B4C0(char* p) {
-    char* q = p;
-    __asm__("" : "+S"(q));
-    sub_00D1B270(p);
-    int x = 0;
-    __asm__("" : "+a"(x));
-    *(volatile int*)(q + 104) = x;
-    *(volatile int*)(q + 96) = x;
-    *(volatile int*)(q + 100) = x;
+extern "C" void __thiscall sub_00D1B4C0(char* self) {
+    sub_00D1B270(self);
+    *(unsigned*)(self + 0x68) = 0;
+    *(unsigned*)(self + 0x60) = 0;
+    *(unsigned*)(self + 0x64) = 0;
 }
