@@ -13,7 +13,7 @@ Target binary: `TS3W.exe` (Retail 32-bit x86, MSVC 8.0 / linker 8.0, image base 
 
 Modeled on the automated matching-decomp pipeline popularized by the *Fallout: New Vegas*, *Fallout 3*, and *Fallout 4* community projects:
 
-1. **Phase 1 — Byte-Exact Match Only:** Do **not** guess human-readable names, classes, or comments while matching. Write minimal, assembly-faithful C++ using generic types and raw offsets (`int`, `uintptr_t`, `*(int*)(this + 0x14)`) until the compiled `.obj` matches the target function byte-for-byte.
+1. **Phase 1 — Byte-Exact Readable Pure C++ Only:** Do **not** guess human-readable names, classes, or comments while matching. Write minimal, readable C++ with **zero `__asm__`** (no inline assembly, no empty register-pin barriers, no register-SSA dumps like `r_eax`/`r_esi`, no `goto L_...`, no `volatile unsigned a1` hacks) until the compiled `.obj` matches the target function byte-for-byte. CI enforces both byte-exact SHA-256 verification and readability/hygiene checks on every PR.
 2. **Phase 2 — Cleanup & Annotation (Separate PR):** Only *after* a function is locked at `MATCH` may a contributor recover struct names, rename variables, document calling conventions, and cross-link signatures for ecosystem tools like **s3al (Sims 3 Address Library)**.
 
 **Never mix Phase 1 matching and Phase 2 refactoring in the same commit or Pull Request.**
@@ -22,27 +22,33 @@ Modeled on the automated matching-decomp pipeline popularized by the *Fallout: N
 
 ```text
 ts3w-decomp/
-├── .gitignore                 # Hard block on binaries & local dumps
-├── retail/                    # [GITIGNORED] Contributor drops local TS3W.exe here
-├── work/                      # [GITIGNORED] Local manifest.json & Ghidra project
-├── build/                     # [GITIGNORED] Compiled .obj artifacts
+├── .gitignore                   # Hard block on binaries, BYO toolchains & local dumps
+├── retail/                      # [GITIGNORED] Contributor drops local TS3W.exe here
+├── tools/                       # [GITIGNORED] Optional BYO MSVC 8.0 toolchain (tools/msvc8/bin/cl.exe)
+├── work/                        # [GITIGNORED] Local manifest.json & Ghidra project
+├── build/                       # [GITIGNORED] Compiled .obj artifacts
 ├── scripts/
-│   ├── setup.py               # Verifies TS3W.exe SHA-256 & invokes Ghidra export
-│   ├── export_functions.py    # Ghidra headless slicer -> work/manifest.json
-│   ├── verify_fn.py           # Compiles candidate .cpp & diffs masked bytes
-│   ├── progress.py            # Live progress CLI/web server & PROGRESS.md generator
-│   └── dashboard.html         # Browser progress map UI served by progress.py --serve
+│   ├── setup.py                 # Verifies TS3W.exe SHA-256 & invokes Ghidra export
+│   ├── export_functions.py      # Ghidra headless slicer -> work/manifest.json
+│   ├── export_hashes.py         # Exports zero-knowledge SHA-256 receipts -> docs/target_hashes.json
+│   ├── compile_msvc_compat.py   # Linux/CI compiler wrapper (clang-cl + GNU as {load})
+│   ├── compile_msvc8.py         # BYO MSVC 8.0 (cl.exe 14.00.50727) wrapper (native or wibo/wine)
+│   ├── verify_fn.py             # Enforces hygiene/readability & verifies byte-exact SHA-256 matches
+│   ├── claim.py                 # Automated conflict-free section chunk claimer
+│   ├── progress.py              # Live progress CLI/web server & PROGRESS.md generator
+│   └── dashboard.html           # Browser progress map UI served by progress.py --serve
 ├── src/
 │   └── <subsystem>/
-│       └── sub_00401000.cpp   # One function per file until linked
+│       └── sub_00401000.cpp     # One readable pure-C++ function per file
 ├── docs/
-│   ├── progress.json          # Auto-updated match ledger (safe metadata only)
-│   ├── PROGRESS.md            # Auto-generated address & subsystem tracker
-│   ├── structs/               # Recovered struct layouts (Phase 2)
-│   └── s3al_notes/            # Verified signatures/calling conventions for s3al
+│   ├── target_hashes.json       # Zero-knowledge masked SHA-256 receipts for CI verification
+│   ├── progress.json            # Auto-updated match ledger (safe metadata only)
+│   ├── PROGRESS.md              # Auto-generated address & subsystem tracker
+│   ├── structs/                 # Recovered struct layouts (Phase 2)
+│   └── s3al_notes/              # Verified signatures/calling conventions for s3al
 ├── tests/
-│   └── test_scripts.py        # Self-tests for tooling (no retail binary required)
-└── agent_prompt.md            # Tight single-function prompt for AI agents
+│   └── test_scripts.py          # Self-tests for tooling (no retail binary required)
+└── agent_prompt.md              # Tight single-function prompt for AI agents
 ```
 
 ## 3. Quick Start
@@ -57,11 +63,20 @@ ts3w-decomp/
    python scripts/setup.py --ghidra-headless C:\path\to\ghidra\support\analyzeHeadless.bat
    ```
    Use `--check-only` to compute/verify the SHA-256 without launching Ghidra.
-3. Implement a single function in `src/<subsystem>/sub_<ADDR>.cpp` (Phase 1 rules) and verify it against your local manifest:
+3. Implement a single readable pure-C++ function in `src/<subsystem>/sub_<ADDR>.cpp` (Phase 1 rules, zero `__asm__`) and verify it against your local manifest or zero-knowledge receipts:
    ```bash
-   python3 scripts/verify_fn.py sub_00401000 src/<subsystem>/sub_00401000.cpp
+   # Default Linux / CI compiler (clang-cl + GNU as {load}):
+   python3 scripts/verify_fn.py --no-record \
+     --compiler "python3 scripts/compile_msvc_compat.py" \
+     sub_00401000 src/<subsystem>/sub_00401000.cpp
+
+   # Exact CI zero-knowledge SHA-256 verification (no TS3W.exe needed):
+   python3 scripts/verify_fn.py --hashes docs/target_hashes.json \
+     --compiler "python3 scripts/compile_msvc_compat.py" \
+     --verify-files src/<subsystem>/sub_00401000.cpp
    ```
-   Override the compiler with `--compiler` or `TS3W_CL` (e.g., `wine cl.exe` or `clang-cl`), or pass a precompiled `--obj build/sub_00401000.obj`.
+   - **Per-file compiler directives:** A file may declare safe codegen flags on line 1 (validated against an allowlist in `scripts/verify_fn.py`), e.g. `// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop` or `// compiler: msvc8`.
+   - **BYO MSVC 8.0 (`cl.exe` 14.00.50727 / VS 2005 SP1):** To match functions that require original MSVC 8.0 codegen (CSR push order, EBP frames, deferred `add esp`), place your own VS 2005 SP1 compiler in `tools/msvc8/bin/cl.exe` (gitignored, or set `$TS3W_MSVC8_CL`) and run with `--compiler "python3 scripts/compile_msvc8.py"` (or add `// compiler: msvc8` at the top of the file). On Linux/macOS, `scripts/compile_msvc8.py` runs `cl.exe` automatically via `wibo`, `wine`, or `wine64` (override with `$TS3W_WINE`).
 4. Watch live decompilation progress (auto-updated whenever `verify_fn.py` hits `MATCH`):
    ```bash
    python3 scripts/progress.py --serve       # Live browser dashboard + binary sections map

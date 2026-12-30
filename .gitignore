@@ -1,5 +1,6 @@
-# Hard block on retail binaries, managed DLLs, symbols, & local dumps
+# Hard block on retail binaries, BYO toolchains, managed DLLs, symbols, & local dumps
 retail/
+tools/
 work/
 build/
 _site/

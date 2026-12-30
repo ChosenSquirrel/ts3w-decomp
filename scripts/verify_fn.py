@@ -29,6 +29,16 @@ _CPP_COMMENT_RE = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 _ASM_KEYWORD_RE = re.compile(r"\b(?:__asm__|__asm|_asm|asm)\b")
 _ASM_VOLATILE_RE = re.compile(r"\s*(?:(?:__volatile__|volatile)\s*)?\(")
 _BARRIER_ONLY_RE = re.compile(r"^(?:#\d+)?$")
+# Mechanical register-SSA patterns forbidden in new readable C++ submissions.
+_REG_SSA_RE = re.compile(r"\b(?:r_eax|r_ecx|r_edx|r_ebx|r_esi|r_edi|r_esp|r_ebp|fp\d+)\b")
+_VOL_PARAM_RE = re.compile(r"\bvolatile\s+(?:unsigned|int|short|char|float|double)\s+a\d+\b")
+_GOTO_HEX_RE = re.compile(r"\bgoto\s+L_[0-9A-Fa-f]+\b")
+# Optional first-lines directive: `// compiler: clang-cl|msvc8 [safe flags...]`
+_COMPILER_DIRECTIVE_RE = re.compile(r"^\s*//\s*compiler\s*:\s*([A-Za-z0-9_.-]+)(.*)$", re.M)
+_ALLOWED_DIRECTIVE_COMPILERS = {"clang-cl", "msvc8"}
+_SAFE_STD_FLAG_RE = re.compile(r"^/(?:O[12s]|Oy-?|arch:(?:IA32|SSE|SSE2)|fp:(?:precise|fast|strict))$")
+_SAFE_MLLVM_ARG_RE = re.compile(r"^/clang:-[a-z][a-z0-9-]*(?:=[a-zA-Z0-9_.,-]+)?$")
+_BLOCKED_MLLVM_PREFIXES = ("/clang:-load", "/clang:-plugin", "/clang:-pass-plugin", "/clang:-debug-pass", "/clang:-print-", "/clang:-save-")
 FN_FILE_RE = re.compile(r"^sub_[0-9A-Fa-f]{8}\.cpp$")
 
 IMAGE_FILE_MACHINE_I386 = 0x014C
@@ -187,8 +197,71 @@ def lookup_function(manifest: dict, fn_id: str) -> tuple[str, dict]:
     raise KeyError(f"Function '{fn_id}' not found in manifest")
 
 
-def check_source_hygiene(cpp_path: Path) -> str | None:
-    """Return an error if a candidate .cpp contains raw machine-code directives or inline x86 asm."""
+def default_msvc8_compiler() -> str:
+    env_c = os.environ.get("TS3W_MSVC8_COMPILER")
+    if env_c:
+        return env_c
+    return f"{shlex.quote(sys.executable)} {shlex.quote(str(ROOT / 'scripts' / 'compile_msvc8.py'))}"
+
+
+def _validate_directive_flags(compiler_name: str, flags: list[str]) -> list[str]:
+    """Validate per-file `// compiler:` flags against a strict codegen-only allowlist."""
+    if compiler_name not in _ALLOWED_DIRECTIVE_COMPILERS:
+        raise ValueError(f"unsupported compiler directive '{compiler_name}' (allowed: clang-cl, msvc8)")
+    i = 0
+    while i < len(flags):
+        tok = flags[i]
+        if _SAFE_STD_FLAG_RE.fullmatch(tok):
+            i += 1
+            continue
+        if compiler_name == "clang-cl" and tok == "/clang:-mllvm":
+            if i + 1 >= len(flags):
+                raise ValueError("incomplete /clang:-mllvm flag in compiler directive")
+            nxt = flags[i + 1]
+            if not _SAFE_MLLVM_ARG_RE.fullmatch(nxt) or any(nxt.startswith(p) for p in _BLOCKED_MLLVM_PREFIXES):
+                raise ValueError(f"disallowed LLVM option '{nxt}' in compiler directive")
+            i += 2
+            continue
+        raise ValueError(f"disallowed flag '{tok}' in compiler directive")
+    return flags
+
+
+def parse_compiler_directive(cpp_path: Path) -> tuple[str | None, list[str]]:
+    """Parse and validate an optional `// compiler: <name> [flags...]` header directive."""
+    try:
+        head = "\n".join(cpp_path.read_text(encoding="utf-8").splitlines()[:5])
+    except OSError:
+        return None, []
+    m = _COMPILER_DIRECTIVE_RE.search(head)
+    if not m:
+        return None, []
+    name = m.group(1).strip().lower()
+    extra = shlex.split(m.group(2).strip()) if m.group(2).strip() else []
+    _validate_directive_flags(name, extra)
+    return name, extra
+
+
+def resolve_file_compiler(
+    cpp_path: Path,
+    default_comp: str,
+    default_flags: list[str],
+    msvc8_comp: str,
+) -> tuple[str, list[str]]:
+    """Select compiler + flags for a file, honoring `// compiler: clang-cl|msvc8 [flags]`."""
+    directive, dir_flags = parse_compiler_directive(cpp_path)
+    if directive == "msvc8":
+        return msvc8_comp, [*default_flags, *dir_flags]
+    return default_comp, [*default_flags, *dir_flags]
+
+
+def check_source_hygiene(cpp_path: Path, *, allow_barriers: bool = False) -> str | None:
+    """Return an error if a candidate .cpp violates hygiene or readability rules.
+
+    Always rejects raw machine-code directives (`.byte`, `_emit`, etc.) and any
+    non-empty inline x86 assembly. By default (`allow_barriers=False`), also rejects
+    empty `__asm__` barriers and mechanical register-SSA dumps (`r_eax`, `goto L_...`,
+    `volatile unsigned a1`, `fp1`).
+    """
     try:
         text = cpp_path.read_text(encoding="utf-8")
     except OSError as exc:
@@ -198,6 +271,8 @@ def check_source_hygiene(cpp_path: Path) -> str | None:
         return f"forbidden raw machine-code directive '{hit.group(0)}' in {cpp_path}"
     stripped = _CPP_COMMENT_RE.sub("", text)
     for m in _ASM_KEYWORD_RE.finditer(stripped):
+        if not allow_barriers:
+            return f"forbidden inline assembly ('{m.group(0)}') in {cpp_path}; write pure readable C++ with zero __asm__"
         vm = _ASM_VOLATILE_RE.match(stripped, m.end())
         if not vm:
             return f"forbidden inline assembly block ('{m.group(0)}') in {cpp_path}"
@@ -226,6 +301,15 @@ def check_source_hygiene(cpp_path: Path) -> str | None:
         if not lits or not _BARRIER_ONLY_RE.fullmatch(joined):
             preview = joined[:40]
             return f"forbidden inline x86 assembly ('{preview}') in {cpp_path}; write pure C++ instead"
+    if not allow_barriers:
+        for label, rx in (
+            ("register-SSA variable", _REG_SSA_RE),
+            ("volatile parameter hack", _VOL_PARAM_RE),
+            ("disassembly goto label", _GOTO_HEX_RE),
+        ):
+            bad = rx.search(stripped)
+            if bad:
+                return f"unreadable {label} ('{bad.group(0)}') in {cpp_path}; write clean idiomatic C++"
     return None
 
 
@@ -262,6 +346,9 @@ def verify_files_with_hashes(
     hashes_path: Path,
     compiler: str,
     extra_flags: list[str],
+    *,
+    allow_barriers: bool = False,
+    compiler_msvc8: str | None = None,
 ) -> int:
     """Batch-verify candidate .cpp files against docs/target_hashes.json (for public CI)."""
     if not hashes_path.is_file():
@@ -272,6 +359,7 @@ def verify_files_with_hashes(
         print("[verify] No candidate .cpp files to verify.")
         return 0
 
+    msvc8_comp = compiler_msvc8 or default_msvc8_compiler()
     passed = 0
     failed = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -286,14 +374,20 @@ def verify_files_with_hashes(
                 print(f"[verify] FAIL {src}: {key} not found in {hashes_path.name}", file=sys.stderr)
                 failed += 1
                 continue
-            hygiene_err = check_source_hygiene(src)
+            hygiene_err = check_source_hygiene(src, allow_barriers=allow_barriers)
             if hygiene_err:
                 print(f"[verify] FAIL {src}: {hygiene_err}", file=sys.stderr)
                 failed += 1
                 continue
+            try:
+                file_compiler, file_flags = resolve_file_compiler(src, compiler, extra_flags, msvc8_comp)
+            except ValueError as exc:
+                print(f"[verify] FAIL {src}: {exc}", file=sys.stderr)
+                failed += 1
+                continue
             obj_path = tmp_dir / f"{key}.obj"
             try:
-                compile_candidate(src, obj_path, compiler, extra_flags)
+                compile_candidate(src, obj_path, file_compiler, file_flags)
                 actual, obj_masked = extract_coff_code_section(obj_path.read_bytes())
             except (FileNotFoundError, OSError, ValueError, subprocess.CalledProcessError) as exc:
                 print(f"[verify] FAIL {src}: compile/COFF error: {exc}", file=sys.stderr)
@@ -335,6 +429,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Compiler command (default: $TS3W_CL, cl.exe, or clang-cl on PATH)",
     )
     parser.add_argument(
+        "--compiler-msvc8",
+        default=default_msvc8_compiler(),
+        help="Compiler command for files with `// compiler: msvc8` (default: scripts/compile_msvc8.py)",
+    )
+    parser.add_argument(
+        "--allow-legacy-barriers",
+        action="store_true",
+        help="Allow legacy empty __asm__ register-pin barriers and register-SSA locals (for auditing older files)",
+    )
+    parser.add_argument(
         "--flags",
         default=os.environ.get("TS3W_CL_FLAGS", ""),
         help="Extra compiler flags (split with shlex)",
@@ -355,7 +459,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.verify_files:
         hashes_path = args.hashes or DEFAULT_HASHES
-        return verify_files_with_hashes(args.verify_files, hashes_path, args.compiler, shlex.split(args.flags))
+        return verify_files_with_hashes(
+            args.verify_files,
+            hashes_path,
+            args.compiler,
+            shlex.split(args.flags),
+            allow_barriers=args.allow_legacy_barriers,
+            compiler_msvc8=args.compiler_msvc8,
+        )
 
     if not args.function:
         parser.error("Provide a function key (or use --verify-files)")
@@ -375,13 +486,20 @@ def main(argv: list[str] | None = None) -> int:
         obj_path = args.obj
         if obj_path is None:
             assert args.source is not None
-            hygiene_err = check_source_hygiene(args.source)
+            hygiene_err = check_source_hygiene(args.source, allow_barriers=args.allow_legacy_barriers)
             if hygiene_err:
                 print(f"[verify] ERROR: {hygiene_err}", file=sys.stderr)
                 return 1
+            try:
+                file_compiler, file_flags = resolve_file_compiler(
+                    args.source, args.compiler, shlex.split(args.flags), args.compiler_msvc8
+                )
+            except ValueError as exc:
+                print(f"[verify] ERROR: {exc}", file=sys.stderr)
+                return 1
             obj_path = DEFAULT_BUILD_DIR / f"{key}.obj"
             try:
-                compile_candidate(args.source, obj_path, args.compiler, shlex.split(args.flags))
+                compile_candidate(args.source, obj_path, file_compiler, file_flags)
             except (FileNotFoundError, subprocess.CalledProcessError) as exc:
                 print(f"[verify] ERROR: Compilation failed: {exc}", file=sys.stderr)
                 return 1
@@ -411,9 +529,20 @@ def main(argv: list[str] | None = None) -> int:
     obj_path = args.obj
     if obj_path is None:
         assert args.source is not None
+        hygiene_err = check_source_hygiene(args.source, allow_barriers=args.allow_legacy_barriers)
+        if hygiene_err:
+            print(f"[verify] ERROR: {hygiene_err}", file=sys.stderr)
+            return 1
+        try:
+            file_compiler, file_flags = resolve_file_compiler(
+                args.source, args.compiler, shlex.split(args.flags), args.compiler_msvc8
+            )
+        except ValueError as exc:
+            print(f"[verify] ERROR: {exc}", file=sys.stderr)
+            return 1
         obj_path = DEFAULT_BUILD_DIR / f"{key}.obj"
         try:
-            compile_candidate(args.source, obj_path, args.compiler, shlex.split(args.flags))
+            compile_candidate(args.source, obj_path, file_compiler, file_flags)
         except (FileNotFoundError, subprocess.CalledProcessError) as exc:
             print(f"[verify] ERROR: Compilation failed: {exc}", file=sys.stderr)
             return 1

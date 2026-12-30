@@ -14,7 +14,7 @@ jobs:
       - name: Block retail binaries & local dumps
         shell: bash
         run: |
-          bad=$(git ls-files | grep -Ei '(^(retail|work|build)/|\.(exe|dll|pdb|obj|lib|idb|i64|gpr|gzf|bin|dmp|raw)$|(^|/)manifest\.json$)' || true)
+          bad=$(git ls-files | grep -Ei '(^(retail|tools|work|build)/|\.(exe|dll|pdb|obj|lib|idb|i64|gpr|gzf|bin|dmp|raw)$|(^|/)manifest\.json$)' || true)
           if [ -n "$bad" ]; then
             echo "Blocked binary/dump files committed:"
             echo "$bad"
@@ -23,5 +23,5 @@ jobs:
 
       - name: Check Python syntax & run self-tests
         run: |
-          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/export_hashes.py scripts/compile_msvc_compat.py scripts/verify_fn.py scripts/progress.py scripts/claim.py tests/test_scripts.py
+          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/export_hashes.py scripts/compile_msvc_compat.py scripts/compile_msvc8.py scripts/verify_fn.py scripts/progress.py scripts/claim.py tests/test_scripts.py
           python3 -m unittest discover -s tests -v

@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import claim as claim_mod  # noqa: E402
+import compile_msvc8  # noqa: E402
 import export_hashes  # noqa: E402
 import progress as progress_mod  # noqa: E402
 import setup as setup_mod  # noqa: E402
@@ -256,15 +257,77 @@ class TestTooling(unittest.TestCase):
             bad_msvc = Path(tmp) / "sub_00401002.cpp"
             bad_msvc.write_text("void f() { __asm { nop } }\n", encoding="utf-8")
             self.assertIsNotNone(verify_fn.check_source_hygiene(bad_msvc))
+            # Strict mode (default) rejects empty __asm__ barriers and register-SSA dumps
             good_cpp = Path(tmp) / "sub_00401004.cpp"
             good_cpp.write_text('void f(int x) { __asm__("" : "+a"(x)); }\n', encoding="utf-8")
-            self.assertIsNone(verify_fn.check_source_hygiene(good_cpp))
+            self.assertIsNotNone(verify_fn.check_source_hygiene(good_cpp))
+            self.assertIsNone(verify_fn.check_source_hygiene(good_cpp, allow_barriers=True))
             good_tag = Path(tmp) / "sub_00401008.cpp"
             good_tag.write_text('void f() { __asm__ volatile("#1"); }\n', encoding="utf-8")
-            self.assertIsNone(verify_fn.check_source_hygiene(good_tag))
+            self.assertIsNotNone(verify_fn.check_source_hygiene(good_tag))
+            self.assertIsNone(verify_fn.check_source_hygiene(good_tag, allow_barriers=True))
+            for name, src in [
+                ("sub_00401010.cpp", "unsigned f() { unsigned r_eax = 1; return r_eax; }\n"),
+                ("sub_00401014.cpp", "void f(volatile unsigned a1) { (void)a1; }\n"),
+                ("sub_00401018.cpp", "void f(int x) { if (x) goto L_1A; L_1A: return; }\n"),
+                ("sub_0040101C.cpp", "double f(double x) { double fp1 = x; return fp1; }\n"),
+            ]:
+                p = Path(tmp) / name
+                p.write_text(src, encoding="utf-8")
+                self.assertIsNotNone(verify_fn.check_source_hygiene(p))
             good_pure = Path(tmp) / "sub_0040100C.cpp"
             good_pure.write_text("int f(int x) { return x + 1; }\n", encoding="utf-8")
             self.assertIsNone(verify_fn.check_source_hygiene(good_pure))
+
+    def test_compiler_directives_and_msvc8_wrapper(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            f_clang = tmp_path / "sub_00501000.cpp"
+            f_clang.write_text(
+                "// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop\nint f() { return 0; }\n",
+                encoding="utf-8",
+            )
+            comp, flags = verify_fn.resolve_file_compiler(f_clang, "clang-compat", [], "msvc8-wrap")
+            self.assertEqual(comp, "clang-compat")
+            self.assertEqual(flags, ["/clang:-mllvm", "/clang:-disable-copyprop"])
+
+            f_msvc = tmp_path / "sub_00501010.cpp"
+            f_msvc.write_text("// compiler: msvc8 /arch:SSE2\nint f() { return 0; }\n", encoding="utf-8")
+            comp2, flags2 = verify_fn.resolve_file_compiler(f_msvc, "clang-compat", [], "msvc8-wrap")
+            self.assertEqual(comp2, "msvc8-wrap")
+            self.assertEqual(flags2, ["/arch:SSE2"])
+
+            for bad_dir in (
+                "// compiler: gcc -O2\nint f() { return 0; }\n",
+                "// compiler: clang-cl /clang:-fplugin=/tmp/evil.so\nint f() { return 0; }\n",
+                "// compiler: clang-cl /clang:-mllvm /clang:-load=/tmp/x\nint f() { return 0; }\n",
+                "// compiler: msvc8 /Fo/tmp/override.obj\nint f() { return 0; }\n",
+            ):
+                f_bad = tmp_path / "sub_00501020.cpp"
+                f_bad.write_text(bad_dir, encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    verify_fn.parse_compiler_directive(f_bad)
+
+            # Verify compile_msvc8.py command translation (Wine/wibo + native Windows)
+            cl = tmp_path / "cl.exe"
+            obj = tmp_path / "out.obj"
+            cmd_wine, out_obj = compile_msvc8.build_msvc8_command(
+                ["-m32", "/nologo", "/c", "/O2", "/arch:IA32", "/arch:SSE2", f"/Fo{obj}", str(f_msvc)],
+                cl_path=cl,
+                runner="/usr/bin/wibo",
+            )
+            self.assertEqual(out_obj, obj)
+            self.assertEqual(cmd_wine[0], "/usr/bin/wibo")
+            self.assertNotIn("-m32", cmd_wine)
+            self.assertNotIn("/arch:IA32", cmd_wine)
+            self.assertIn("/arch:SSE2", cmd_wine)
+            self.assertTrue(any(a.startswith("/FoZ:") for a in cmd_wine))
+            cmd_win, _ = compile_msvc8.build_msvc8_command(
+                ["/c", f"/Fo{obj}", str(f_msvc)],
+                cl_path=cl,
+                runner=None,
+            )
+            self.assertEqual(cmd_win[0], str(cl))
 
     def test_claim_picker_skips_matched_and_claimed_and_sync_src(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

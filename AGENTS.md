@@ -3,9 +3,10 @@
 This repository uses an automated, conflict-free **claim → match → cryptographic CI verify → auto-publish** pipeline so multiple human contributors and AI agents can work on `TS3W.exe` sections concurrently without stepping on each other.
 
 ## Hard Rules (Enforced by CI)
-1. **BYO-Binary:** Never commit `TS3W.exe`, `.obj`/`.dll`/`.pdb`/`.asm`/`.bin`, or `work/manifest.json`.
-2. **Phase 1 Byte-Exact Pure C++ Only:** Follow [agent_prompt.md](agent_prompt.md). Write minimal readable C++ in `src/<section>/sub_XXXXXXXX.cpp` (target zero `__asm__`). Do **not** use raw machine-code directives (`.byte`, `.word`, `.long`, `.quad`, `.ascii`, `.incbin`, `_emit`) or inline x86 assembly instructions inside `__asm__` blocks (enforced by CI).
-3. **Never Edit Progress Files in a Match PR:** Do **not** modify `docs/progress.json`, `docs/PROGRESS.md`, or `docs/target_hashes.json` in a PR that adds `src/**/*.cpp`. GitHub Actions verifies every `.cpp` cryptographically against `docs/target_hashes.json` on the PR and automatically updates progress + GitHub Pages when merged.
+1. **BYO-Binary & BYO-Toolchain:** Never commit `TS3W.exe`, `tools/` (BYO MSVC `cl.exe` / SDKs), `.obj`/`.dll`/`.pdb`/`.asm`/`.bin`, or `work/manifest.json`.
+2. **Phase 1 Byte-Exact Readable Pure C++ Only:** Follow [agent_prompt.md](agent_prompt.md). Write minimal, human-readable C++ in `src/<section>/sub_XXXXXXXX.cpp` with **strictly zero `__asm__`**. CI (`scripts/verify_fn.py`) rejects raw machine-code directives (`.byte`, `.long`, `_emit`), any inline assembly (including empty `__asm__` barriers on new PRs), and mechanical register-SSA dumps (`r_eax`/`r_ecx`/`r_esi`, `fp1`, `goto L_...`, `volatile unsigned a1`).
+3. **Safe Per-File Compiler Directives:** If a function needs a specific codegen switch or BYO MSVC 8.0, put an allowlisted directive on line 1 (e.g. `// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop` or `// compiler: msvc8`). Arbitrary flags/plugins are rejected by CI.
+4. **Never Edit Progress Files in a Match PR:** Do **not** modify `docs/progress.json`, `docs/PROGRESS.md`, or `docs/target_hashes.json` in a PR that adds `src/**/*.cpp`. GitHub Actions verifies every `.cpp` cryptographically against `docs/target_hashes.json` on the PR and automatically updates progress + GitHub Pages when merged.
 
 ## 4-Step Autonomous Workflow
 
@@ -29,8 +30,14 @@ The claims bot checks for VA range overlaps automatically, locks the chunk for y
 ### 3. Implement & Verify Byte-Exact Locally
 Place each matched function in `src/<section>/sub_XXXXXXXX.cpp` and verify with `--no-record` (so you don't dirty `docs/progress.json`):
 ```bash
+# Default Linux / CI compiler (clang-cl + GNU as {load}):
 python3 scripts/verify_fn.py --no-record \
   --compiler "python3 scripts/compile_msvc_compat.py" \
+  sub_00501000 src/utfwin_ui/sub_00501000.cpp
+
+# Optional BYO MSVC 8.0 (place VS 2005 SP1 cl.exe in tools/msvc8/bin/cl.exe, gitignored):
+python3 scripts/verify_fn.py --no-record \
+  --compiler "python3 scripts/compile_msvc8.py" \
   sub_00501000 src/utfwin_ui/sub_00501000.cpp
 ```
 You can also test the exact CI zero-knowledge SHA-256 verifier locally:
@@ -39,6 +46,7 @@ python3 scripts/verify_fn.py --hashes docs/target_hashes.json \
   --compiler "python3 scripts/compile_msvc_compat.py" \
   --verify-files src/utfwin_ui/sub_00501000.cpp
 ```
+Files starting with `// compiler: clang-cl ...` or `// compiler: msvc8` are routed automatically by `scripts/verify_fn.py`. Use `--allow-legacy-barriers` only when auditing older grandfathered `barrier_cpp` files already in `src/`.
 
 ### 4. Open a PR (`src/**/*.cpp` Only)
 Commit **only** your new `src/<section>/sub_XXXXXXXX.cpp` files, reference `Closes #<claim_issue>` in the PR body, and open a pull request to `main`:
