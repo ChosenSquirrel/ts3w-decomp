@@ -1,10 +1,9 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00444770(char* a0) {
-    char* x1 = a0;
-    __asm__ volatile("" : "+S"(x1) : : "memory");
-    *(volatile unsigned*)((uintptr_t)x1) = 0xF9EAF0u;
-    using F3 = unsigned (__stdcall*)();
-    unsigned x2 = (*(F3*)(uintptr_t)0xF9EB3Cu)();
-    *(volatile unsigned char*)((uintptr_t)x1 + 4u) = 0u;
-    return (unsigned)x2;
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
+using Fn = unsigned (__stdcall*)();
+
+extern "C" unsigned __thiscall sub_00444770(char* p) {
+    *(unsigned*)p = 0xF9EAF0;
+    unsigned result = (*(Fn*)0xF9EB3C)();
+    p[4] = 0;
+    return result;
 }

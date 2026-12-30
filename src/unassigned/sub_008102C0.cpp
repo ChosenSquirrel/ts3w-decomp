@@ -1,24 +1,12 @@
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
 extern "C" void __cdecl sub_004E3F70(void*);
 extern "C" unsigned __thiscall sub_00810230(char*);
 
-extern "C" __attribute__((no_stack_protector)) void __thiscall sub_008102C0(char* a) {
-    char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
-    unsigned x0 = *(const volatile unsigned*)(p + 64);
-    __asm__ volatile("" : "+a"(x0) : : "memory");
-    if (x0)
-        sub_004E3F70((void*)x0);
-    unsigned x1 = *(const volatile unsigned*)(p + 48);
-    __asm__ volatile("" : "+a"(x1) : : "memory");
-    if (x1)
-        sub_004E3F70((void*)x1);
-    unsigned x2 = *(const volatile unsigned*)(p + 32);
-    __asm__ volatile("" : "+a"(x2) : : "memory");
-    if (x2)
-        sub_004E3F70((void*)x2);
-    unsigned x3 = *(const volatile unsigned*)(p + 16);
-    __asm__ volatile("" : "+a"(x3) : : "memory");
-    if (x3)
-        sub_004E3F70((void*)x3);
+extern "C" void __thiscall sub_008102C0(char* p) {
+#pragma clang loop unroll(full)
+    for (int offset = 64; offset >= 16; offset -= 16) {
+        if (void* ptr = *(void* volatile*)(p + offset))
+            sub_004E3F70(ptr);
+    }
     sub_00810230(p);
 }

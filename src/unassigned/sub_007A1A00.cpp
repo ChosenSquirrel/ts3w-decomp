@@ -1,49 +1,8 @@
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
 extern "C" unsigned __thiscall sub_007C1620(char*);
 
-extern "C" void __thiscall sub_007A1A00(char* a) {
-    char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
-    unsigned x0 = (unsigned)(p + 74144);
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    sub_007C1620((char*)x0);
-    unsigned x2 = (unsigned)(p + 68848);
-    __asm__ volatile("" : "+c"(x2) : : "memory");
-    sub_007C1620((char*)x2);
-    unsigned x4 = (unsigned)(p + 63552);
-    __asm__ volatile("" : "+c"(x4) : : "memory");
-    sub_007C1620((char*)x4);
-    unsigned x6 = (unsigned)(p + 58256);
-    __asm__ volatile("" : "+c"(x6) : : "memory");
-    sub_007C1620((char*)x6);
-    unsigned x8 = (unsigned)(p + 52960);
-    __asm__ volatile("" : "+c"(x8) : : "memory");
-    sub_007C1620((char*)x8);
-    unsigned x10 = (unsigned)(p + 47664);
-    __asm__ volatile("" : "+c"(x10) : : "memory");
-    sub_007C1620((char*)x10);
-    unsigned x12 = (unsigned)(p + 42368);
-    __asm__ volatile("" : "+c"(x12) : : "memory");
-    sub_007C1620((char*)x12);
-    unsigned x14 = (unsigned)(p + 37072);
-    __asm__ volatile("" : "+c"(x14) : : "memory");
-    sub_007C1620((char*)x14);
-    unsigned x16 = (unsigned)(p + 31776);
-    __asm__ volatile("" : "+c"(x16) : : "memory");
-    sub_007C1620((char*)x16);
-    unsigned x18 = (unsigned)(p + 26480);
-    __asm__ volatile("" : "+c"(x18) : : "memory");
-    sub_007C1620((char*)x18);
-    unsigned x20 = (unsigned)(p + 21184);
-    __asm__ volatile("" : "+c"(x20) : : "memory");
-    sub_007C1620((char*)x20);
-    unsigned x22 = (unsigned)(p + 15888);
-    __asm__ volatile("" : "+c"(x22) : : "memory");
-    sub_007C1620((char*)x22);
-    unsigned x24 = (unsigned)(p + 10592);
-    __asm__ volatile("" : "+c"(x24) : : "memory");
-    sub_007C1620((char*)x24);
-    unsigned x26 = (unsigned)(p + 5296);
-    __asm__ volatile("" : "+c"(x26) : : "memory");
-    sub_007C1620((char*)x26);
-    sub_007C1620(p);
+extern "C" void __thiscall sub_007A1A00(char* p) {
+#pragma clang loop unroll(full)
+    for (int i = 14; i >= 0; --i)
+        sub_007C1620(p + i * 5296);
 }
