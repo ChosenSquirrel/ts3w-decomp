@@ -1,14 +1,7 @@
-#include <stdint.h>
-extern "C" void __cdecl sub_0059ECE0();
+// compiler: clang-cl /clang:-mllvm /clang:-disable-branch-fold
+extern "C" void __thiscall sub_0059ECE0(void*);
 
-extern "C" __attribute__((no_stack_protector)) void __cdecl sub_00588DF0() {
-    unsigned r_ecx;
-    r_ecx = *(const volatile unsigned*)(uintptr_t)0x11CE3F4u;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
-    if (__builtin_expect(((r_ecx) == 0), 0)) goto L_F;
-    __asm__ volatile("");
-    sub_0059ECE0();
-    return;
-    L_F:
-    return;
+extern "C" void __cdecl sub_00588DF0(void) {
+    if ((*(const unsigned*)0x011CE3F4u) == 0) return;
+    sub_0059ECE0((void*)(*(const unsigned*)0x011CE3F4u));
 }

@@ -1,12 +1,11 @@
-extern "C" void __thiscall sub_0080D810(char*);
-extern "C" void __cdecl sub_004E3F70(void*);
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
+extern "C" void __cdecl sub_0080D810();
+extern "C" void __cdecl sub_004E3F70(unsigned);
 
-extern "C" char* __thiscall sub_00951480(char* p, unsigned int a) {
-    char* q = p;
-    __asm__("" : "+S"(q));
-    *(unsigned int*)q = 0x104415C;
-    sub_0080D810(p);
-    if (a & 1)
-        sub_004E3F70(q);
-    return q;
+extern "C" unsigned __thiscall sub_00951480(char* self, unsigned a1) {
+    *(unsigned*)self = 0x104415Cu;
+    sub_0080D810();
+    if (((*(const unsigned char*)&a1) & 1) == 0) return (unsigned)self;
+    sub_004E3F70((unsigned)self);
+    return (unsigned)self;
 }

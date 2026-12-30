@@ -1,0 +1,15 @@
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
+extern "C" void __thiscall sub_00D2A250(void*);
+extern "C" void __thiscall sub_00D1B130(void*);
+extern "C" void __cdecl sub_004E3F70(unsigned);
+
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_00D2A320(char* self, unsigned a1) {
+    *(unsigned*)self = 0x1086058u;
+    *(unsigned*)(self + 8) = 0x108604Cu;
+    sub_00D2A250((void*)((unsigned)(self + 0x54)));
+    sub_00D1B130(self);
+    if (((*(const unsigned char*)&a1) & 1) == 0) return (unsigned)self;
+    sub_004E3F70((unsigned)self);
+    return (unsigned)self;
+}

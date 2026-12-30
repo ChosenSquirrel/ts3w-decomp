@@ -1,12 +1,11 @@
-extern "C" char* __thiscall sub_006C8320(char* p) {
-    unsigned int a = 0;
-    __asm__("" : "+a"(p), "+c"(a));
-    *(unsigned int*)p = a;
-    *(unsigned int*)(p + 0x4) = a;
-    *(unsigned int*)(p + 0x8) = a;
-    *(unsigned int*)(p + 0xC) = 0xFF59DC;
-    *(unsigned int*)(p + 0x10) = 0xFFFFFFFF;
-    *(unsigned int*)(p + 0x14) = 0xFFFFFFF;
-    *(unsigned int*)(p + 0x18) = a;
-    return p;
+// compiler: clang-cl /O1
+extern "C" unsigned __thiscall sub_006C8320(char* self) {
+    *(unsigned*)self = 0;
+    *(unsigned*)(self + 4) = 0;
+    *(unsigned*)(self + 8) = 0;
+    *(unsigned*)(self + 0xC) = 0xFF59DCu;
+    *(unsigned*)(self + 0x10) = 0xFFFFFFFFu;
+    *(unsigned*)(self + 0x14) = 0xFFFFFFFu;
+    *(unsigned*)(self + 0x18) = 0;
+    return (unsigned)self;
 }

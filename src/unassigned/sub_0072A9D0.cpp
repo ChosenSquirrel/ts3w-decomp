@@ -1,11 +1,9 @@
-extern "C" char* __thiscall sub_0072A9D0(char* p) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0xFFD528u;
-    unsigned x0 = 0;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 4) = x0;
-    *(volatile unsigned*)(p + 8) = x0;
-    *(volatile unsigned*)(p + 12) = x0;
-    *(volatile unsigned*)(p + 16) = 0xFFD50Cu;
-    return p;
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-disable-copyprop
+extern "C" unsigned __thiscall sub_0072A9D0(char* self) {
+    *(unsigned*)self = 0xFFD528u;
+    *(unsigned*)(self + 4) = 0;
+    *(unsigned*)(self + 8) = 0;
+    *(unsigned*)(self + 0xC) = 0;
+    *(unsigned*)(self + 0x10) = 0xFFD50Cu;
+    return (unsigned)self;
 }

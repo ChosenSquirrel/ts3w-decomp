@@ -1,41 +1,21 @@
-extern "C" unsigned __thiscall sub_00C0B510(char*);
-extern "C" unsigned __thiscall sub_005BF1E0(char*);
-extern "C" unsigned __thiscall sub_00723050(char*);
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
+extern "C" void __cdecl sub_00C0B510();
+extern "C" void __thiscall sub_005BF1E0(void*);
+extern "C" unsigned __thiscall sub_00723050(void*);
 
-extern "C" void __thiscall sub_00C0DCB0(char* a) {
-    char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0x10739D8u;
-    sub_00C0B510(a);
-    unsigned x1 = (unsigned)(p + 712);
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    sub_005BF1E0((char*)x1);
-    unsigned x3 = (unsigned)(p + 328);
-    __asm__ volatile("" : "+c"(x3) : : "memory");
-    sub_00723050((char*)x3);
-    unsigned x5 = (unsigned)(p + 304);
-    __asm__ volatile("" : "+c"(x5) : : "memory");
-    sub_00723050((char*)x5);
-    unsigned x7 = (unsigned)(p + 280);
-    __asm__ volatile("" : "+c"(x7) : : "memory");
-    sub_00723050((char*)x7);
-    unsigned x9 = (unsigned)(p + 256);
-    __asm__ volatile("" : "+c"(x9) : : "memory");
-    sub_00723050((char*)x9);
-    unsigned x11 = (unsigned)(p + 232);
-    __asm__ volatile("" : "+c"(x11) : : "memory");
-    sub_00723050((char*)x11);
-    unsigned x13 = (unsigned)(p + 208);
-    __asm__ volatile("" : "+c"(x13) : : "memory");
-    sub_00723050((char*)x13);
-    unsigned x15 = (unsigned)(p + 184);
-    __asm__ volatile("" : "+c"(x15) : : "memory");
-    sub_00723050((char*)x15);
-    unsigned x17 = (unsigned)(p + 160);
-    __asm__ volatile("" : "+c"(x17) : : "memory");
-    sub_00723050((char*)x17);
-    unsigned x19 = (unsigned)(p + 136);
-    __asm__ volatile("" : "+c"(x19) : : "memory");
-    sub_00723050((char*)x19);
-    *(volatile unsigned*)(p + 0) = 0xFA1B78u;
+extern "C" unsigned __thiscall sub_00C0DCB0(char* self) {
+    *(unsigned*)self = 0x10739D8u;
+    sub_00C0B510();
+    sub_005BF1E0((void*)((unsigned)(self + 0x2C8)));
+    sub_00723050((void*)((unsigned)(self + 0x148)));
+    sub_00723050((void*)((unsigned)(self + 0x130)));
+    sub_00723050((void*)((unsigned)(self + 0x118)));
+    sub_00723050((void*)((unsigned)(self + 0x100)));
+    sub_00723050((void*)((unsigned)(self + 0xE8)));
+    sub_00723050((void*)((unsigned)(self + 0xD0)));
+    sub_00723050((void*)((unsigned)(self + 0xB8)));
+    sub_00723050((void*)((unsigned)(self + 0xA0)));
+    unsigned res = sub_00723050((void*)((unsigned)(self + 0x88)));
+    *(unsigned*)self = 0xFA1B78u;
+    return res;
 }

@@ -1,14 +1,11 @@
-extern "C" unsigned __thiscall sub_006DAF60(char*);
-extern "C" unsigned __thiscall sub_006DEE60(char*);
-extern "C" unsigned __thiscall sub_00731CF0(char*);
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
+extern "C" void __cdecl sub_006DAF60();
+extern "C" void __thiscall sub_006DEE60(void*);
+extern "C" void __thiscall sub_00731CF0(void*);
 
-extern "C" void __thiscall sub_006DAFC0(char* a) {
-    char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0xFF6E84u;
-    sub_006DAF60(a);
-    unsigned x1 = (unsigned)(p + 40);
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    sub_006DEE60((char*)x1);
-    sub_00731CF0(p);
+extern "C" void __thiscall sub_006DAFC0(char* self) {
+    *(unsigned*)self = 0xFF6E84u;
+    sub_006DAF60();
+    sub_006DEE60((void*)((unsigned)(self + 0x28)));
+    sub_00731CF0(self);
 }

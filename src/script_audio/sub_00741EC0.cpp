@@ -1,26 +1,15 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00741DD0(char*);
-extern "C" unsigned __cdecl sub_004E3F70(unsigned);
+// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop
+extern "C" void __thiscall sub_00741DD0(void*);
+extern "C" void __cdecl sub_004E3F70(unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00741EC0(char* a0, unsigned a1) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    unsigned r_esi = 0;
-    r_esi = r_ecx;
-    __asm__ volatile("" : "+S"(r_esi) : : "memory");
-    r_ecx = 0x11D3F20u;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
-    *(volatile unsigned*)((uintptr_t)r_esi) = 0x1001120u;
-    *(volatile unsigned*)(uintptr_t)0x11D3F18u = 0u;
-    r_eax = sub_00741DD0((char*)r_ecx);
-    bool cc1 = (((*(const unsigned char*)&a1) & (1u)) == 0);
-    *(volatile unsigned char*)(uintptr_t)0x11D3F70u = 0u;
-    *(volatile unsigned*)((uintptr_t)r_esi) = 0xFDE658u;
-    if (cc1) goto L_3A;
-    r_eax = sub_004E3F70(r_esi);
-    L_3A:
-    r_eax = r_esi;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_00741EC0(char* self, unsigned a1) {
+    *(unsigned*)self = 0x1001120u;
+    *(unsigned*)0x011D3F18u = 0;
+    sub_00741DD0((void*)0x11D3F20u);
+    *(unsigned char*)0x011D3F70u = 0;
+    *(unsigned*)self = 0xFDE658u;
+    if (((*(const unsigned char*)&a1) & 1) == 0) return (unsigned)self;
+    sub_004E3F70((unsigned)self);
+    return (unsigned)self;
 }

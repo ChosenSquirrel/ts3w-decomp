@@ -1,9 +1,8 @@
-extern "C" char* __thiscall sub_00C31940(char* p) {
-    unsigned int a = 0;
-    __asm__("" : "+a"(p), "+c"(a));
-    *(unsigned int*)p = a;
-    *(unsigned int*)(p + 0x4) = a;
-    *(unsigned int*)(p + 0x8) = a;
-    *(unsigned int*)(p + 0xC) = 0x1076E20;
-    return p;
+// compiler: clang-cl /O1
+extern "C" unsigned __thiscall sub_00C31940(char* self) {
+    *(unsigned*)self = 0;
+    *(unsigned*)(self + 4) = 0;
+    *(unsigned*)(self + 8) = 0;
+    *(unsigned*)(self + 0xC) = 0x1076E20u;
+    return (unsigned)self;
 }
