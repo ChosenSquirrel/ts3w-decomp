@@ -1,8 +1,5 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_006DC320(char*, unsigned);
+extern "C" unsigned __thiscall sub_006DC320(void*, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_006DCF10(char* a0) {
-    unsigned x1 = (unsigned)((uintptr_t)a0 + 8u);
-    unsigned x2 = sub_006DC320((char*)a0, (unsigned)x1);
-    return (unsigned)x2;
+extern "C" unsigned __thiscall sub_006DCF10(char* self) {
+    return sub_006DC320(self, (unsigned)(self + 8));
 }

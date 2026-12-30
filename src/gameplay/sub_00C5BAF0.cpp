@@ -1,18 +1,9 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00C8BC10(char*, unsigned);
+extern "C" unsigned __thiscall sub_00C8BC10(void*, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __cdecl sub_00C5BAF0(unsigned a1) {
-    unsigned r_eax = 0;
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    r_eax = a1;
-    r_ecx = *(const unsigned*)(uintptr_t)0x11ED034u;
-    unsigned p1 = r_eax;
-    r_eax = sub_00C8BC10((char*)(r_ecx), p1);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_18;
-    r_eax = ((r_eax) + (8u));
-    return r_eax;
-    L_18:
-    r_eax = 0x11EB8C0u;
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __cdecl sub_00C5BAF0(unsigned a1) {
+    unsigned val = *(const unsigned*)0x011ED034u;
+    unsigned res = sub_00C8BC10((void*)val, a1);
+    if (__builtin_expect(res == 0, 0)) return 0x11EB8C0u;
+    return res + 8;
 }

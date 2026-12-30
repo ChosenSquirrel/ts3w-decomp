@@ -1,8 +1,7 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00E4EAD0(char* a0) {
-    using F2 = unsigned (__stdcall*)(unsigned);
-    unsigned x1 = (*(F2*)(uintptr_t)0xF95188u)(0x1222540u);
-    unsigned x3 = *(const volatile unsigned*)(uintptr_t)0x1222544u;
-    *(volatile unsigned*)(uintptr_t)0x1222520u = (unsigned)x3;
-    return (unsigned)x3;
+extern "C" unsigned __cdecl sub_00E4EAD0(void) {
+    using Fn = void (__stdcall*)(unsigned);
+    (*(Fn*)0x00F95188u)(0x1222540u);
+    unsigned val = *(const unsigned*)0x01222544u;
+    *(unsigned*)0x01222520u = val;
+    return val;
 }

@@ -1,16 +1,8 @@
-extern "C" unsigned __thiscall sub_00B4B770(char*, unsigned);
+extern "C" unsigned __thiscall sub_00B4B770(void*, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __thiscall sub_00B4C640(char* a0, unsigned a1) {
-    unsigned r_eax = 0;
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    r_eax = a1;
-    unsigned p1 = r_eax;
-    r_eax = sub_00B4B770((char*)(r_ecx), p1);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_14;
-    r_eax = ((r_eax) + (0x10u));
-    return r_eax;
-    L_14:
-    r_eax = 0x11EB8D0u;
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_00B4C640(char* self, unsigned a1) {
+    unsigned res = sub_00B4B770(self, a1);
+    if (__builtin_expect(res == 0, 0)) return 0x11EB8D0u;
+    return res + 0x10u;
 }

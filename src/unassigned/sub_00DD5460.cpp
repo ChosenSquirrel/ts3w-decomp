@@ -1,5 +1,4 @@
-extern "C" __attribute__((minsize)) void __cdecl sub_00DD5460(volatile unsigned a1, volatile unsigned a2, volatile unsigned a3, volatile unsigned a4, volatile unsigned a5, volatile unsigned a6) {
-    unsigned x0 = a6;
-    unsigned x1 = a4;
-    *(volatile unsigned*)(x1 + 0) = x0;
+extern "C" unsigned __cdecl sub_00DD5460(unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6) {
+    *(unsigned*)a4 = a6;
+    return a6;
 }

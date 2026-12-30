@@ -1,6 +1,5 @@
-#include <stdint.h>
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __stdcall sub_00B645D0(volatile unsigned a1, volatile unsigned a2, volatile unsigned a3, volatile unsigned a4, volatile unsigned a5) {
-    unsigned x1 = a1;
-    unsigned char x2 = *(const volatile unsigned char*)((uintptr_t)x1 + 0x14u);
-    return (unsigned char)x2;
+extern "C" __attribute__((minsize))
+unsigned char __stdcall sub_00B645D0(unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5) {
+    unsigned val = *(const unsigned char*)((char*)a1 + 0x14);
+    return (unsigned char)val;
 }

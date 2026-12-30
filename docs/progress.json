@@ -40,26 +40,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00401EF0": {
-      "address": "0x00401EF0",
-      "file": "src/low_engine/sub_00401EF0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 30,
-      "status": "MATCH",
-      "subsystem": "low_engine",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00401F10": {
-      "address": "0x00401F10",
-      "file": "src/low_engine/sub_00401F10.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "low_engine",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_004026B0": {
       "address": "0x004026B0",
       "file": "src/low_engine/sub_004026B0.cpp",
@@ -150,26 +130,6 @@
       "subsystem": "low_engine",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00405210": {
-      "address": "0x00405210",
-      "file": "src/low_engine/sub_00405210.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 36,
-      "status": "MATCH",
-      "subsystem": "low_engine",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004052F0": {
-      "address": "0x004052F0",
-      "file": "src/unassigned/sub_004052F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:20:33Z",
-      "size": 13,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00405300": {
       "address": "0x00405300",
       "file": "src/unassigned/sub_00405300.cpp",
@@ -199,26 +159,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_004053D0": {
-      "address": "0x004053D0",
-      "file": "src/low_engine/sub_004053D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "low_engine",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004056F0": {
-      "address": "0x004056F0",
-      "file": "src/unassigned/sub_004056F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:49Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00406220": {
       "address": "0x00406220",
@@ -320,32 +260,12 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00409AD0": {
-      "address": "0x00409AD0",
-      "file": "src/low_engine/sub_00409AD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "low_engine",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00409AF0": {
       "address": "0x00409AF0",
       "file": "src/low_engine/sub_00409AF0.cpp",
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 40,
-      "status": "MATCH",
-      "subsystem": "low_engine",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00409B20": {
-      "address": "0x00409B20",
-      "file": "src/low_engine/sub_00409B20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 37,
       "status": "MATCH",
       "subsystem": "low_engine",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -550,26 +470,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_004303C0": {
-      "address": "0x004303C0",
-      "file": "src/media_codecs/sub_004303C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004303E0": {
-      "address": "0x004303E0",
-      "file": "src/unassigned/sub_004303E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:58Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00433080": {
       "address": "0x00433080",
       "file": "src/media_codecs/sub_00433080.cpp",
@@ -579,26 +479,6 @@
       "status": "MATCH",
       "subsystem": "media_codecs",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_004331D0": {
-      "address": "0x004331D0",
-      "file": "src/unassigned/sub_004331D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:58Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00433CA0": {
-      "address": "0x00433CA0",
-      "file": "src/media_codecs/sub_00433CA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 46,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00433F10": {
       "address": "0x00433F10",
@@ -619,56 +499,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00434150": {
-      "address": "0x00434150",
-      "file": "src/unassigned/sub_00434150.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:15Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00435070": {
-      "address": "0x00435070",
-      "file": "src/media_codecs/sub_00435070.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 36,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00436630": {
-      "address": "0x00436630",
-      "file": "src/unassigned/sub_00436630.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:55Z",
-      "size": 24,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00436650": {
-      "address": "0x00436650",
-      "file": "src/unassigned/sub_00436650.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:55Z",
-      "size": 24,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00436670": {
-      "address": "0x00436670",
-      "file": "src/unassigned/sub_00436670.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:15Z",
-      "size": 35,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_004367F0": {
       "address": "0x004367F0",
@@ -710,26 +540,6 @@
       "subsystem": "media_codecs",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_0043DE90": {
-      "address": "0x0043DE90",
-      "file": "src/media_codecs/sub_0043DE90.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0043E120": {
-      "address": "0x0043E120",
-      "file": "src/media_codecs/sub_0043E120.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 35,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0043E360": {
       "address": "0x0043E360",
       "file": "src/media_codecs/sub_0043E360.cpp",
@@ -746,16 +556,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 29,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0043F110": {
-      "address": "0x0043F110",
-      "file": "src/media_codecs/sub_0043F110.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 35,
       "status": "MATCH",
       "subsystem": "media_codecs",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -880,16 +680,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00444610": {
-      "address": "0x00444610",
-      "file": "src/media_codecs/sub_00444610.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "media_codecs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00444710": {
       "address": "0x00444710",
       "file": "src/unassigned/sub_00444710.cpp",
@@ -968,16 +758,6 @@
       "size": 18,
       "status": "MATCH",
       "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00446220": {
-      "address": "0x00446220",
-      "file": "src/core_libs/sub_00446220.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "core_libs",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00446240": {
@@ -1370,16 +1150,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0045CF20": {
-      "address": "0x0045CF20",
-      "file": "src/core_libs/sub_0045CF20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 24,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0045E100": {
       "address": "0x0045E100",
       "file": "src/unassigned/sub_0045E100.cpp",
@@ -1449,16 +1219,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00462630": {
-      "address": "0x00462630",
-      "file": "src/core_libs/sub_00462630.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00462660": {
       "address": "0x00462660",
@@ -1609,16 +1369,6 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00472420": {
-      "address": "0x00472420",
-      "file": "src/core_libs/sub_00472420.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 30,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00473C70": {
       "address": "0x00473C70",
@@ -1940,16 +1690,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_004A6AB0": {
-      "address": "0x004A6AB0",
-      "file": "src/unassigned/sub_004A6AB0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:54:00Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_004A7680": {
       "address": "0x004A7680",
       "file": "src/core_libs/sub_004A7680.cpp",
@@ -2220,16 +1960,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_004B9470": {
-      "address": "0x004B9470",
-      "file": "src/unassigned/sub_004B9470.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:15Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_004B9490": {
       "address": "0x004B9490",
       "file": "src/unassigned/sub_004B9490.cpp",
@@ -2260,26 +1990,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_004B94C0": {
-      "address": "0x004B94C0",
-      "file": "src/unassigned/sub_004B94C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:16Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004B94E0": {
-      "address": "0x004B94E0",
-      "file": "src/unassigned/sub_004B94E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:16Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_004B9650": {
       "address": "0x004B9650",
       "file": "src/unassigned/sub_004B9650.cpp",
@@ -2289,16 +1999,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_004B9680": {
-      "address": "0x004B9680",
-      "file": "src/core_libs/sub_004B9680.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 30,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_004C18F0": {
       "address": "0x004C18F0",
@@ -2499,16 +2199,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_004D5ED0": {
-      "address": "0x004D5ED0",
-      "file": "src/core_libs/sub_004D5ED0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_004D5F30": {
       "address": "0x004D5F30",
@@ -2729,16 +2419,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_004DE890": {
-      "address": "0x004DE890",
-      "file": "src/core_libs/sub_004DE890.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_004DE9F0": {
       "address": "0x004DE9F0",
@@ -3100,16 +2780,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_004E96B0": {
-      "address": "0x004E96B0",
-      "file": "src/core_libs/sub_004E96B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 17,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_004E9A80": {
       "address": "0x004E9A80",
       "file": "src/unassigned/sub_004E9A80.cpp",
@@ -3149,66 +2819,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_004ED920": {
-      "address": "0x004ED920",
-      "file": "src/unassigned/sub_004ED920.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:56Z",
-      "size": 28,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004EDCE0": {
-      "address": "0x004EDCE0",
-      "file": "src/unassigned/sub_004EDCE0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:19Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004EDD00": {
-      "address": "0x004EDD00",
-      "file": "src/unassigned/sub_004EDD00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:19Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004EDD20": {
-      "address": "0x004EDD20",
-      "file": "src/unassigned/sub_004EDD20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:19Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004EDD40": {
-      "address": "0x004EDD40",
-      "file": "src/unassigned/sub_004EDD40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:19Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004EDD60": {
-      "address": "0x004EDD60",
-      "file": "src/unassigned/sub_004EDD60.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:19Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_004F08D0": {
       "address": "0x004F08D0",
@@ -3360,16 +2970,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_004F5660": {
-      "address": "0x004F5660",
-      "file": "src/core_libs/sub_004F5660.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "core_libs",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_004F57C0": {
       "address": "0x004F57C0",
       "file": "src/core_libs/sub_004F57C0.cpp",
@@ -3399,56 +2999,6 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2026-12-30T16:58:16Z"
-    },
-    "sub_004FED50": {
-      "address": "0x004FED50",
-      "file": "src/unassigned/sub_004FED50.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:20Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004FED70": {
-      "address": "0x004FED70",
-      "file": "src/unassigned/sub_004FED70.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:20Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004FF9E0": {
-      "address": "0x004FF9E0",
-      "file": "src/unassigned/sub_004FF9E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:20Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_004FFA00": {
-      "address": "0x004FFA00",
-      "file": "src/unassigned/sub_004FFA00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:20Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00500310": {
-      "address": "0x00500310",
-      "file": "src/unassigned/sub_00500310.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:52:08Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00500880": {
       "address": "0x00500880",
@@ -3790,26 +3340,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_0050A920": {
-      "address": "0x0050A920",
-      "file": "src/utfwin_ui/sub_0050A920.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 12,
-      "status": "MATCH",
-      "subsystem": "utfwin_ui",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0050A970": {
-      "address": "0x0050A970",
-      "file": "src/utfwin_ui/sub_0050A970.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "utfwin_ui",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0050AB70": {
       "address": "0x0050AB70",
       "file": "src/unassigned/sub_0050AB70.cpp",
@@ -4080,16 +3610,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_005182A0": {
-      "address": "0x005182A0",
-      "file": "src/utfwin_ui/sub_005182A0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "utfwin_ui",
-      "updated_at": "2026-12-30T16:58:17Z"
-    },
     "sub_00518B90": {
       "address": "0x00518B90",
       "file": "src/unassigned/sub_00518B90.cpp",
@@ -4119,16 +3639,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_0051ADC0": {
-      "address": "0x0051ADC0",
-      "file": "src/utfwin_ui/sub_0051ADC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 10,
-      "status": "MATCH",
-      "subsystem": "utfwin_ui",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0051ADD0": {
       "address": "0x0051ADD0",
@@ -4199,16 +3709,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0051DAA0": {
-      "address": "0x0051DAA0",
-      "file": "src/unassigned/sub_0051DAA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T19:06:35Z",
-      "size": 41,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0051F070": {
       "address": "0x0051F070",
@@ -5870,16 +5370,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0056A750": {
-      "address": "0x0056A750",
-      "file": "src/utfwin_ui/sub_0056A750.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "utfwin_ui",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0056A8E0": {
       "address": "0x0056A8E0",
       "file": "src/utfwin_ui/sub_0056A8E0.cpp",
@@ -6170,26 +5660,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00574130": {
-      "address": "0x00574130",
-      "file": "src/anim_cas_gfx/sub_00574130.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00574150": {
-      "address": "0x00574150",
-      "file": "src/anim_cas_gfx/sub_00574150.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00574170": {
       "address": "0x00574170",
       "file": "src/anim_cas_gfx/sub_00574170.cpp",
@@ -6339,16 +5809,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_005775E0": {
-      "address": "0x005775E0",
-      "file": "src/anim_cas_gfx/sub_005775E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 34,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00578A00": {
       "address": "0x00578A00",
@@ -6559,46 +6019,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0057FF00": {
-      "address": "0x0057FF00",
-      "file": "src/unassigned/sub_0057FF00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:20:33Z",
-      "size": 12,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00580070": {
-      "address": "0x00580070",
-      "file": "src/anim_cas_gfx/sub_00580070.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00580090": {
-      "address": "0x00580090",
-      "file": "src/anim_cas_gfx/sub_00580090.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_005800B0": {
-      "address": "0x005800B0",
-      "file": "src/anim_cas_gfx/sub_005800B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00580120": {
       "address": "0x00580120",
@@ -6830,16 +6250,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00582820": {
-      "address": "0x00582820",
-      "file": "src/anim_cas_gfx/sub_00582820.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_00583BF0": {
       "address": "0x00583BF0",
       "file": "src/anim_cas_gfx/sub_00583BF0.cpp",
@@ -7019,16 +6429,6 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_0058AD60": {
-      "address": "0x0058AD60",
-      "file": "src/anim_cas_gfx/sub_0058AD60.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0058B2F0": {
       "address": "0x0058B2F0",
@@ -7210,16 +6610,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00594030": {
-      "address": "0x00594030",
-      "file": "src/anim_cas_gfx/sub_00594030.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00594050": {
       "address": "0x00594050",
       "file": "src/unassigned/sub_00594050.cpp",
@@ -7249,16 +6639,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00594130": {
-      "address": "0x00594130",
-      "file": "src/anim_cas_gfx/sub_00594130.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00594210": {
       "address": "0x00594210",
@@ -7420,16 +6800,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0059D500": {
-      "address": "0x0059D500",
-      "file": "src/anim_cas_gfx/sub_0059D500.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 81,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0059D6C0": {
       "address": "0x0059D6C0",
       "file": "src/unassigned/sub_0059D6C0.cpp",
@@ -7539,16 +6909,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_005A11D0": {
-      "address": "0x005A11D0",
-      "file": "src/anim_cas_gfx/sub_005A11D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 37,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_005A2080": {
       "address": "0x005A2080",
@@ -7890,16 +7250,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_005B6C40": {
-      "address": "0x005B6C40",
-      "file": "src/anim_cas_gfx/sub_005B6C40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_005B7830": {
       "address": "0x005B7830",
       "file": "src/unassigned/sub_005B7830.cpp",
@@ -8150,16 +7500,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_005C3C50": {
-      "address": "0x005C3C50",
-      "file": "src/anim_cas_gfx/sub_005C3C50.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 70,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_005C4700": {
       "address": "0x005C4700",
       "file": "src/anim_cas_gfx/sub_005C4700.cpp",
@@ -8289,16 +7629,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_005C8520": {
-      "address": "0x005C8520",
-      "file": "src/anim_cas_gfx/sub_005C8520.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_005C85E0": {
       "address": "0x005C85E0",
@@ -9300,16 +8630,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0060E6A0": {
-      "address": "0x0060E6A0",
-      "file": "src/unassigned/sub_0060E6A0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:49Z",
-      "size": 30,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0060E6C0": {
       "address": "0x0060E6C0",
       "file": "src/anim_cas_gfx/sub_0060E6C0.cpp",
@@ -9409,26 +8729,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0060EF00": {
-      "address": "0x0060EF00",
-      "file": "src/anim_cas_gfx/sub_0060EF00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 25,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0060F120": {
-      "address": "0x0060F120",
-      "file": "src/anim_cas_gfx/sub_0060F120.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 44,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0060F1C0": {
       "address": "0x0060F1C0",
@@ -9880,16 +9180,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00616B90": {
-      "address": "0x00616B90",
-      "file": "src/unassigned/sub_00616B90.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:58Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00616C10": {
       "address": "0x00616C10",
       "file": "src/anim_cas_gfx/sub_00616C10.cpp",
@@ -9949,26 +9239,6 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00617760": {
-      "address": "0x00617760",
-      "file": "src/anim_cas_gfx/sub_00617760.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00617770": {
-      "address": "0x00617770",
-      "file": "src/anim_cas_gfx/sub_00617770.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00617780": {
       "address": "0x00617780",
@@ -10440,16 +9710,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00625440": {
-      "address": "0x00625440",
-      "file": "src/unassigned/sub_00625440.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:49Z",
-      "size": 55,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00625600": {
       "address": "0x00625600",
       "file": "src/anim_cas_gfx/sub_00625600.cpp",
@@ -10469,16 +9729,6 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00625890": {
-      "address": "0x00625890",
-      "file": "src/unassigned/sub_00625890.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:49Z",
-      "size": 91,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_006261F0": {
       "address": "0x006261F0",
@@ -10589,16 +9839,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0063D860": {
-      "address": "0x0063D860",
-      "file": "src/unassigned/sub_0063D860.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:20Z",
-      "size": 18,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00641390": {
       "address": "0x00641390",
@@ -10726,16 +9966,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 8,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00662CD0": {
-      "address": "0x00662CD0",
-      "file": "src/anim_cas_gfx/sub_00662CD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 21,
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -11850,26 +11080,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_006A42D0": {
-      "address": "0x006A42D0",
-      "file": "src/anim_cas_gfx/sub_006A42D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006A42F0": {
-      "address": "0x006A42F0",
-      "file": "src/anim_cas_gfx/sub_006A42F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 14,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006A4450": {
       "address": "0x006A4450",
       "file": "src/unassigned/sub_006A4450.cpp",
@@ -12160,16 +11370,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_006A9850": {
-      "address": "0x006A9850",
-      "file": "src/anim_cas_gfx/sub_006A9850.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 28,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006AA1A0": {
       "address": "0x006AA1A0",
       "file": "src/unassigned/sub_006AA1A0.cpp",
@@ -12230,16 +11430,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_006AC1C0": {
-      "address": "0x006AC1C0",
-      "file": "src/anim_cas_gfx/sub_006AC1C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 34,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006AC1F0": {
       "address": "0x006AC1F0",
       "file": "src/unassigned/sub_006AC1F0.cpp",
@@ -12276,16 +11466,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 18,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006AC7D0": {
-      "address": "0x006AC7D0",
-      "file": "src/anim_cas_gfx/sub_006AC7D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 35,
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -12480,16 +11660,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T16:58:16Z"
     },
-    "sub_006B7570": {
-      "address": "0x006B7570",
-      "file": "src/anim_cas_gfx/sub_006B7570.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 14,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006B8590": {
       "address": "0x006B8590",
       "file": "src/anim_cas_gfx/sub_006B8590.cpp",
@@ -12638,36 +11808,6 @@
       "size": 19,
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006C4B20": {
-      "address": "0x006C4B20",
-      "file": "src/anim_cas_gfx/sub_006C4B20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006C4CF0": {
-      "address": "0x006C4CF0",
-      "file": "src/unassigned/sub_006C4CF0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:21Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006C4D20": {
-      "address": "0x006C4D20",
-      "file": "src/unassigned/sub_006C4D20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:21Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_006C7780": {
@@ -13390,26 +12530,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_006DEAF0": {
-      "address": "0x006DEAF0",
-      "file": "src/anim_cas_gfx/sub_006DEAF0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 9,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
-    "sub_006DEB00": {
-      "address": "0x006DEB00",
-      "file": "src/anim_cas_gfx/sub_006DEB00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 54,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006DEFC0": {
       "address": "0x006DEFC0",
       "file": "src/anim_cas_gfx/sub_006DEFC0.cpp",
@@ -13429,26 +12549,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_006DEFF0": {
-      "address": "0x006DEFF0",
-      "file": "src/anim_cas_gfx/sub_006DEFF0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 32,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006DF010": {
-      "address": "0x006DF010",
-      "file": "src/anim_cas_gfx/sub_006DF010.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 74,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_006DF060": {
       "address": "0x006DF060",
@@ -13780,16 +12880,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_006E8410": {
-      "address": "0x006E8410",
-      "file": "src/unassigned/sub_006E8410.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:50Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006E8430": {
       "address": "0x006E8430",
       "file": "src/anim_cas_gfx/sub_006E8430.cpp",
@@ -13920,16 +13010,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_006E9450": {
-      "address": "0x006E9450",
-      "file": "src/anim_cas_gfx/sub_006E9450.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 50,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_006E94F0": {
       "address": "0x006E94F0",
       "file": "src/unassigned/sub_006E94F0.cpp",
@@ -13956,26 +13036,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T18:16:51Z",
       "size": 13,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006E97B0": {
-      "address": "0x006E97B0",
-      "file": "src/anim_cas_gfx/sub_006E97B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 17,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006E97D0": {
-      "address": "0x006E97D0",
-      "file": "src/anim_cas_gfx/sub_006E97D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 23,
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -14040,16 +13100,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_006F4ED0": {
-      "address": "0x006F4ED0",
-      "file": "src/anim_cas_gfx/sub_006F4ED0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 15,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_006F4EE0": {
       "address": "0x006F4EE0",
       "file": "src/unassigned/sub_006F4EE0.cpp",
@@ -14078,16 +13128,6 @@
       "size": 21,
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006F4FE0": {
-      "address": "0x006F4FE0",
-      "file": "src/unassigned/sub_006F4FE0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:58Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_006F72E0": {
@@ -14129,16 +13169,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_006FA860": {
-      "address": "0x006FA860",
-      "file": "src/anim_cas_gfx/sub_006FA860.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_006FA870": {
       "address": "0x006FA870",
@@ -14216,16 +13246,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T18:16:51Z",
       "size": 24,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_006FAD00": {
-      "address": "0x006FAD00",
-      "file": "src/anim_cas_gfx/sub_006FAD00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 12,
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -14390,16 +13410,6 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T16:58:16Z"
     },
-    "sub_00706070": {
-      "address": "0x00706070",
-      "file": "src/anim_cas_gfx/sub_00706070.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 61,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_00706270": {
       "address": "0x00706270",
       "file": "src/anim_cas_gfx/sub_00706270.cpp",
@@ -14419,16 +13429,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_007098C0": {
-      "address": "0x007098C0",
-      "file": "src/unassigned/sub_007098C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:52:08Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_007098F0": {
       "address": "0x007098F0",
@@ -14820,16 +13820,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00722F30": {
-      "address": "0x00722F30",
-      "file": "src/anim_cas_gfx/sub_00722F30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00722FC0": {
       "address": "0x00722FC0",
       "file": "src/anim_cas_gfx/sub_00722FC0.cpp",
@@ -14929,16 +13919,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00725A60": {
-      "address": "0x00725A60",
-      "file": "src/anim_cas_gfx/sub_00725A60.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 13,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00725C10": {
       "address": "0x00725C10",
@@ -15050,16 +14030,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00728880": {
-      "address": "0x00728880",
-      "file": "src/anim_cas_gfx/sub_00728880.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0072A510": {
       "address": "0x0072A510",
       "file": "src/unassigned/sub_0072A510.cpp",
@@ -15099,16 +14069,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0072AF40": {
-      "address": "0x0072AF40",
-      "file": "src/unassigned/sub_0072AF40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:54:02Z",
-      "size": 52,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0072B9D0": {
       "address": "0x0072B9D0",
@@ -15189,16 +14149,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_0072E200": {
-      "address": "0x0072E200",
-      "file": "src/anim_cas_gfx/sub_0072E200.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "anim_cas_gfx",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0072E340": {
       "address": "0x0072E340",
@@ -15660,16 +14610,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_007488B0": {
-      "address": "0x007488B0",
-      "file": "src/script_audio/sub_007488B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 42,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00749660": {
       "address": "0x00749660",
       "file": "src/unassigned/sub_00749660.cpp",
@@ -15729,16 +14669,6 @@
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_0074C800": {
-      "address": "0x0074C800",
-      "file": "src/script_audio/sub_0074C800.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 17,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0074E590": {
       "address": "0x0074E590",
@@ -15870,16 +14800,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_007690C0": {
-      "address": "0x007690C0",
-      "file": "src/script_audio/sub_007690C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 35,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_007692A0": {
       "address": "0x007692A0",
       "file": "src/unassigned/sub_007692A0.cpp",
@@ -15938,16 +14858,6 @@
       "size": 19,
       "status": "MATCH",
       "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00769820": {
-      "address": "0x00769820",
-      "file": "src/unassigned/sub_00769820.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:51Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_007699E0": {
@@ -16220,16 +15130,6 @@
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_007779B0": {
-      "address": "0x007779B0",
-      "file": "src/unassigned/sub_007779B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T19:06:36Z",
-      "size": 73,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00777A50": {
       "address": "0x00777A50",
       "file": "src/unassigned/sub_00777A50.cpp",
@@ -16380,16 +15280,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00784AA0": {
-      "address": "0x00784AA0",
-      "file": "src/unassigned/sub_00784AA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:54:02Z",
-      "size": 46,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00788ED0": {
       "address": "0x00788ED0",
       "file": "src/unassigned/sub_00788ED0.cpp",
@@ -16470,16 +15360,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_007990F0": {
-      "address": "0x007990F0",
-      "file": "src/unassigned/sub_007990F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:59Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_007991F0": {
       "address": "0x007991F0",
       "file": "src/script_audio/sub_007991F0.cpp",
@@ -16540,16 +15420,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00799C40": {
-      "address": "0x00799C40",
-      "file": "src/script_audio/sub_00799C40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 13,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00799D60": {
       "address": "0x00799D60",
       "file": "src/unassigned/sub_00799D60.cpp",
@@ -16570,32 +15440,12 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_0079A280": {
-      "address": "0x0079A280",
-      "file": "src/unassigned/sub_0079A280.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:57:43Z",
-      "size": 12,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0079A3E0": {
       "address": "0x0079A3E0",
       "file": "src/script_audio/sub_0079A3E0.cpp",
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 19,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0079A7F0": {
-      "address": "0x0079A7F0",
-      "file": "src/script_audio/sub_0079A7F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 13,
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -16640,16 +15490,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0079BC40": {
-      "address": "0x0079BC40",
-      "file": "src/unassigned/sub_0079BC40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:20:34Z",
-      "size": 13,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0079BC50": {
       "address": "0x0079BC50",
       "file": "src/unassigned/sub_0079BC50.cpp",
@@ -16659,16 +15499,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0079BC60": {
-      "address": "0x0079BC60",
-      "file": "src/unassigned/sub_0079BC60.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:20:35Z",
-      "size": 13,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_0079BC70": {
       "address": "0x0079BC70",
@@ -16826,16 +15656,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-29T09:12:36Z",
       "size": 16,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_007B0C70": {
-      "address": "0x007B0C70",
-      "file": "src/unassigned/sub_007B0C70.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:49Z",
-      "size": 111,
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -17070,16 +15890,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_007B8440": {
-      "address": "0x007B8440",
-      "file": "src/script_audio/sub_007B8440.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_007B8470": {
       "address": "0x007B8470",
       "file": "src/unassigned/sub_007B8470.cpp",
@@ -17189,36 +15999,6 @@
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_007B87C0": {
-      "address": "0x007B87C0",
-      "file": "src/script_audio/sub_007B87C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_007B87F0": {
-      "address": "0x007B87F0",
-      "file": "src/script_audio/sub_007B87F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_007B8830": {
-      "address": "0x007B8830",
-      "file": "src/unassigned/sub_007B8830.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:51Z",
-      "size": 78,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_007B8D30": {
       "address": "0x007B8D30",
@@ -17540,16 +16320,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_007CD2A0": {
-      "address": "0x007CD2A0",
-      "file": "src/script_audio/sub_007CD2A0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_007CD2C0": {
       "address": "0x007CD2C0",
       "file": "src/script_audio/sub_007CD2C0.cpp",
@@ -17559,16 +16329,6 @@
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_007CED20": {
-      "address": "0x007CED20",
-      "file": "src/script_audio/sub_007CED20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_007CED40": {
       "address": "0x007CED40",
@@ -17619,16 +16379,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_007D1FE0": {
-      "address": "0x007D1FE0",
-      "file": "src/script_audio/sub_007D1FE0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 69,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_007D2CE0": {
       "address": "0x007D2CE0",
@@ -17740,16 +16490,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_007D5D90": {
-      "address": "0x007D5D90",
-      "file": "src/unassigned/sub_007D5D90.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:52Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_007D5F20": {
       "address": "0x007D5F20",
       "file": "src/unassigned/sub_007D5F20.cpp",
@@ -17799,16 +16539,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_007D76B0": {
-      "address": "0x007D76B0",
-      "file": "src/script_audio/sub_007D76B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T16:58:17Z"
     },
     "sub_007D76D0": {
       "address": "0x007D76D0",
@@ -19230,26 +17960,6 @@
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_0080B1A0": {
-      "address": "0x0080B1A0",
-      "file": "src/script_audio/sub_0080B1A0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 18,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0080B490": {
-      "address": "0x0080B490",
-      "file": "src/script_audio/sub_0080B490.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 85,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0080B7E0": {
       "address": "0x0080B7E0",
       "file": "src/unassigned/sub_0080B7E0.cpp",
@@ -19280,32 +17990,12 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0080D890": {
-      "address": "0x0080D890",
-      "file": "src/unassigned/sub_0080D890.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:52:09Z",
-      "size": 39,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0080DA90": {
       "address": "0x0080DA90",
       "file": "src/unassigned/sub_0080DA90.cpp",
       "kind": "pure_cpp",
       "matched_at": "2026-12-29T18:55:53Z",
       "size": 37,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0080DB10": {
-      "address": "0x0080DB10",
-      "file": "src/unassigned/sub_0080DB10.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:49Z",
-      "size": 51,
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -19649,46 +18339,6 @@
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_0082F710": {
-      "address": "0x0082F710",
-      "file": "src/unassigned/sub_0082F710.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:59Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0082F730": {
-      "address": "0x0082F730",
-      "file": "src/unassigned/sub_0082F730.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:59Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0082F750": {
-      "address": "0x0082F750",
-      "file": "src/unassigned/sub_0082F750.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:59Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_0082F770": {
-      "address": "0x0082F770",
-      "file": "src/unassigned/sub_0082F770.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:59Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00830230": {
       "address": "0x00830230",
@@ -20990,16 +19640,6 @@
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00875CC0": {
-      "address": "0x00875CC0",
-      "file": "src/unassigned/sub_00875CC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:52:49Z",
-      "size": 53,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00876BC0": {
       "address": "0x00876BC0",
       "file": "src/unassigned/sub_00876BC0.cpp",
@@ -21300,16 +19940,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_008841D0": {
-      "address": "0x008841D0",
-      "file": "src/script_audio/sub_008841D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_008886C0": {
       "address": "0x008886C0",
       "file": "src/unassigned/sub_008886C0.cpp",
@@ -21506,16 +20136,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-29T18:59:01Z",
       "size": 18,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00894560": {
-      "address": "0x00894560",
-      "file": "src/unassigned/sub_00894560.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:59Z",
-      "size": 20,
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -22310,16 +20930,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_008C3FA0": {
-      "address": "0x008C3FA0",
-      "file": "src/script_audio/sub_008C3FA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_008C4110": {
       "address": "0x008C4110",
       "file": "src/script_audio/sub_008C4110.cpp",
@@ -22970,16 +21580,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0091C420": {
-      "address": "0x0091C420",
-      "file": "src/script_audio/sub_0091C420.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "script_audio",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0091CB20": {
       "address": "0x0091CB20",
       "file": "src/script_audio/sub_0091CB20.cpp",
@@ -23590,16 +22190,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00941BC0": {
-      "address": "0x00941BC0",
-      "file": "src/gameplay/sub_00941BC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 12,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_00941C50": {
       "address": "0x00941C50",
       "file": "src/gameplay/sub_00941C50.cpp",
@@ -23960,16 +22550,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00951400": {
-      "address": "0x00951400",
-      "file": "src/gameplay/sub_00951400.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00951460": {
       "address": "0x00951460",
       "file": "src/unassigned/sub_00951460.cpp",
@@ -24119,26 +22699,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00953690": {
-      "address": "0x00953690",
-      "file": "src/gameplay/sub_00953690.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 7,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_009536F0": {
-      "address": "0x009536F0",
-      "file": "src/unassigned/sub_009536F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:54Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_009537C0": {
       "address": "0x009537C0",
@@ -24540,16 +23100,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_0096B410": {
-      "address": "0x0096B410",
-      "file": "src/gameplay/sub_0096B410.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_0096B430": {
       "address": "0x0096B430",
       "file": "src/unassigned/sub_0096B430.cpp",
@@ -24840,16 +23390,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_009836E0": {
-      "address": "0x009836E0",
-      "file": "src/unassigned/sub_009836E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:17Z",
-      "size": 60,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00984330": {
       "address": "0x00984330",
       "file": "src/unassigned/sub_00984330.cpp",
@@ -25020,16 +23560,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_009946C0": {
-      "address": "0x009946C0",
-      "file": "src/gameplay/sub_009946C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 36,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00994EE0": {
       "address": "0x00994EE0",
       "file": "src/gameplay/sub_00994EE0.cpp",
@@ -25100,16 +23630,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_0099B500": {
-      "address": "0x0099B500",
-      "file": "src/unassigned/sub_0099B500.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:54:06Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_009A0DC0": {
       "address": "0x009A0DC0",
       "file": "src/unassigned/sub_009A0DC0.cpp",
@@ -25149,16 +23669,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_009A76B0": {
-      "address": "0x009A76B0",
-      "file": "src/unassigned/sub_009A76B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:17Z",
-      "size": 58,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_009A7F40": {
       "address": "0x009A7F40",
@@ -25250,16 +23760,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_009B1EC0": {
-      "address": "0x009B1EC0",
-      "file": "src/gameplay/sub_009B1EC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 17,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_009B1EE0": {
       "address": "0x009B1EE0",
       "file": "src/gameplay/sub_009B1EE0.cpp",
@@ -25278,16 +23778,6 @@
       "size": 82,
       "status": "MATCH",
       "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_009B28F0": {
-      "address": "0x009B28F0",
-      "file": "src/unassigned/sub_009B28F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:55Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_009B2920": {
@@ -25470,16 +23960,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_009D1610": {
-      "address": "0x009D1610",
-      "file": "src/unassigned/sub_009D1610.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:55Z",
-      "size": 33,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_009D1940": {
       "address": "0x009D1940",
       "file": "src/gameplay/sub_009D1940.cpp",
@@ -25548,16 +24028,6 @@
       "size": 9,
       "status": "MATCH",
       "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_009D76D0": {
-      "address": "0x009D76D0",
-      "file": "src/unassigned/sub_009D76D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:55Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_009D7770": {
@@ -25990,16 +24460,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_009E5390": {
-      "address": "0x009E5390",
-      "file": "src/gameplay/sub_009E5390.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 35,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_009E53C0": {
       "address": "0x009E53C0",
       "file": "src/gameplay/sub_009E53C0.cpp",
@@ -26069,16 +24529,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_009EB6C0": {
-      "address": "0x009EB6C0",
-      "file": "src/gameplay/sub_009EB6C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 66,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_009EB710": {
       "address": "0x009EB710",
@@ -26530,26 +24980,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00A0E0B0": {
-      "address": "0x00A0E0B0",
-      "file": "src/gameplay/sub_00A0E0B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 56,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A0ED30": {
-      "address": "0x00A0ED30",
-      "file": "src/gameplay/sub_00A0ED30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 41,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00A18400": {
       "address": "0x00A18400",
       "file": "src/gameplay/sub_00A18400.cpp",
@@ -26558,16 +24988,6 @@
       "size": 44,
       "status": "MATCH",
       "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A1A270": {
-      "address": "0x00A1A270",
-      "file": "src/unassigned/sub_00A1A270.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:21Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00A1A3F0": {
@@ -26616,26 +25036,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-29T18:55:56Z",
       "size": 42,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A1A6E0": {
-      "address": "0x00A1A6E0",
-      "file": "src/gameplay/sub_00A1A6E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 61,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A1A880": {
-      "address": "0x00A1A880",
-      "file": "src/unassigned/sub_00A1A880.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:56Z",
-      "size": 53,
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -27320,16 +25720,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00A3FEA0": {
-      "address": "0x00A3FEA0",
-      "file": "src/unassigned/sub_00A3FEA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:21Z",
-      "size": 18,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00A3FEC0": {
       "address": "0x00A3FEC0",
       "file": "src/unassigned/sub_00A3FEC0.cpp",
@@ -27359,66 +25749,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00A40340": {
-      "address": "0x00A40340",
-      "file": "src/gameplay/sub_00A40340.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 28,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A40360": {
-      "address": "0x00A40360",
-      "file": "src/gameplay/sub_00A40360.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A40380": {
-      "address": "0x00A40380",
-      "file": "src/gameplay/sub_00A40380.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 34,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A403B0": {
-      "address": "0x00A403B0",
-      "file": "src/gameplay/sub_00A403B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A403E0": {
-      "address": "0x00A403E0",
-      "file": "src/gameplay/sub_00A403E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 28,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00A40400": {
-      "address": "0x00A40400",
-      "file": "src/gameplay/sub_00A40400.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 39,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00A409A0": {
       "address": "0x00A409A0",
@@ -27940,16 +26270,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00A84C50": {
-      "address": "0x00A84C50",
-      "file": "src/gameplay/sub_00A84C50.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 44,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00A85DF0": {
       "address": "0x00A85DF0",
       "file": "src/gameplay/sub_00A85DF0.cpp",
@@ -28110,16 +26430,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00A93610": {
-      "address": "0x00A93610",
-      "file": "src/gameplay/sub_00A93610.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 25,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_00A9C570": {
       "address": "0x00A9C570",
       "file": "src/unassigned/sub_00A9C570.cpp",
@@ -28159,16 +26469,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00A9CCA0": {
-      "address": "0x00A9CCA0",
-      "file": "src/gameplay/sub_00A9CCA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00A9CFE0": {
       "address": "0x00A9CFE0",
@@ -28239,16 +26539,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00AA24C0": {
-      "address": "0x00AA24C0",
-      "file": "src/gameplay/sub_00AA24C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00AA31F0": {
       "address": "0x00AA31F0",
@@ -28379,16 +26669,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00AAB320": {
-      "address": "0x00AAB320",
-      "file": "src/unassigned/sub_00AAB320.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:52:10Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00AAB380": {
       "address": "0x00AAB380",
@@ -28750,16 +27030,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00AB4ED0": {
-      "address": "0x00AB4ED0",
-      "file": "src/unassigned/sub_00AB4ED0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:54Z",
-      "size": 55,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00AB55C0": {
       "address": "0x00AB55C0",
       "file": "src/gameplay/sub_00AB55C0.cpp",
@@ -28789,16 +27059,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00AB6B10": {
-      "address": "0x00AB6B10",
-      "file": "src/gameplay/sub_00AB6B10.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 12,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00ABBF00": {
       "address": "0x00ABBF00",
@@ -28886,16 +27146,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-29T18:59:05Z",
       "size": 16,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00AD0B30": {
-      "address": "0x00AD0B30",
-      "file": "src/unassigned/sub_00AD0B30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:21Z",
-      "size": 26,
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -29029,16 +27279,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00ADD600": {
-      "address": "0x00ADD600",
-      "file": "src/gameplay/sub_00ADD600.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00AE02A0": {
       "address": "0x00AE02A0",
@@ -29330,16 +27570,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00AFD4D0": {
-      "address": "0x00AFD4D0",
-      "file": "src/unassigned/sub_00AFD4D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:54:07Z",
-      "size": 112,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00AFD540": {
       "address": "0x00AFD540",
       "file": "src/unassigned/sub_00AFD540.cpp",
@@ -29359,16 +27589,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00AFD5D0": {
-      "address": "0x00AFD5D0",
-      "file": "src/unassigned/sub_00AFD5D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:54:07Z",
-      "size": 85,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00AFD630": {
       "address": "0x00AFD630",
@@ -29780,16 +28000,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00B48420": {
-      "address": "0x00B48420",
-      "file": "src/unassigned/sub_00B48420.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:56Z",
-      "size": 83,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00B485B0": {
       "address": "0x00B485B0",
       "file": "src/unassigned/sub_00B485B0.cpp",
@@ -29839,26 +28049,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00B487F0": {
-      "address": "0x00B487F0",
-      "file": "src/gameplay/sub_00B487F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00B48810": {
-      "address": "0x00B48810",
-      "file": "src/gameplay/sub_00B48810.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00B48850": {
       "address": "0x00B48850",
@@ -29979,16 +28169,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00B54B40": {
-      "address": "0x00B54B40",
-      "file": "src/gameplay/sub_00B54B40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 25,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00B55470": {
       "address": "0x00B55470",
@@ -30186,16 +28366,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 8,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
-    "sub_00B6E520": {
-      "address": "0x00B6E520",
-      "file": "src/gameplay/sub_00B6E520.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 20,
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T16:58:16Z"
@@ -31050,26 +29220,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00BA1700": {
-      "address": "0x00BA1700",
-      "file": "src/gameplay/sub_00BA1700.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 18,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
-    "sub_00BA1720": {
-      "address": "0x00BA1720",
-      "file": "src/gameplay/sub_00BA1720.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 18,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
     "sub_00BA1740": {
       "address": "0x00BA1740",
       "file": "src/unassigned/sub_00BA1740.cpp",
@@ -31099,16 +29249,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00BEFF30": {
-      "address": "0x00BEFF30",
-      "file": "src/gameplay/sub_00BEFF30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00BF4B10": {
       "address": "0x00BF4B10",
@@ -31480,26 +29620,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00C16AE0": {
-      "address": "0x00C16AE0",
-      "file": "src/gameplay/sub_00C16AE0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 59,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C16FD0": {
-      "address": "0x00C16FD0",
-      "file": "src/gameplay/sub_00C16FD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 14,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C1AA60": {
       "address": "0x00C1AA60",
       "file": "src/unassigned/sub_00C1AA60.cpp",
@@ -31690,16 +29810,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00C29B80": {
-      "address": "0x00C29B80",
-      "file": "src/unassigned/sub_00C29B80.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T19:06:43Z",
-      "size": 60,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C29BC0": {
       "address": "0x00C29BC0",
       "file": "src/gameplay/sub_00C29BC0.cpp",
@@ -31740,16 +29850,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00C29EB0": {
-      "address": "0x00C29EB0",
-      "file": "src/gameplay/sub_00C29EB0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C2A160": {
       "address": "0x00C2A160",
       "file": "src/unassigned/sub_00C2A160.cpp",
@@ -31779,26 +29879,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00C2EFE0": {
-      "address": "0x00C2EFE0",
-      "file": "src/unassigned/sub_00C2EFE0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:25:59Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C2F000": {
-      "address": "0x00C2F000",
-      "file": "src/unassigned/sub_00C2F000.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:00Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00C2F050": {
       "address": "0x00C2F050",
@@ -31916,16 +29996,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 14,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
-    },
-    "sub_00C340C0": {
-      "address": "0x00C340C0",
-      "file": "src/gameplay/sub_00C340C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 28,
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T16:58:16Z"
@@ -32129,26 +30199,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00C4B1E0": {
-      "address": "0x00C4B1E0",
-      "file": "src/gameplay/sub_00C4B1E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 65,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C4B230": {
-      "address": "0x00C4B230",
-      "file": "src/gameplay/sub_00C4B230.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 65,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00C4B2C0": {
       "address": "0x00C4B2C0",
@@ -32530,16 +30580,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00C5FB60": {
-      "address": "0x00C5FB60",
-      "file": "src/gameplay/sub_00C5FB60.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C5FEC0": {
       "address": "0x00C5FEC0",
       "file": "src/unassigned/sub_00C5FEC0.cpp",
@@ -32579,26 +30619,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00C60E10": {
-      "address": "0x00C60E10",
-      "file": "src/gameplay/sub_00C60E10.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C60E40": {
-      "address": "0x00C60E40",
-      "file": "src/gameplay/sub_00C60E40.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 40,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00C60F40": {
       "address": "0x00C60F40",
@@ -32659,16 +30679,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00C6E300": {
-      "address": "0x00C6E300",
-      "file": "src/gameplay/sub_00C6E300.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00C6FB60": {
       "address": "0x00C6FB60",
@@ -32900,26 +30910,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00C89590": {
-      "address": "0x00C89590",
-      "file": "src/unassigned/sub_00C89590.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:52Z",
-      "size": 30,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C895B0": {
-      "address": "0x00C895B0",
-      "file": "src/unassigned/sub_00C895B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:53Z",
-      "size": 24,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C895D0": {
       "address": "0x00C895D0",
       "file": "src/gameplay/sub_00C895D0.cpp",
@@ -32959,26 +30949,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00C89720": {
-      "address": "0x00C89720",
-      "file": "src/gameplay/sub_00C89720.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 11,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C89730": {
-      "address": "0x00C89730",
-      "file": "src/unassigned/sub_00C89730.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:58Z",
-      "size": 45,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00C89760": {
       "address": "0x00C89760",
@@ -33710,16 +31680,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00C97890": {
-      "address": "0x00C97890",
-      "file": "src/unassigned/sub_00C97890.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:53Z",
-      "size": 102,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C97900": {
       "address": "0x00C97900",
       "file": "src/unassigned/sub_00C97900.cpp",
@@ -33990,16 +31950,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00C9B720": {
-      "address": "0x00C9B720",
-      "file": "src/unassigned/sub_00C9B720.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:58Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C9B7B0": {
       "address": "0x00C9B7B0",
       "file": "src/unassigned/sub_00C9B7B0.cpp",
@@ -34040,16 +31990,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00C9B940": {
-      "address": "0x00C9B940",
-      "file": "src/unassigned/sub_00C9B940.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:20:35Z",
-      "size": 16,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00C9C430": {
       "address": "0x00C9C430",
       "file": "src/unassigned/sub_00C9C430.cpp",
@@ -34069,26 +32009,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00C9C7B0": {
-      "address": "0x00C9C7B0",
-      "file": "src/gameplay/sub_00C9C7B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 58,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00C9DD80": {
-      "address": "0x00C9DD80",
-      "file": "src/unassigned/sub_00C9DD80.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:00Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00C9E890": {
       "address": "0x00C9E890",
@@ -34139,36 +32059,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00CB4670": {
-      "address": "0x00CB4670",
-      "file": "src/unassigned/sub_00CB4670.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:22Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00CB4690": {
-      "address": "0x00CB4690",
-      "file": "src/unassigned/sub_00CB4690.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:22Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00CBC5E0": {
-      "address": "0x00CBC5E0",
-      "file": "src/unassigned/sub_00CBC5E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:22Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00CBC600": {
       "address": "0x00CBC600",
@@ -34280,16 +32170,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00CD2DC0": {
-      "address": "0x00CD2DC0",
-      "file": "src/unassigned/sub_00CD2DC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:06Z",
-      "size": 34,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00CD5180": {
       "address": "0x00CD5180",
       "file": "src/unassigned/sub_00CD5180.cpp",
@@ -34369,26 +32249,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00CDBAD0": {
-      "address": "0x00CDBAD0",
-      "file": "src/gameplay/sub_00CDBAD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 32,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00CDBD20": {
-      "address": "0x00CDBD20",
-      "file": "src/gameplay/sub_00CDBD20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 32,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00CDC260": {
       "address": "0x00CDC260",
@@ -34630,16 +32490,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00CED7C0": {
-      "address": "0x00CED7C0",
-      "file": "src/unassigned/sub_00CED7C0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:58Z",
-      "size": 39,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00CED7F0": {
       "address": "0x00CED7F0",
       "file": "src/unassigned/sub_00CED7F0.cpp",
@@ -34860,16 +32710,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00CEF8B0": {
-      "address": "0x00CEF8B0",
-      "file": "src/gameplay/sub_00CEF8B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 17,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00CF1A80": {
       "address": "0x00CF1A80",
       "file": "src/gameplay/sub_00CF1A80.cpp",
@@ -34979,16 +32819,6 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00CFB700": {
-      "address": "0x00CFB700",
-      "file": "src/gameplay/sub_00CFB700.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 25,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00CFB930": {
       "address": "0x00CFB930",
@@ -35200,36 +33030,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00D1ABB0": {
-      "address": "0x00D1ABB0",
-      "file": "src/gameplay/sub_00D1ABB0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00D1ABD0": {
-      "address": "0x00D1ABD0",
-      "file": "src/gameplay/sub_00D1ABD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00D1ABF0": {
-      "address": "0x00D1ABF0",
-      "file": "src/gameplay/sub_00D1ABF0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 31,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00D1B250": {
       "address": "0x00D1B250",
       "file": "src/unassigned/sub_00D1B250.cpp",
@@ -35239,16 +33039,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00D1B270": {
-      "address": "0x00D1B270",
-      "file": "src/gameplay/sub_00D1B270.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 12,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00D1B470": {
       "address": "0x00D1B470",
@@ -35339,16 +33129,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00D1CB30": {
-      "address": "0x00D1CB30",
-      "file": "src/unassigned/sub_00D1CB30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:12Z",
-      "size": 87,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00D1CB90": {
       "address": "0x00D1CB90",
@@ -35540,36 +33320,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00D23870": {
-      "address": "0x00D23870",
-      "file": "src/unassigned/sub_00D23870.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:00Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00D23890": {
-      "address": "0x00D23890",
-      "file": "src/unassigned/sub_00D23890.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:00Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00D238B0": {
-      "address": "0x00D238B0",
-      "file": "src/unassigned/sub_00D238B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:01Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00D23980": {
       "address": "0x00D23980",
       "file": "src/unassigned/sub_00D23980.cpp",
@@ -35650,16 +33400,6 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00D255B0": {
-      "address": "0x00D255B0",
-      "file": "src/gameplay/sub_00D255B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00D255D0": {
       "address": "0x00D255D0",
       "file": "src/unassigned/sub_00D255D0.cpp",
@@ -35669,16 +33409,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00D257D0": {
-      "address": "0x00D257D0",
-      "file": "src/gameplay/sub_00D257D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 37,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00D26270": {
       "address": "0x00D26270",
@@ -35929,16 +33659,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00D37CA0": {
-      "address": "0x00D37CA0",
-      "file": "src/gameplay/sub_00D37CA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 10,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00D38210": {
       "address": "0x00D38210",
@@ -36430,16 +34150,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00D68A70": {
-      "address": "0x00D68A70",
-      "file": "src/gameplay/sub_00D68A70.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 36,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00D6D750": {
       "address": "0x00D6D750",
       "file": "src/unassigned/sub_00D6D750.cpp",
@@ -36570,16 +34280,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00D82580": {
-      "address": "0x00D82580",
-      "file": "src/gameplay/sub_00D82580.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00D82B70": {
       "address": "0x00D82B70",
       "file": "src/unassigned/sub_00D82B70.cpp",
@@ -36630,16 +34330,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00D83A00": {
-      "address": "0x00D83A00",
-      "file": "src/gameplay/sub_00D83A00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 20,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00D89EA0": {
       "address": "0x00D89EA0",
       "file": "src/unassigned/sub_00D89EA0.cpp",
@@ -36649,26 +34339,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00D89F00": {
-      "address": "0x00D89F00",
-      "file": "src/gameplay/sub_00D89F00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 28,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00D9A520": {
-      "address": "0x00D9A520",
-      "file": "src/gameplay/sub_00D9A520.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 15,
-      "status": "MATCH",
-      "subsystem": "gameplay",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00D9B690": {
       "address": "0x00D9B690",
@@ -39510,16 +37180,6 @@
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00E47200": {
-      "address": "0x00E47200",
-      "file": "src/mono_vm/sub_00E47200.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 32,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E47560": {
       "address": "0x00E47560",
       "file": "src/mono_vm/sub_00E47560.cpp",
@@ -39650,26 +37310,6 @@
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00E4C390": {
-      "address": "0x00E4C390",
-      "file": "src/mono_vm/sub_00E4C390.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 68,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E4D9F0": {
-      "address": "0x00E4D9F0",
-      "file": "src/unassigned/sub_00E4D9F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:06Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E4DD00": {
       "address": "0x00E4DD00",
       "file": "src/mono_vm/sub_00E4DD00.cpp",
@@ -39699,16 +37339,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00E4DFA0": {
-      "address": "0x00E4DFA0",
-      "file": "src/unassigned/sub_00E4DFA0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:07Z",
-      "size": 29,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00E4DFC0": {
       "address": "0x00E4DFC0",
@@ -39779,16 +37409,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E513D0": {
-      "address": "0x00E513D0",
-      "file": "src/mono_vm/sub_00E513D0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 36,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00E51E60": {
       "address": "0x00E51E60",
@@ -39890,16 +37510,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00E64FD0": {
-      "address": "0x00E64FD0",
-      "file": "src/mono_vm/sub_00E64FD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 89,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E66AD0": {
       "address": "0x00E66AD0",
       "file": "src/unassigned/sub_00E66AD0.cpp",
@@ -39920,16 +37530,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00E67B60": {
-      "address": "0x00E67B60",
-      "file": "src/unassigned/sub_00E67B60.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:07Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E68140": {
       "address": "0x00E68140",
       "file": "src/unassigned/sub_00E68140.cpp",
@@ -39939,26 +37539,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
-    },
-    "sub_00E68780": {
-      "address": "0x00E68780",
-      "file": "src/unassigned/sub_00E68780.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:07Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E69180": {
-      "address": "0x00E69180",
-      "file": "src/unassigned/sub_00E69180.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:22Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00E69650": {
       "address": "0x00E69650",
@@ -40140,16 +37720,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00E6B740": {
-      "address": "0x00E6B740",
-      "file": "src/mono_vm/sub_00E6B740.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 10,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E6B750": {
       "address": "0x00E6B750",
       "file": "src/unassigned/sub_00E6B750.cpp",
@@ -40170,16 +37740,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00E6E5E0": {
-      "address": "0x00E6E5E0",
-      "file": "src/unassigned/sub_00E6E5E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:01Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E6F580": {
       "address": "0x00E6F580",
       "file": "src/mono_vm/sub_00E6F580.cpp",
@@ -40199,46 +37759,6 @@
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00E6F910": {
-      "address": "0x00E6F910",
-      "file": "src/unassigned/sub_00E6F910.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:08Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E70B50": {
-      "address": "0x00E70B50",
-      "file": "src/unassigned/sub_00E70B50.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:08Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E70D30": {
-      "address": "0x00E70D30",
-      "file": "src/unassigned/sub_00E70D30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:22Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E719E0": {
-      "address": "0x00E719E0",
-      "file": "src/mono_vm/sub_00E719E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00E722C0": {
       "address": "0x00E722C0",
@@ -40540,16 +38060,6 @@
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00E84210": {
-      "address": "0x00E84210",
-      "file": "src/unassigned/sub_00E84210.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:08Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E84880": {
       "address": "0x00E84880",
       "file": "src/mono_vm/sub_00E84880.cpp",
@@ -40650,16 +38160,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00E86290": {
-      "address": "0x00E86290",
-      "file": "src/unassigned/sub_00E86290.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:22Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00E8DF90": {
       "address": "0x00E8DF90",
       "file": "src/mono_vm/sub_00E8DF90.cpp",
@@ -40679,36 +38179,6 @@
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00E9B060": {
-      "address": "0x00E9B060",
-      "file": "src/mono_vm/sub_00E9B060.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 54,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E9B0A0": {
-      "address": "0x00E9B0A0",
-      "file": "src/mono_vm/sub_00E9B0A0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 54,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E9B0E0": {
-      "address": "0x00E9B0E0",
-      "file": "src/mono_vm/sub_00E9B0E0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 54,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00E9B740": {
       "address": "0x00E9B740",
@@ -40766,16 +38236,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 21,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E9B8B0": {
-      "address": "0x00E9B8B0",
-      "file": "src/mono_vm/sub_00E9B8B0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 28,
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -40868,26 +38328,6 @@
       "size": 34,
       "status": "MATCH",
       "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E9EED0": {
-      "address": "0x00E9EED0",
-      "file": "src/unassigned/sub_00E9EED0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:08Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00E9F440": {
-      "address": "0x00E9F440",
-      "file": "src/unassigned/sub_00E9F440.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T09:26:01Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00E9F810": {
@@ -41120,26 +38560,6 @@
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00EA18F0": {
-      "address": "0x00EA18F0",
-      "file": "src/mono_vm/sub_00EA18F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 37,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00EA4140": {
-      "address": "0x00EA4140",
-      "file": "src/mono_vm/sub_00EA4140.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 27,
-      "status": "MATCH",
-      "subsystem": "mono_vm",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00EA4B40": {
       "address": "0x00EA4B40",
       "file": "src/unassigned/sub_00EA4B40.cpp",
@@ -41189,16 +38609,6 @@
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00EA9EE0": {
-      "address": "0x00EA9EE0",
-      "file": "src/unassigned/sub_00EA9EE0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:09Z",
-      "size": 23,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00EB6140": {
       "address": "0x00EB6140",
@@ -41299,16 +38709,6 @@
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T16:58:16Z"
-    },
-    "sub_00EBC140": {
-      "address": "0x00EBC140",
-      "file": "src/unassigned/sub_00EBC140.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:23Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00EC0000": {
       "address": "0x00EC0000",
@@ -41530,16 +38930,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00ECAD20": {
-      "address": "0x00ECAD20",
-      "file": "src/audio_dsp/sub_00ECAD20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 30,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00ECC1E0": {
       "address": "0x00ECC1E0",
       "file": "src/unassigned/sub_00ECC1E0.cpp",
@@ -41640,16 +39030,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
     },
-    "sub_00ED5A00": {
-      "address": "0x00ED5A00",
-      "file": "src/audio_dsp/sub_00ED5A00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00ED5A20": {
       "address": "0x00ED5A20",
       "file": "src/unassigned/sub_00ED5A20.cpp",
@@ -41658,16 +39038,6 @@
       "size": 7,
       "status": "MATCH",
       "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00ED7080": {
-      "address": "0x00ED7080",
-      "file": "src/audio_dsp/sub_00ED7080.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T18:16:51Z",
-      "size": 35,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
       "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00ED70B0": {
@@ -41689,16 +39059,6 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00ED7160": {
-      "address": "0x00ED7160",
-      "file": "src/unassigned/sub_00ED7160.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:55:59Z",
-      "size": 14,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00ED7170": {
       "address": "0x00ED7170",
@@ -42420,26 +39780,6 @@
       "subsystem": "audio_dsp",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00F01670": {
-      "address": "0x00F01670",
-      "file": "src/audio_dsp/sub_00F01670.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 38,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F02E00": {
-      "address": "0x00F02E00",
-      "file": "src/audio_dsp/sub_00F02E00.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 89,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00F02F10": {
       "address": "0x00F02F10",
       "file": "src/audio_dsp/sub_00F02F10.cpp",
@@ -42720,16 +40060,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00F20B20": {
-      "address": "0x00F20B20",
-      "file": "src/unassigned/sub_00F20B20.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:00Z",
-      "size": 24,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00F20B40": {
       "address": "0x00F20B40",
       "file": "src/audio_dsp/sub_00F20B40.cpp",
@@ -42910,16 +40240,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00F2CB30": {
-      "address": "0x00F2CB30",
-      "file": "src/unassigned/sub_00F2CB30.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:09Z",
-      "size": 14,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00F2CB70": {
       "address": "0x00F2CB70",
       "file": "src/unassigned/sub_00F2CB70.cpp",
@@ -42996,16 +40316,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 11,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F3A360": {
-      "address": "0x00F3A360",
-      "file": "src/audio_dsp/sub_00F3A360.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 130,
       "status": "MATCH",
       "subsystem": "audio_dsp",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -43120,16 +40430,6 @@
       "subsystem": "audio_dsp",
       "updated_at": "2026-12-30T18:16:51Z"
     },
-    "sub_00F4A3F0": {
-      "address": "0x00F4A3F0",
-      "file": "src/audio_dsp/sub_00F4A3F0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 25,
-      "status": "MATCH",
-      "subsystem": "audio_dsp",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00F4A4E0": {
       "address": "0x00F4A4E0",
       "file": "src/audio_dsp/sub_00F4A4E0.cpp",
@@ -43189,26 +40489,6 @@
       "status": "MATCH",
       "subsystem": "lua_runtime",
       "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F4C940": {
-      "address": "0x00F4C940",
-      "file": "src/unassigned/sub_00F4C940.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:58:23Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F4E990": {
-      "address": "0x00F4E990",
-      "file": "src/lua_runtime/sub_00F4E990.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 22,
-      "status": "MATCH",
-      "subsystem": "lua_runtime",
-      "updated_at": "2026-12-30T16:58:16Z"
     },
     "sub_00F4E9B0": {
       "address": "0x00F4E9B0",
@@ -43359,26 +40639,6 @@
       "status": "MATCH",
       "subsystem": "lua_runtime",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00F51D70": {
-      "address": "0x00F51D70",
-      "file": "src/lua_runtime/sub_00F51D70.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 25,
-      "status": "MATCH",
-      "subsystem": "lua_runtime",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F55F50": {
-      "address": "0x00F55F50",
-      "file": "src/unassigned/sub_00F55F50.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:19Z",
-      "size": 39,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00F57E30": {
       "address": "0x00F57E30",
@@ -43550,16 +40810,6 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
-    "sub_00F66AC0": {
-      "address": "0x00F66AC0",
-      "file": "src/lua_runtime/sub_00F66AC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 18,
-      "status": "MATCH",
-      "subsystem": "lua_runtime",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
     "sub_00F66F10": {
       "address": "0x00F66F10",
       "file": "src/unassigned/sub_00F66F10.cpp",
@@ -43586,26 +40836,6 @@
       "kind": "pure_cpp",
       "matched_at": "2026-12-30T03:41:06Z",
       "size": 34,
-      "status": "MATCH",
-      "subsystem": "lua_runtime",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F69350": {
-      "address": "0x00F69350",
-      "file": "src/unassigned/sub_00F69350.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:19Z",
-      "size": 32,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F69BD0": {
-      "address": "0x00F69BD0",
-      "file": "src/lua_runtime/sub_00F69BD0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-30T03:41:06Z",
-      "size": 19,
       "status": "MATCH",
       "subsystem": "lua_runtime",
       "updated_at": "2026-12-30T18:16:51Z"
@@ -43649,36 +40879,6 @@
       "status": "MATCH",
       "subsystem": "crt_stl",
       "updated_at": "2026-12-30T17:03:52Z"
-    },
-    "sub_00F73150": {
-      "address": "0x00F73150",
-      "file": "src/unassigned/sub_00F73150.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:59:09Z",
-      "size": 21,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F74500": {
-      "address": "0x00F74500",
-      "file": "src/unassigned/sub_00F74500.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:20Z",
-      "size": 19,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
-    },
-    "sub_00F75CC0": {
-      "address": "0x00F75CC0",
-      "file": "src/unassigned/sub_00F75CC0.cpp",
-      "kind": "pure_cpp",
-      "matched_at": "2026-12-29T18:56:20Z",
-      "size": 26,
-      "status": "MATCH",
-      "subsystem": "unassigned",
-      "updated_at": "2026-12-30T18:16:51Z"
     },
     "sub_00F75CE0": {
       "address": "0x00F75CE0",

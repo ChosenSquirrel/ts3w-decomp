@@ -1,23 +1,12 @@
-#include <stdint.h>
 extern "C" unsigned __cdecl sub_00D89D40(unsigned, unsigned);
 extern "C" unsigned __cdecl sub_00D9A890(unsigned, unsigned, unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __cdecl sub_00DAF860(unsigned a1, unsigned a2, unsigned a3) {
-    unsigned r_eax = 0;
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_esi = 0;
-    r_esi = a2;
-    unsigned p1 = r_esi;
-    r_eax = sub_00D89D40(0xF9857A0Fu, p1);
-    if (__builtin_expect((((unsigned char)(r_eax)) == 0), 0)) goto L_31;
-    r_eax = a3;
-    r_ecx = a1;
-    unsigned p2 = r_eax;
-    unsigned p3 = r_esi;
-    unsigned p4 = r_ecx;
-    r_eax = sub_00D9A890(p4, 2u, p3, p2);
-    *(volatile unsigned*)(uintptr_t)0x11EF0F0u = r_eax;
-    L_31:
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __cdecl sub_00DAF860(unsigned a1, unsigned a2, unsigned a3) {
+    unsigned res = sub_00D89D40(0xF9857A0Fu, a2);
+    if ((unsigned char)res != 0) {
+        res = sub_00D9A890(a1, 2, a2, a3);
+        *(unsigned*)0x011EF0F0u = res;
+    }
+    return res;
 }

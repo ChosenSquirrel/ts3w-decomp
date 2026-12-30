@@ -1,6 +1,6 @@
-extern "C" __attribute__((minsize)) void __thiscall sub_00C10B50(char* p, volatile unsigned a1) {
-    unsigned x0 = a1;
-    *(volatile unsigned char*)(p + 596) = 0x1u;
-    *(volatile unsigned*)(p + 592) = 0xFFFFFFFFu;
-    *(volatile unsigned*)(p + 600) = x0;
+extern "C" unsigned __thiscall sub_00C10B50(char* self, unsigned a1) {
+    *(unsigned char*)(self + 0x254) = 1;
+    *(unsigned*)(self + 0x250) = 0xFFFFFFFFu;
+    *(unsigned*)(self + 0x258) = a1;
+    return a1;
 }

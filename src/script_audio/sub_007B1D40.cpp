@@ -1,16 +1,10 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_007B0F80(unsigned, unsigned);
+extern "C" void __cdecl sub_007B0F80(unsigned, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) void __thiscall sub_007B1D40(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 8u);
-    if (((r_eax) == 0)) goto L_1E;
-    if (((unsigned)(*(const unsigned*)((uintptr_t)r_eax + 0x10u)) == (unsigned)(1u))) goto L_1E;
-    r_ecx = r_ecx + (0x30u);
-    unsigned p1 = r_ecx;
-    r_eax = sub_007B0F80(p1, 0x101606Cu);
-    L_1E:
-    return;
+extern "C" void __thiscall sub_007B1D40(char* self) {
+    if ((*(const unsigned*)(self + 8)) != 0) {
+        if ((*(const unsigned*)((char*)(*(const unsigned*)(self + 8)) + 0x10)) != 1) {
+            unsigned val = *(const unsigned*)(self + 8);
+            sub_007B0F80(((unsigned)self) + 0x30u, 0x101606Cu);
+        }
+    }
 }

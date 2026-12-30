@@ -1,28 +1,20 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00F2CB80(unsigned);
+extern "C" void __cdecl sub_00F2CB80(unsigned);
 
-extern "C" __attribute__((no_stack_protector)) void __cdecl sub_00F2C610(volatile unsigned a1) {
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = a1;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0x244u);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_18;
-    unsigned p1 = r_eax;
-    r_eax = sub_00F2CB80(p1);
-    L_18:
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0x24Cu);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_2B;
-    unsigned p2 = r_eax;
-    r_eax = sub_00F2CB80(p2);
-    L_2B:
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0x248u);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_3E;
-    unsigned p3 = r_eax;
-    r_eax = sub_00F2CB80(p3);
-    L_3E:
-    *(volatile unsigned*)((uintptr_t)r_esi + 0x244u) = 0u;
-    *(volatile unsigned*)((uintptr_t)r_esi + 0x24Cu) = 0u;
-    *(volatile unsigned*)((uintptr_t)r_esi + 0x248u) = 0u;
-    return;
+extern "C" void __cdecl sub_00F2C610(unsigned a1) {
+    unsigned val = *(const unsigned*)((char*)a1 + 0x244);
+    unsigned res = 0;
+    if (val != 0) {
+        sub_00F2CB80(val);
+    }
+    unsigned ptr = *(const unsigned*)((char*)a1 + 0x24C);
+    if (ptr != 0) {
+        sub_00F2CB80(ptr);
+    }
+    unsigned obj = *(const unsigned*)((char*)a1 + 0x248);
+    if (obj != 0) {
+        sub_00F2CB80(obj);
+    }
+    *(unsigned*)((char*)a1 + 0x244) = 0;
+    *(unsigned*)((char*)a1 + 0x24C) = 0;
+    *(unsigned*)((char*)a1 + 0x248) = 0;
 }

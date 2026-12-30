@@ -1,10 +1,8 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_009637E0(char* a0, volatile unsigned a1) {
-    unsigned x1 = a1;
-    unsigned x2 = *(const volatile unsigned*)((uintptr_t)a0);
-    *(volatile unsigned*)((uintptr_t)a0 + 0xCu) = (unsigned)x1;
-    unsigned x3 = *(const volatile unsigned*)((uintptr_t)x2 + 0x58u);
-    using F5 = unsigned (__thiscall*)(char*);
-    unsigned x4 = ((F5)x3)((char*)a0);
-    return (unsigned)x4;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_009637E0(char* self, unsigned a1) {
+    unsigned val = *(const unsigned*)self;
+    *(unsigned*)(self + 0xC) = a1;
+    unsigned res = *(const unsigned*)((char*)val + 0x58);
+    using Fn = unsigned (__thiscall*)(void*);
+    return ((Fn)res)(self);
 }

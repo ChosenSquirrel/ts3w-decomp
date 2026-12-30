@@ -1,16 +1,7 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_006E1870(char*, unsigned);
+extern "C" unsigned __thiscall sub_006E1870(void*, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_006E20B0(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    unsigned r_edx;
-    r_eax = r_ecx;
-    r_ecx = *(const volatile unsigned*)(uintptr_t)0x11D1530u;
-    if (__builtin_expect(((r_ecx) == 0), 0)) goto L_18;
-    if (__builtin_expect(((unsigned)(*(const unsigned*)((uintptr_t)r_eax + 8u)) != (unsigned)(0u)), 0)) goto L_18;
-    unsigned p1 = r_eax;
-    r_eax = sub_006E1870((char*)r_ecx, p1);
-    L_18:
-    return r_eax;
+extern "C" unsigned __thiscall sub_006E20B0(char* self) {
+    if (__builtin_expect((*(const unsigned*)0x011D1530u) == 0, 0)) return (unsigned)self;
+    if (__builtin_expect((*(const unsigned*)(self + 8)) != 0, 0)) return (unsigned)self;
+    return sub_006E1870((void*)(*(const unsigned*)0x011D1530u), (unsigned)self);
 }

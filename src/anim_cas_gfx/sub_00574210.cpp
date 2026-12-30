@@ -1,6 +1,4 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00574210(char* a0) {
-    unsigned x1 = (unsigned)((uintptr_t)a0 + 0x75A0u);
-    *(volatile unsigned*)((uintptr_t)a0 + 0x44u) = (unsigned)x1;
-    return (unsigned)x1;
+extern "C" unsigned __thiscall sub_00574210(char* self) {
+    *(unsigned*)(self + 0x44) = (unsigned)(self + 0x75A0);
+    return (unsigned)(self + 0x75A0);
 }

@@ -1,9 +1,5 @@
-#include <stdint.h>
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __thiscall sub_006C2370(char* a0, unsigned a1) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = a1;
-    *(volatile unsigned*)((uintptr_t)r_ecx + ((uintptr_t)r_eax * 4u) + 0x34u) += 1u;
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_006C2370(char* self, unsigned a1) {
+    *(unsigned*)(self + a1 * 4 + 0x34) += 1;
+    return a1;
 }

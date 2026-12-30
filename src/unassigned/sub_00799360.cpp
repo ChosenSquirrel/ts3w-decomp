@@ -1,8 +1,7 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned long long __thiscall sub_00799360(char* a0) {
-    unsigned v1 = *(const unsigned*)((uintptr_t)((uintptr_t)a0));
-    *(volatile unsigned*)((uintptr_t)((uintptr_t)a0) + 4u) = v1;
-    unsigned v2 = *(const unsigned*)((uintptr_t)((uintptr_t)a0) + 0x10u);
-    *(volatile unsigned*)((uintptr_t)((uintptr_t)a0) + 0x14u) = v2;
-    return ((unsigned long long)(v2) << 32) | (unsigned)(v1);
+extern "C" unsigned long long __thiscall sub_00799360(char* self) {
+    unsigned val = *(const unsigned*)self;
+    *(volatile unsigned*)(self + 4) = *(const unsigned*)self;
+    unsigned res = *(const unsigned*)(self + 0x10);
+    *(volatile unsigned*)(self + 0x14) = res;
+    return ((unsigned long long)res << 32) | (unsigned)val;
 }

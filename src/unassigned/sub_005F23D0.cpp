@@ -1,11 +1,7 @@
-extern "C" __attribute__((minsize)) void __thiscall sub_005F23D0(char* p, volatile unsigned a1) {
-    unsigned x0 = a1;
-    unsigned x1 = *(const volatile unsigned*)(p + 56);
-    *(volatile unsigned*)(x0 + 0) = x1;
-    unsigned x2 = *(const volatile unsigned*)(p + 60);
-    *(volatile unsigned*)(x0 + 4) = x2;
-    unsigned x3 = *(const volatile unsigned*)(p + 64);
-    unsigned x4 = *(const volatile unsigned*)(p + 68);
-    *(volatile unsigned*)(x0 + 8) = x3;
-    *(volatile unsigned*)(x0 + 12) = x4;
+extern "C" void __thiscall sub_005F23D0(char* self, unsigned a1) {
+    *(unsigned*)a1 = *(const unsigned*)(self + 0x38);
+    *(unsigned*)((char*)a1 + 4) = *(const unsigned*)(self + 0x3C);
+    unsigned val = *(const unsigned*)(self + 0x44);
+    *(unsigned*)((char*)a1 + 8) = *(const unsigned*)(self + 0x40);
+    *(unsigned*)((char*)a1 + 0xC) = val;
 }

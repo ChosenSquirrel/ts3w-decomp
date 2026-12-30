@@ -1,20 +1,10 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00C8FAC0(char*, unsigned, unsigned);
+extern "C" unsigned __thiscall sub_00C8FAC0(void*, unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned char __cdecl sub_00C5C100(unsigned a1) {
-    unsigned r_eax = 0;
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    r_eax = a1;
-    r_ecx = *(const unsigned*)(uintptr_t)0x11ED034u;
-    unsigned p1 = r_eax;
-    r_eax = sub_00C8FAC0((char*)(r_ecx), p1, 1u);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_22;
-    r_eax = *(const unsigned*)((uintptr_t)(r_eax) + 0x90u);
-    r_eax = ((r_eax) >> (0xCu));
-    r_eax = (unsigned)((unsigned char)(r_eax) & (unsigned char)(1u));
-    return (unsigned char)(r_eax);
-    L_22:
-    r_eax = (unsigned)(unsigned char)(1u);
-    return (unsigned char)(r_eax);
+extern "C" __attribute__((target("tune=slm")))
+unsigned char __cdecl sub_00C5C100(unsigned a1) {
+    unsigned res = sub_00C8FAC0((void*)(*(const unsigned*)0x011ED034u), a1, 1);
+    if (res == 0) return (unsigned char)1;
+    unsigned val = (*(const unsigned*)((char*)res + 0x90)) >> 0xCu;
+    unsigned ptr = (unsigned char)(((unsigned char)val) & 1);
+    return (unsigned char)ptr;
 }

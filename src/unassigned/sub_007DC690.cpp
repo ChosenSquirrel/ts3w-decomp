@@ -1,7 +1,7 @@
-extern "C" __attribute__((minsize)) void __thiscall sub_007DC690(char* p, volatile unsigned a1, volatile unsigned a2) {
-    unsigned x0 = a1;
-    unsigned x1 = a2;
-    *(volatile unsigned*)(p + 8) = x0;
-    *(volatile unsigned*)(p + 12) = x1;
-    *(volatile unsigned char*)(p + 48) = 0x0u;
+extern "C" __attribute__((target("tune=slm")))
+unsigned long long __thiscall sub_007DC690(char* self, unsigned a1, unsigned a2) {
+    *(unsigned*)(self + 8) = a1;
+    *(unsigned*)(self + 0xC) = a2;
+    *(unsigned char*)(self + 0x30) = 0;
+    return ((unsigned long long)a2 << 32) | (unsigned)a1;
 }

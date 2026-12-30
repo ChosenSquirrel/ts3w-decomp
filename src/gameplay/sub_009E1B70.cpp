@@ -1,13 +1,6 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_009E1B70() {
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = *(const volatile unsigned*)(uintptr_t)0x11E9AF0u;
-    if (((r_eax) == 0)) goto L_D;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_eax + 0x20u);
-    return r_eax;
-    L_D:
-    r_eax = 0;
-    return r_eax;
+extern "C" unsigned __cdecl sub_009E1B70(void) {
+    unsigned val = *(const unsigned*)0x011E9AF0u;
+    if (val == 0) return 0;
+    unsigned res = *(const unsigned*)((char*)val + 0x20);
+    return res;
 }

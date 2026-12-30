@@ -1,9 +1,8 @@
-#include <stdint.h>
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __thiscall sub_006B7050(char* a0, unsigned a1) {
-    unsigned v1 = (unsigned)(unsigned char)(*(const unsigned char*)&a1);
-    unsigned v2 = (unsigned)((unsigned char)(v1) + (unsigned char)((unsigned char)(v1)));
-    unsigned v3 = (unsigned)((unsigned char)(v2) ^ (unsigned char)(*(const unsigned char*)((uintptr_t)((uintptr_t)a0) + 0x225u)));
-    unsigned v4 = (unsigned)((unsigned char)(v3) & (unsigned char)(2u));
-    *(volatile unsigned char*)((uintptr_t)((uintptr_t)a0) + 0x225u) ^= (unsigned char)(v4);
-    return (unsigned char)(v4);
+extern "C" __attribute__((minsize))
+unsigned char __thiscall sub_006B7050(char* self, unsigned a1) {
+    unsigned val = (unsigned char)(((unsigned char)(*(const unsigned char*)&a1)) + ((unsigned char)(*(const unsigned char*)&a1)));
+    unsigned res = (unsigned char)(((unsigned char)val) ^ (*(const unsigned char*)(self + 0x225)));
+    unsigned ptr = (unsigned char)(((unsigned char)res) & 2);
+    *(volatile unsigned char*)(self + 0x225) ^= (unsigned char)ptr;
+    return (unsigned char)ptr;
 }

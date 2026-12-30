@@ -1,24 +1,19 @@
-#include <stdint.h>
 extern "C" unsigned __cdecl sub_004E3F90(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __thiscall sub_005C4700(char* a0, unsigned a1) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x1Cu);
-    r_eax = sub_004E3F90(0x20u, r_eax, 0u, 0u, 0xF98980u, 0xE7u);
-    if (((r_eax) == 0)) goto L_41;
-    r_ecx = a1;
-    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx);
-    *(volatile unsigned*)((uintptr_t)r_eax) = r_edx;
-    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx + 4u);
-    *(volatile unsigned*)((uintptr_t)r_eax + 4u) = r_edx;
-    r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx + 8u);
-    *(volatile unsigned*)((uintptr_t)r_eax + 8u) = r_edx;
-    r_ecx = *(const volatile unsigned*)((uintptr_t)r_ecx + 0xCu);
-    *(volatile unsigned*)((uintptr_t)r_eax + 0xCu) = r_ecx;
-    *(volatile unsigned*)((uintptr_t)r_eax + 0x10u) = 0u;
-    L_41:
-    *(volatile unsigned*)((uintptr_t)r_eax + 0x18u) = 0u;
-    return;
+extern "C" __attribute__((target("tune=slm")))
+void __thiscall sub_005C4700(char* self, unsigned a1) {
+    unsigned val = *(const unsigned*)(self + 0x1C);
+    unsigned res = sub_004E3F90(0x20u, val, 0, 0, 0xF98980u, 0xE7u);
+    if (res != 0) {
+        unsigned ptr = *(const unsigned*)a1;
+        *(unsigned*)res = *(const unsigned*)a1;
+        unsigned obj = *(const unsigned*)((char*)a1 + 4);
+        *(unsigned*)((char*)res + 4) = obj;
+        unsigned tmp = *(const unsigned*)((char*)a1 + 8);
+        *(unsigned*)((char*)res + 8) = tmp;
+        unsigned cur = *(const unsigned*)((char*)a1 + 0xC);
+        *(unsigned*)((char*)res + 0xC) = cur;
+        *(unsigned*)((char*)res + 0x10) = 0;
+    }
+    *(unsigned*)((char*)res + 0x18) = 0;
 }

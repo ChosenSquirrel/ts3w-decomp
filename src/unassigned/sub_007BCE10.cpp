@@ -1,8 +1,7 @@
-extern "C" unsigned __thiscall sub_007A95F0(char*);
+extern "C" unsigned __thiscall sub_007A95F0(void*);
 
-extern "C" void __thiscall sub_007BCE10(char* a, volatile unsigned a1) {
-    char* p = a;
-    unsigned x0 = a1;
-    unsigned x1 = sub_007A95F0((char*)x0);
-    *(volatile unsigned*)(p + 72) = x1;
+extern "C" unsigned __thiscall sub_007BCE10(char* self, unsigned a1) {
+    unsigned res = sub_007A95F0((void*)a1);
+    *(unsigned*)(self + 0x48) = res;
+    return res;
 }

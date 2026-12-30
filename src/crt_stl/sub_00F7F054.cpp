@@ -1,5 +1,4 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) void __thiscall sub_00F7F054(char* a0) {
-    using F1 = void (__thiscall*)(char*);
-    (*(F1*)(uintptr_t)0xF9561Cu)((char*)a0);
+extern "C" void __cdecl sub_00F7F054(void) {
+    using Fn = void (__cdecl*)();
+    (*(Fn*)0x00F9561Cu)();
 }

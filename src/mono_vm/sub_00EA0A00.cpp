@@ -1,16 +1,11 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00E46B10(unsigned);
+extern "C" void __cdecl sub_00E46B10(unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00EA0A00(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    unsigned r_edx;
-    r_eax = *(const volatile unsigned*)(uintptr_t)0x11F45C0u;
-    if (__builtin_expect(((r_eax) != 0), 0)) goto L_19;
-    r_eax = sub_00E46B10(0x10ED1B4u);
-    r_eax = 0;
-    return r_eax;
-    L_19:
-    using F1 = unsigned (__thiscall*)(char*);
-    return ((F1)r_eax)((char*)r_ecx);
+extern "C" unsigned __cdecl sub_00EA0A00(void) {
+    unsigned val = *(const unsigned*)0x011F45C0u;
+    if (__builtin_expect(val != 0, 0)) {
+        using Fn = unsigned (__cdecl*)();
+        return ((Fn)val)();
+    }
+    sub_00E46B10(0x10ED1B4u);
+    return 0;
 }

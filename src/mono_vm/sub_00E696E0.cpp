@@ -1,13 +1,7 @@
-#include <stdint.h>
 extern "C" unsigned __cdecl sub_00E4ABE0(unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00E696E0(volatile unsigned a1) {
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = a1;
-    unsigned p1 = r_esi;
-    r_eax = sub_00E4ABE0(p1);
-    *(volatile unsigned*)((uintptr_t)r_esi) = 0u;
-    return r_eax;
+extern "C" unsigned __cdecl sub_00E696E0(unsigned a1) {
+    unsigned res = sub_00E4ABE0(a1);
+    *(unsigned*)a1 = 0;
+    return res;
 }

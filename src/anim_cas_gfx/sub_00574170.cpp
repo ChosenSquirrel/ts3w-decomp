@@ -1,10 +1,7 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_004E4250(char*);
+extern "C" void __thiscall sub_004E4250(void*);
 
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __cdecl sub_00574170() {
-    unsigned x1 = 0x11CD8B4u;
-    unsigned x2 = sub_004E4250((char*)x1);
-    *(volatile unsigned char*)(uintptr_t)0x11CD8B0u = 0u;
-    unsigned char x3 = 1u;
-    return (unsigned char)x3;
+extern "C" unsigned char __cdecl sub_00574170(void) {
+    sub_004E4250((void*)0x11CD8B4u);
+    *(unsigned char*)0x011CD8B0u = 0;
+    return (unsigned char)1;
 }

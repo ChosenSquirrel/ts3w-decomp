@@ -1,14 +1,11 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00E46B10(unsigned, unsigned, unsigned, unsigned);
+extern "C" void __cdecl sub_00E46B10(unsigned, unsigned, unsigned, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00E6B690(volatile unsigned a1) {
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = a1;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_esi + 0x10u)) != (unsigned char)(0u)), 0)) goto L_27;
-    r_eax = sub_00E46B10(0x108E2F4u, 0x1091DF0u, 0x12E9u, 0x109210Cu);
-    L_27:
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0x5Cu);
-    return r_eax;
+extern "C" __attribute__((minsize))
+unsigned __cdecl sub_00E6B690(unsigned a1) {
+    unsigned res = 0;
+    if ((*(const unsigned char*)((char*)a1 + 0x10)) == 0) {
+        sub_00E46B10(0x108E2F4u, 0x1091DF0u, 0x12E9u, 0x109210Cu);
+    }
+    unsigned val = *(const unsigned*)((char*)a1 + 0x5C);
+    return val;
 }

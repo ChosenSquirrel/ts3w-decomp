@@ -1,10 +1,7 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00565F70(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x50u);
-    if (__builtin_expect(((r_eax) != 0), 0)) goto L_A;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x3Cu);
-    L_A:
-    return r_eax;
+extern "C" unsigned __thiscall sub_00565F70(char* self) {
+    unsigned val = *(const unsigned*)(self + 0x50);
+    if (__builtin_expect(val == 0, 1)) {
+        val = *(const unsigned*)(self + 0x3C);
+    }
+    return val;
 }

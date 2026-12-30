@@ -1,8 +1,7 @@
-#include <stdint.h>
 extern "C" unsigned __cdecl sub_00936C90(unsigned, unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __thiscall sub_0095F720(char* a0) {
-    unsigned x1 = *(const volatile unsigned*)((uintptr_t)a0 + 4u);
-    unsigned x2 = sub_00936C90(0x25u, (unsigned)x1, 0u);
-    return (unsigned)x2;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_0095F720(char* self) {
+    unsigned val = *(const unsigned*)(self + 4);
+    return sub_00936C90(0x25u, *(const unsigned*)(self + 4), 0);
 }

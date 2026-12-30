@@ -1,8 +1,6 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_007EADF0(volatile unsigned a1, volatile unsigned a2) {
-    unsigned x1 = a1;
-    unsigned x2 = a2;
-    *(volatile unsigned*)(uintptr_t)0x11D8C18u = (unsigned)x1;
-    *(volatile unsigned*)(uintptr_t)0x11D8C1Cu = (unsigned)x2;
-    return (unsigned)x1;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __cdecl sub_007EADF0(unsigned a1, unsigned a2) {
+    *(unsigned*)0x011D8C18u = a1;
+    *(unsigned*)0x011D8C1Cu = a2;
+    return a1;
 }

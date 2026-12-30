@@ -1,16 +1,8 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00CF0040(char*, unsigned, unsigned);
+extern "C" void __thiscall sub_00CF0040(void*, unsigned, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) void __thiscall sub_00CF1A80(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0xC0u);
-    if (((unsigned)(r_eax) == (unsigned)(0xFFFFFFFFu))) goto L_18;
-    r_edx = (unsigned)((uintptr_t)r_ecx + 0xC8u);
-    unsigned p1 = r_edx;
-    unsigned p2 = r_eax;
-    r_eax = sub_00CF0040((char*)r_ecx, p2, p1);
-    L_18:
-    return;
+extern "C" void __thiscall sub_00CF1A80(char* self) {
+    unsigned val = *(const unsigned*)(self + 0xC0);
+    if (val != 0xFFFFFFFFu) {
+        sub_00CF0040(self, val, (unsigned)(self + 0xC8));
+    }
 }

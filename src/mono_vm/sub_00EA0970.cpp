@@ -1,4 +1,3 @@
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00EA0970(volatile unsigned a1) {
-    unsigned x1 = a1;
-    return (unsigned)x1;
+extern "C" unsigned __cdecl sub_00EA0970(unsigned a1) {
+    return a1;
 }

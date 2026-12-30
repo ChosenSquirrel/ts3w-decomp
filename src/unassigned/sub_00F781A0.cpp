@@ -1,8 +1,8 @@
-extern "C" __attribute__((minsize)) void __cdecl sub_00F781A0(volatile unsigned a1) {
-    unsigned x0 = a1;
-    *(volatile unsigned*)(x0 + 72) = 0x0u;
-    *(volatile unsigned*)(x0 + 76) = 0x67452301u;
-    *(volatile unsigned*)(x0 + 80) = 0xEFCDAB89u;
-    *(volatile unsigned*)(x0 + 84) = 0x98BADCFEu;
-    *(volatile unsigned*)(x0 + 88) = 0x10325476u;
+extern "C" unsigned __cdecl sub_00F781A0(unsigned a1) {
+    *(unsigned*)((char*)a1 + 0x48) = 0;
+    *(unsigned*)((char*)a1 + 0x4C) = 0x67452301u;
+    *(unsigned*)((char*)a1 + 0x50) = 0xEFCDAB89u;
+    *(unsigned*)((char*)a1 + 0x54) = 0x98BADCFEu;
+    *(unsigned*)((char*)a1 + 0x58) = 0x10325476u;
+    return a1;
 }

@@ -1,17 +1,9 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00598CC0(char*, unsigned, unsigned);
+extern "C" void __thiscall sub_00598CC0(void*, unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __cdecl sub_00598F90(volatile unsigned a1, volatile unsigned a2) {
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_ecx = *(const volatile unsigned*)(uintptr_t)0x11CE2C0u;
-    if (((r_ecx) == 0)) goto L_19;
-    r_eax = a2;
-    r_edx = a1;
-    unsigned p1 = r_eax;
-    unsigned p2 = r_edx;
-    r_eax = sub_00598CC0((char*)r_ecx, p2, p1);
-    L_19:
-    return;
+extern "C" __attribute__((target("tune=slm")))
+void __cdecl sub_00598F90(unsigned a1, unsigned a2) {
+    unsigned val = *(const unsigned*)0x011CE2C0u;
+    if (val != 0) {
+        sub_00598CC0((void*)val, a1, a2);
+    }
 }

@@ -1,8 +1,8 @@
-extern "C" __attribute__((minsize)) void __cdecl sub_00F48480(volatile unsigned a1, volatile unsigned a2) {
-    unsigned x0 = a1;
-    unsigned x1 = a2;
-    *(volatile unsigned*)(x0 + 12) = x1;
-    *(volatile unsigned*)(x0 + 4) = 0x20u;
-    *(volatile unsigned*)(x0 + 8) = 0x0u;
-    *(volatile unsigned*)(x0 + 0) = 0x0u;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __cdecl sub_00F48480(unsigned a1, unsigned a2) {
+    *(unsigned*)((char*)a1 + 0xC) = a2;
+    *(unsigned*)((char*)a1 + 4) = 0x20u;
+    *(unsigned*)((char*)a1 + 8) = 0;
+    *(unsigned*)a1 = 0;
+    return a1;
 }

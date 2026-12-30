@@ -1,14 +1,6 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00F4ED10(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 4u);
-    if (((r_eax) == 0)) goto L_12;
-    using F1 = unsigned (__cdecl*)(unsigned);
-    r_eax = (*(F1*)(uintptr_t)0xF95708u)(r_eax);
-    return r_eax;
-    L_12:
-    r_eax = 0;
-    return r_eax;
+extern "C" unsigned __thiscall sub_00F4ED10(char* self) {
+    if ((*(const unsigned*)(self + 4)) == 0) return 0;
+    unsigned val = *(const unsigned*)(self + 4);
+    using Fn = unsigned (__cdecl*)(unsigned);
+    return (*(Fn*)0x00F95708u)(*(const unsigned*)(self + 4));
 }

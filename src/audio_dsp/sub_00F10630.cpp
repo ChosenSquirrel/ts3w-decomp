@@ -1,15 +1,9 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00F0ED00(unsigned, unsigned);
+extern "C" void __cdecl sub_00F0ED00(unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __cdecl sub_00F10630(volatile unsigned a1) {
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = a1;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0xB4u);
-    unsigned p1 = r_eax;
-    r_eax = sub_00F0ED00(p1, 0u);
-    *(volatile unsigned*)((uintptr_t)r_esi + 8u) = 1u;
-    r_eax = 0;
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __cdecl sub_00F10630(unsigned a1) {
+    unsigned val = *(const unsigned*)((char*)a1 + 0xB4);
+    sub_00F0ED00(val, 0);
+    *(unsigned*)((char*)a1 + 8) = 1;
+    return 0;
 }

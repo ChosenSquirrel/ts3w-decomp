@@ -1,7 +1,4 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00994EE0(volatile unsigned a1) {
-    unsigned x1 = a1;
-    unsigned x2 = *(const volatile unsigned*)((uintptr_t)x1 + 0xCu);
-    unsigned x3 = (unsigned)(x2) >> (0x1Bu);
-    return (unsigned)x3;
+extern "C" unsigned __cdecl sub_00994EE0(unsigned a1) {
+    unsigned val = *(const unsigned*)((char*)a1 + 0xC);
+    return val >> 0x1Bu;
 }

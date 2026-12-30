@@ -1,16 +1,9 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00F2CB70(unsigned);
+extern "C" void __cdecl sub_00F2CB70(unsigned);
 
-extern "C" __attribute__((no_stack_protector)) void __cdecl sub_00F2CC70(volatile unsigned a1) {
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = a1;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi);
-    if (__builtin_expect(((r_eax) == 0), 0)) goto L_1A;
-    unsigned p1 = r_eax;
-    r_eax = sub_00F2CB70(p1);
-    *(volatile unsigned*)((uintptr_t)r_esi) = 0u;
-    L_1A:
-    return;
+extern "C" void __cdecl sub_00F2CC70(unsigned a1) {
+    if ((*(const unsigned*)a1) != 0) {
+        unsigned val = *(const unsigned*)a1;
+        sub_00F2CB70(*(const unsigned*)a1);
+        *(unsigned*)a1 = 0;
+    }
 }

@@ -1,10 +1,5 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00951840(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x58u);
-    r_eax = r_eax - (*(const unsigned*)((uintptr_t)r_ecx + 0x54u));
-    r_eax = (unsigned)((int)r_eax >> (2u));
-    r_eax = r_eax + (*(const unsigned*)((uintptr_t)r_ecx + 0x10u));
-    return r_eax;
+extern "C" unsigned __thiscall sub_00951840(char* self) {
+    unsigned val = *(const unsigned*)(self + 0x58);
+    unsigned res = (unsigned)((int)(val - (*(const unsigned*)(self + 0x54))) >> 2);
+    return res + (*(const unsigned*)(self + 0x10));
 }

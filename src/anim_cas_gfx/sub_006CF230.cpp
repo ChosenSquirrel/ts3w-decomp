@@ -1,7 +1,6 @@
-extern "C" unsigned __thiscall sub_006CF170(char*);
+extern "C" void __thiscall sub_006CF170(void*);
 
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __thiscall sub_006CF230(char* a0, volatile unsigned a1) {
-    unsigned x1 = sub_006CF170((char*)a0);
-    unsigned char x2 = 1u;
-    return (unsigned char)x2;
+extern "C" unsigned char __thiscall sub_006CF230(char* self, unsigned a1) {
+    sub_006CF170(self);
+    return (unsigned char)1;
 }

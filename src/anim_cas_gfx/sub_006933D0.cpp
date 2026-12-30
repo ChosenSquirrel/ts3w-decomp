@@ -1,12 +1,5 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_006933D0(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    if (((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 8u)) == (unsigned char)(0u))) goto L_A;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0xCu);
-    return r_eax;
-    L_A:
-    r_eax = 0;
-    return r_eax;
+extern "C" unsigned __thiscall sub_006933D0(char* self) {
+    if ((*(const unsigned char*)(self + 8)) == 0) return 0;
+    unsigned val = *(const unsigned*)(self + 0xC);
+    return val;
 }

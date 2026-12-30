@@ -1,15 +1,9 @@
-extern "C" __attribute__((minsize)) void __thiscall sub_00A1A6B0(char* p, volatile unsigned a1) {
-    unsigned x0 = a1;
-    unsigned x1 = *(const volatile unsigned*)(x0 + 0);
-    *(volatile unsigned*)(p + 92) = x1;
-    unsigned x2 = *(const volatile unsigned*)(x0 + 4);
-    *(volatile unsigned*)(p + 96) = x2;
-    unsigned x3 = *(const volatile unsigned*)(x0 + 8);
-    *(volatile unsigned*)(p + 100) = x3;
-    unsigned x4 = *(const volatile unsigned*)(x0 + 12);
-    *(volatile unsigned*)(p + 104) = x4;
-    unsigned x5 = *(const volatile unsigned*)(x0 + 16);
-    *(volatile unsigned*)(p + 108) = x5;
-    unsigned x6 = *(const volatile unsigned*)(x0 + 20);
-    *(volatile unsigned*)(p + 112) = x6;
+extern "C" unsigned __thiscall sub_00A1A6B0(char* self, unsigned a1) {
+    *(unsigned*)(self + 0x5C) = *(const unsigned*)a1;
+    *(unsigned*)(self + 0x60) = *(const unsigned*)((char*)a1 + 4);
+    *(unsigned*)(self + 0x64) = *(const unsigned*)((char*)a1 + 8);
+    *(unsigned*)(self + 0x68) = *(const unsigned*)((char*)a1 + 0xC);
+    *(unsigned*)(self + 0x6C) = *(const unsigned*)((char*)a1 + 0x10);
+    *(unsigned*)(self + 0x70) = *(const unsigned*)((char*)a1 + 0x14);
+    return *(const unsigned*)((char*)a1 + 0x14);
 }

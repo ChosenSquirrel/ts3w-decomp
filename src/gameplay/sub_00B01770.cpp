@@ -1,10 +1,6 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00C8EC50(char*, unsigned);
+extern "C" unsigned __thiscall sub_00C8EC50(void*, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00B01770(volatile unsigned a1) {
-    unsigned x1 = a1;
-    unsigned x2 = *(const volatile unsigned*)(uintptr_t)0x11ED034u;
-    unsigned x3 = (unsigned)(x1) + (0x18u);
-    unsigned x4 = sub_00C8EC50((char*)x2, (unsigned)x3);
-    return (unsigned)x4;
+extern "C" unsigned __cdecl sub_00B01770(unsigned a1) {
+    unsigned val = *(const unsigned*)0x011ED034u;
+    return sub_00C8EC50((void*)val, a1 + 0x18u);
 }

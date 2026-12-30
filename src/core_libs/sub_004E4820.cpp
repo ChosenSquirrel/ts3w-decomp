@@ -1,11 +1,10 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned long long __stdcall sub_004E4820(volatile unsigned a1) {
-    unsigned x1 = a1;
-    unsigned x2 = *(const volatile unsigned*)((uintptr_t)x1 + 0x18u);
-    unsigned x3 = *(const volatile unsigned*)((uintptr_t)x1 + 0x1Cu);
-    *(volatile unsigned*)((uintptr_t)x2 + 0x1Cu) = (unsigned)x3;
-    unsigned x4 = *(const volatile unsigned*)((uintptr_t)x1 + 0x1Cu);
-    unsigned x5 = *(const volatile unsigned*)((uintptr_t)x1 + 0x18u);
-    *(volatile unsigned*)((uintptr_t)x4 + 0x18u) = (unsigned)x5;
-    return ((unsigned long long)(unsigned)x5 << 32) | (unsigned)x1;
+extern "C" __attribute__((target("tune=slm")))
+unsigned long long __stdcall sub_004E4820(unsigned a1) {
+    unsigned val = *(const volatile unsigned*)((char*)a1 + 0x18);
+    unsigned res = *(const volatile unsigned*)((char*)a1 + 0x1C);
+    *(volatile unsigned*)((char*)val + 0x1C) = res;
+    unsigned ptr = *(const volatile unsigned*)((char*)a1 + 0x1C);
+    unsigned obj = *(const volatile unsigned*)((char*)a1 + 0x18);
+    *(volatile unsigned*)((char*)ptr + 0x18) = obj;
+    return ((unsigned long long)obj << 32) | (unsigned)a1;
 }

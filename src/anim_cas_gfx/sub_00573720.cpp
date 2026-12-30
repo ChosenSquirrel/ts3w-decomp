@@ -1,15 +1,12 @@
-#include <stdint.h>
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __thiscall sub_00573720(char* a0) {
-    unsigned r_eax = 0;
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    r_eax = (unsigned)(unsigned char)(*(const unsigned char*)((uintptr_t)(r_ecx) + 0x34u));
-    *(volatile unsigned*)((uintptr_t)(r_ecx) + 0x34u) &= 0xFFFFFFFEu;
-    r_ecx = *(const unsigned*)((uintptr_t)(r_ecx) + 0x24u);
-    r_eax = (unsigned)((unsigned char)(r_eax) & (unsigned char)(1u));
-    if (__builtin_expect(((r_ecx) == 0), 0)) goto L_17;
-    r_eax = (unsigned)((unsigned char)(r_eax) | (unsigned char)(*(const unsigned char*)((uintptr_t)(r_ecx) + 0x10u)));
-    *(volatile unsigned char*)((uintptr_t)(r_ecx) + 0x10u) = 0u;
-    L_17:
-    return (unsigned char)(r_eax);
+extern "C" __attribute__((minsize))
+unsigned char __thiscall sub_00573720(char* self) {
+    unsigned val = *(const unsigned char*)(self + 0x34);
+    *(unsigned*)(self + 0x34) &= 0xFFFFFFFEu;
+    unsigned res = *(const unsigned*)(self + 0x24);
+    unsigned ptr = (unsigned char)(((unsigned char)val) & 1);
+    if (res != 0) {
+        ptr = (unsigned char)(((unsigned char)ptr) | (*(const unsigned char*)((char*)res + 0x10)));
+        *(unsigned char*)((char*)res + 0x10) = 0;
+    }
+    return (unsigned char)ptr;
 }

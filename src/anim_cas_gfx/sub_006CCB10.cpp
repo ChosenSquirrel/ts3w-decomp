@@ -1,18 +1,10 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_006CCA90(char*, unsigned);
+extern "C" unsigned __thiscall sub_006CCA90(void*, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __thiscall sub_006CCB10(char* a0, unsigned a1) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    r_eax = a1;
-    r_eax = sub_006CCA90((char*)r_ecx, r_eax);
-    if (((r_eax) == 0)) goto L_1E;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_eax + 0x20u);
-    r_ecx = *(const volatile unsigned*)((uintptr_t)r_eax + 0x74u);
-    if (((r_ecx) == 0)) goto L_1E;
-    r_ecx = r_ecx + (-0x1);
-    *(volatile unsigned*)((uintptr_t)r_eax + 0x74u) = r_ecx;
-    L_1E:
-    return;
+extern "C" __attribute__((target("tune=slm")))
+void __thiscall sub_006CCB10(char* self, unsigned a1) {
+    unsigned res = sub_006CCA90(self, a1);
+    if (res == 0) return;
+    if ((*(const unsigned*)((char*)(*(const unsigned*)((char*)res + 0x20)) + 0x74)) == 0) return;
+    unsigned val = (*(const unsigned*)((char*)(*(const unsigned*)((char*)res + 0x20)) + 0x74)) + 0xFFFFFFFFu;
+    *(unsigned*)((char*)(*(const unsigned*)((char*)res + 0x20)) + 0x74) = val;
 }

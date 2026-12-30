@@ -1,7 +1,6 @@
-extern "C" unsigned __thiscall sub_00F7F9FE(char*);
+extern "C" void __thiscall sub_00F7F9FE(void*);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00F672A0(char* a0) {
-    unsigned x1 = sub_00F7F9FE((char*)a0);
-    unsigned x2 = 1u;
-    return (unsigned)x2;
+extern "C" unsigned __thiscall sub_00F672A0(char* self) {
+    sub_00F7F9FE(self);
+    return 1;
 }

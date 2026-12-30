@@ -1,15 +1,10 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00E6EE20(unsigned);
+extern "C" void __cdecl sub_00E6EE20(unsigned);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00E6F580(volatile unsigned a1) {
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = a1;
-    if (__builtin_expect((((*(const unsigned char*)((uintptr_t)r_esi + 0x14u)) & (4u)) != 0), 0)) goto L_14;
-    unsigned p1 = r_esi;
-    r_eax = sub_00E6EE20(p1);
-    L_14:
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0x54u);
-    return r_eax;
+extern "C" unsigned __cdecl sub_00E6F580(unsigned a1) {
+    unsigned res = 0;
+    if (((*(const unsigned char*)((char*)a1 + 0x14)) & 4) == 0) {
+        sub_00E6EE20(a1);
+    }
+    unsigned val = *(const unsigned*)((char*)a1 + 0x54);
+    return val;
 }

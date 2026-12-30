@@ -1,10 +1,7 @@
-#include <stdint.h>
-extern "C" void __thiscall sub_00AFB8D0(char*, unsigned);
+extern "C" void __thiscall sub_00AFB8D0(void*, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned char __thiscall sub_006E0570(char* a0, unsigned a1) {
-    unsigned v1 = a1;
-    unsigned p2 = v1;
-    sub_00AFB8D0((char*)((uintptr_t)a0), p2);
-    unsigned v3 = (unsigned)(unsigned char)(1u);
-    return (unsigned char)(v3);
+extern "C" __attribute__((target("tune=slm")))
+unsigned char __thiscall sub_006E0570(char* self, unsigned a1) {
+    sub_00AFB8D0(self, a1);
+    return (unsigned char)1;
 }

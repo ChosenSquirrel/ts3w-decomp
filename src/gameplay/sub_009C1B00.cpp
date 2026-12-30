@@ -1,4 +1,3 @@
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __stdcall sub_009C1B00(volatile unsigned a1) {
-    unsigned char x1 = 1u;
-    return (unsigned char)x1;
+extern "C" unsigned char __stdcall sub_009C1B00(unsigned a1) {
+    return (unsigned char)1;
 }

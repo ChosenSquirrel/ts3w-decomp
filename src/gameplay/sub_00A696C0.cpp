@@ -1,20 +1,11 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_006E84C0(char*, unsigned);
-extern "C" unsigned __thiscall sub_006F95A0(char*, unsigned);
+extern "C" void __thiscall sub_006E84C0(void*, unsigned);
+extern "C" void __thiscall sub_006F95A0(void*, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) void __stdcall sub_00A696C0(volatile unsigned a1, volatile unsigned a2) {
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    unsigned r_esi = 0;
-    r_esi = a1;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi);
-    if (((r_eax) == 0)) goto L_1E;
-    r_ecx = a2;
-    unsigned p1 = r_eax;
-    r_eax = sub_006E84C0((char*)r_ecx, p1);
-    r_ecx = *(const volatile unsigned*)((uintptr_t)r_esi);
-    r_eax = sub_006F95A0((char*)r_ecx, 0u);
-    L_1E:
-    return;
+extern "C" void __stdcall sub_00A696C0(unsigned a1, unsigned a2) {
+    if ((*(const unsigned*)a1) != 0) {
+        unsigned val = *(const unsigned*)a1;
+        sub_006E84C0((void*)a2, *(const unsigned*)a1);
+        unsigned res = *(const unsigned*)a1;
+        sub_006F95A0((void*)(*(const unsigned*)a1), 0);
+    }
 }

@@ -1,16 +1,10 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00ED7170(char*);
+extern "C" void __thiscall sub_00ED7170(void*);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00865690(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    unsigned r_esi = 0;
-    r_esi = r_ecx;
-    r_ecx = *(const volatile unsigned*)(uintptr_t)0x11FFC28u;
-    if (((r_ecx) == 0)) goto L_12;
-    r_eax = sub_00ED7170((char*)r_ecx);
-    L_12:
-    r_eax = r_esi;
-    return r_eax;
+extern "C" unsigned __thiscall sub_00865690(char* self) {
+    unsigned val = *(const unsigned*)0x011FFC28u;
+    unsigned res = 0;
+    if (val != 0) {
+        sub_00ED7170((void*)val);
+    }
+    return (unsigned)self;
 }

@@ -1,19 +1,11 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_00ED7230(char*, unsigned, unsigned);
+extern "C" void __thiscall sub_00ED7230(void*, unsigned, unsigned);
 
-extern "C" __attribute__((no_stack_protector)) void __cdecl sub_00F0D070(volatile unsigned a1) {
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    unsigned r_esi = 0;
-    r_esi = a1;
-    r_eax = *(const volatile unsigned*)((uintptr_t)r_esi + 0x1828u);
-    if (((r_eax) == 0)) goto L_31;
-    r_ecx = *(const volatile unsigned*)(uintptr_t)0x11FFC28u;
-    unsigned p1 = r_eax;
-    r_eax = sub_00ED7230((char*)r_ecx, p1, 0u);
-    *(volatile unsigned*)((uintptr_t)r_esi + 0x1828u) = 0u;
-    *(volatile unsigned*)((uintptr_t)r_esi + 0x182Cu) = 0u;
-    L_31:
-    return;
+extern "C" void __cdecl sub_00F0D070(unsigned a1) {
+    unsigned val = *(const unsigned*)((char*)a1 + 0x1828);
+    if (val != 0) {
+        unsigned res = *(const unsigned*)0x011FFC28u;
+        sub_00ED7230((void*)res, val, 0);
+        *(unsigned*)((char*)a1 + 0x1828) = 0;
+        *(unsigned*)((char*)a1 + 0x182C) = 0;
+    }
 }

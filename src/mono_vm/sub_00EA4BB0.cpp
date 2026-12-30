@@ -1,17 +1,11 @@
-#include <stdint.h>
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __cdecl sub_00EA4BB0(volatile unsigned a1) {
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_eax = 0;
-    if ((((*(const unsigned char*)(uintptr_t)0x1220E2Cu) & (0x10u)) == 0)) goto L_23;
-    r_eax = *(const volatile unsigned*)(uintptr_t)0x11F4630u;
-    if (((r_eax) == 0)) goto L_23;
-    r_ecx = a1;
-    r_edx = *(const volatile unsigned*)(uintptr_t)0x11F4678u;
-    unsigned p1 = r_ecx;
-    unsigned p2 = r_edx;
-    using F3 = unsigned (__cdecl*)(unsigned, unsigned);
-    r_eax = ((F3)r_eax)(p2, p1);
-    L_23:
-    return;
+extern "C" __attribute__((target("tune=slm")))
+void __cdecl sub_00EA4BB0(unsigned a1) {
+    if (((*(const unsigned char*)0x01220E2Cu) & 0x10u) != 0) {
+        unsigned val = *(const unsigned*)0x011F4630u;
+        if (val != 0) {
+            unsigned res = *(const unsigned*)0x011F4678u;
+            using Fn = void (__cdecl*)(unsigned, unsigned);
+            ((Fn)val)(res, a1);
+        }
+    }
 }

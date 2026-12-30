@@ -1,8 +1,6 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __cdecl sub_00F4A3D0(volatile unsigned a1) {
-    unsigned x1 = a1;
-    unsigned x2 = *(const volatile unsigned*)((uintptr_t)x1 + 8u);
-    *(volatile unsigned*)((uintptr_t)x2 + 8u) = 0u;
-    *(volatile unsigned*)((uintptr_t)x1 + 8u) += 0x10u;
-    return (unsigned)x1;
+extern "C" unsigned __cdecl sub_00F4A3D0(unsigned a1) {
+    unsigned val = *(const unsigned*)((char*)a1 + 8);
+    *(unsigned*)((char*)val + 8) = 0;
+    *(unsigned*)((char*)a1 + 8) += 0x10u;
+    return a1;
 }

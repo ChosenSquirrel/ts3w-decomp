@@ -1,23 +1,11 @@
-#include <stdint.h>
-extern "C" unsigned __cdecl sub_00D89D40(unsigned, unsigned);
+extern "C" unsigned char __cdecl sub_00D89D40(unsigned, unsigned);
 extern "C" unsigned __cdecl sub_00D89EB0(unsigned, unsigned, unsigned, unsigned);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __cdecl sub_00E16D00(unsigned a1, unsigned a2, unsigned a3) {
-    unsigned r_eax = 0;
-    unsigned r_ecx = 0;
-    unsigned r_edx = 0;
-    unsigned r_esi = 0;
-    r_esi = a2;
-    unsigned p1 = r_esi;
-    r_eax = sub_00D89D40(0xD9A7C9BBu, p1);
-    if (__builtin_expect((((unsigned char)(r_eax)) == 0), 0)) goto L_31;
-    r_eax = a3;
-    r_ecx = a1;
-    unsigned p2 = r_eax;
-    unsigned p3 = r_esi;
-    unsigned p4 = r_ecx;
-    r_eax = sub_00D89EB0(p4, p3, 5u, p2);
-    *(volatile unsigned*)(uintptr_t)0x11F1958u = r_eax;
-    L_31:
-    return r_eax;
+extern "C" __attribute__((target("tune=slm")))
+void __cdecl sub_00E16D00(unsigned a1, unsigned a2, unsigned a3) {
+    unsigned char res = sub_00D89D40(0xD9A7C9BBu, a2);
+    if (((unsigned char)res) != 0) {
+        unsigned val = sub_00D89EB0(a1, a2, 5, a3);
+        *(unsigned*)0x011F1958u = val;
+    }
 }
