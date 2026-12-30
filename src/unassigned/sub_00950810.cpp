@@ -1,8 +1,12 @@
-extern "C" void __cdecl sub_009608E0(int, int);
+#include <stdint.h>
+extern "C" void __cdecl sub_009608E0(unsigned, unsigned);
 
-extern "C" bool __thiscall sub_00950810(char* p, int x) {
-    int y = *(int*)(p + 0x4);
-    __asm__("" : "+a"(x), "+c"(y));
-    sub_009608E0(y, x);
-    return true;
+extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned char __thiscall sub_00950810(char* a0, unsigned a1) {
+    unsigned v1 = a1;
+    unsigned v2 = *(const unsigned*)((uintptr_t)((uintptr_t)a0) + 4u);
+    unsigned p3 = v1;
+    unsigned p4 = v2;
+    sub_009608E0(p4, p3);
+    unsigned v5 = (unsigned)(unsigned char)(1u);
+    return (unsigned char)(v5);
 }

@@ -7,9 +7,7 @@ extern "C" __attribute__((no_stack_protector)) void __stdcall sub_00D26270(volat
     unsigned r_eax = 0;
     unsigned r_esi = 0;
     r_esi = a1;
-    __asm__ volatile("" : "+S"(r_esi) : : "memory");
     r_ecx = r_esi;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
     r_eax = sub_0068EC50((char*)r_ecx);
     if (((r_eax) == 0)) goto L_1A;
     unsigned p1 = r_eax;

@@ -8,7 +8,6 @@ extern "C" __attribute__((no_stack_protector)) unsigned char __thiscall sub_0073
     unsigned r_edx;
     unsigned r_esi;
     r_esi = r_ecx;
-    __asm__ volatile("" : "+S"(r_esi) : : "memory");
     r_eax = sub_0072C6A0((char*)r_ecx);
     r_ecx = *(const volatile unsigned*)((uintptr_t)r_esi + 0xB0u);
     if (((r_ecx) == 0)) goto L_21;

@@ -3,10 +3,8 @@ extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_0057F280(
     unsigned r_ecx = (unsigned)a0;
     unsigned r_eax;
     r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x28u);
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     if (__builtin_expect(((r_eax) != 0), 0)) goto L_A;
     r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x24u);
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     L_A:
     return r_eax;
 }

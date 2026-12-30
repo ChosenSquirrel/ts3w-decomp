@@ -1,6 +1,7 @@
-extern "C" int __thiscall sub_0079BC60(const char* p, int a) {
-    const int* q = *(const int* const*)(p + 0x1C);
-    __asm__("" : "+a"(q));
-    __asm__("" : "+c"(a));
-    return q[a];
+#include <stdint.h>
+extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_0079BC60(char* a0, volatile unsigned a1) {
+    unsigned v1 = *(const volatile unsigned*)((uintptr_t)((uintptr_t)a0) + 0x1Cu);
+    unsigned v2 = a1;
+    unsigned v3 = *(const volatile unsigned*)((uintptr_t)(v1) + ((uintptr_t)(v2) * 4u));
+    return v3;
 }

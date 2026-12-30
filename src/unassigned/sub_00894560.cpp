@@ -1,6 +1,11 @@
-extern "C" int __thiscall sub_009C8C80(char*, int, int, int);
+#include <stdint.h>
+extern "C" unsigned __thiscall sub_009C8C80(char*, unsigned, unsigned, unsigned);
 
-extern "C" int __thiscall sub_00894560(char* p, int x, int y) {
-    __asm__("" : "+a"(y), "+d"(x));
-    return sub_009C8C80(p, x, y, 1);
+extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __thiscall sub_00894560(char* a0, volatile unsigned a1, volatile unsigned a2) {
+    unsigned v1 = a2;
+    unsigned v2 = a1;
+    unsigned p3 = v1;
+    unsigned p4 = v2;
+    unsigned v5 = sub_009C8C80((char*)((uintptr_t)a0), p4, p3, 1u);
+    return v5;
 }

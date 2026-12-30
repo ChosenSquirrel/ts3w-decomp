@@ -3,7 +3,6 @@ extern "C" __attribute__((no_stack_protector)) void __cdecl sub_00F4F260(volatil
     unsigned r_eax;
     unsigned r_edx;
     r_eax = a1;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     if (__builtin_expect(((unsigned)(r_eax) == (unsigned)(0xFFFFFFFFu)), 0)) goto L_29;
     unsigned p1 = r_eax;
     using F2 = unsigned (__stdcall*)(unsigned);

@@ -1,9 +1,10 @@
-extern "C" int __cdecl sub_00E9ED90(int, int, int);
+extern "C" unsigned __cdecl sub_00E9ED90(unsigned, unsigned, unsigned);
 
-extern "C" int __cdecl sub_00E9EED0(volatile int a1, volatile int a2) {
-    int x0 = a2;
-    __asm__ volatile("" : "+a"(x0));
-    int x1 = a1;
-    __asm__ volatile("" : "+c"(x1));
-    return sub_00E9ED90(x1, x0, 0);
+extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __cdecl sub_00E9EED0(volatile unsigned a1, volatile unsigned a2) {
+    unsigned v1 = a2;
+    unsigned v2 = a1;
+    unsigned p3 = v1;
+    unsigned p4 = v2;
+    unsigned v5 = sub_00E9ED90(p4, p3, 0u);
+    return v5;
 }

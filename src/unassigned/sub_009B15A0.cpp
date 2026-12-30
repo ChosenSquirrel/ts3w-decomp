@@ -12,7 +12,6 @@ extern "C" unsigned __thiscall sub_009BF8F0(char*);
 
 extern "C" void __thiscall sub_009B15A0(char* a) {
     char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
     sub_009C1BB0(a);
     sub_009CD880(p);
     sub_009BFEE0(p);

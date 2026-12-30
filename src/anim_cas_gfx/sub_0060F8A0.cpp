@@ -5,7 +5,6 @@ extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_0060F8A0(
     unsigned r_edx = 0;
     unsigned r_eax = 0;
     r_eax = (unsigned)(*(const unsigned char*)&a1);
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     r_eax = sub_0060E860((char*)r_ecx, 0xFu, r_eax);
     return r_eax;
 }

@@ -1,32 +1,21 @@
 extern "C" __attribute__((minsize)) void __cdecl sub_009A76B0(volatile unsigned a1, volatile unsigned a2, volatile unsigned a3) {
     unsigned x0 = a1;
-    __asm__ volatile("" : "+a"(x0) : : "memory");
     unsigned x1 = a2;
-    __asm__ volatile("" : "+c"(x1) : : "memory");
     unsigned x2 = *(const volatile unsigned*)(x1 + 0);
-    __asm__ volatile("" : "+d"(x2) : : "memory");
     *(volatile unsigned*)(x0 + 0) = x2;
     unsigned x3 = *(const volatile unsigned*)(x1 + 4);
-    __asm__ volatile("" : "+d"(x3) : : "memory");
     *(volatile unsigned*)(x0 + 4) = x3;
     unsigned x4 = *(const volatile unsigned*)(x1 + 8);
-    __asm__ volatile("" : "+d"(x4) : : "memory");
     unsigned x5 = *(const volatile unsigned*)(x1 + 12);
-    __asm__ volatile("" : "+c"(x5) : : "memory");
     *(volatile unsigned*)(x0 + 8) = x4;
     *(volatile unsigned*)(x0 + 12) = x5;
     unsigned x6 = a3;
-    __asm__ volatile("" : "+c"(x6) : : "memory");
     unsigned x7 = *(const volatile unsigned*)(x6 + 0);
-    __asm__ volatile("" : "+d"(x7) : : "memory");
     *(volatile unsigned*)(x0 + 16) = x7;
     unsigned x8 = *(const volatile unsigned*)(x6 + 4);
-    __asm__ volatile("" : "+d"(x8) : : "memory");
     *(volatile unsigned*)(x0 + 20) = x8;
     unsigned x9 = *(const volatile unsigned*)(x6 + 8);
-    __asm__ volatile("" : "+d"(x9) : : "memory");
     unsigned x10 = *(const volatile unsigned*)(x6 + 12);
-    __asm__ volatile("" : "+c"(x10) : : "memory");
     *(volatile unsigned*)(x0 + 24) = x9;
     *(volatile unsigned*)(x0 + 28) = x10;
 }

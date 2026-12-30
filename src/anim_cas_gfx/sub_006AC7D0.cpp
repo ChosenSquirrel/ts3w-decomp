@@ -12,7 +12,6 @@ extern "C" __attribute__((no_stack_protector)) void __thiscall sub_006AC7D0(char
     r_eax = sub_006B05A0((char*)r_ecx);
     if (((r_eax) == 0)) goto L_22;
     r_ecx = r_eax;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
     sub_006B0790((char*)r_ecx);
     return;
     L_22:

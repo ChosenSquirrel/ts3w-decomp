@@ -8,10 +8,8 @@ extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00728880(
     r_eax = sub_004E3F90(0x3A8u, 0xFFD450u, 0u, 0u, 0u, 0u);
     if (((r_eax) == 0)) goto L_25;
     r_ecx = r_eax;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
     return sub_00728690((char*)r_ecx);
     L_25:
     r_eax = 0;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     return r_eax;
 }

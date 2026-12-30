@@ -1,30 +1,20 @@
 extern "C" __attribute__((minsize)) void __cdecl sub_00AB4ED0(volatile unsigned a1, volatile unsigned a2) {
     unsigned x0 = a1;
-    __asm__ volatile("" : "+a"(x0) : : "memory");
     float f1 = *(float*)(x0 + 0);
-    __asm__ volatile("" : "+t"(f1) : : "memory");
     unsigned x2 = a2;
-    __asm__ volatile("" : "+c"(x2) : : "memory");
     *(float*)(x2 + 0) = f1;
     float f3 = *(float*)(x0 + 4);
-    __asm__ volatile("" : "+t"(f3) : : "memory");
     *(float*)(x2 + 4) = f3;
     float f4 = *(float*)(x0 + 8);
-    __asm__ volatile("" : "+t"(f4) : : "memory");
     *(float*)(x2 + 8) = f4;
     float f5 = *(float*)(x0 + 12);
-    __asm__ volatile("" : "+t"(f5) : : "memory");
     *(float*)(x2 + 12) = f5;
     float f6 = *(float*)(x0 + 16);
-    __asm__ volatile("" : "+t"(f6) : : "memory");
     *(float*)(x2 + 16) = f6;
     float f7 = *(float*)(x0 + 20);
-    __asm__ volatile("" : "+t"(f7) : : "memory");
     *(float*)(x2 + 20) = f7;
     float f8 = *(float*)(x0 + 24);
-    __asm__ volatile("" : "+t"(f8) : : "memory");
     *(float*)(x2 + 24) = f8;
     float f9 = *(float*)(x0 + 28);
-    __asm__ volatile("" : "+t"(f9) : : "memory");
     *(float*)(x2 + 28) = f9;
 }

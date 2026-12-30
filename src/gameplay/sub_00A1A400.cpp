@@ -4,7 +4,6 @@ extern "C" __attribute__((no_stack_protector)) void __thiscall sub_00A1A400(char
     unsigned r_edx = 0;
     unsigned r_eax = 0;
     r_eax = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x58u);
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     if (((unsigned)(r_eax) != (unsigned)(1u))) goto L_F;
     *(volatile unsigned*)((uintptr_t)r_ecx + 0x58u) = 3u;
     L_F:

@@ -4,7 +4,6 @@ extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __thisca
     unsigned r_edx = 0;
     unsigned r_eax = 0;
     r_eax = a1;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     *(volatile unsigned*)((uintptr_t)r_ecx + 0x10u) += 1u;
     *(volatile unsigned*)((uintptr_t)r_ecx + 0x14u) += r_eax;
     if (((unsigned)(r_eax) <= (unsigned)(*(const unsigned*)((uintptr_t)r_ecx + 0x18u)))) goto L_13;

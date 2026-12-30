@@ -7,10 +7,8 @@ extern "C" __attribute__((no_stack_protector)) void __cdecl sub_0072E200(volatil
     unsigned r_eax = 0;
     unsigned r_esi = 0;
     r_esi = a1;
-    __asm__ volatile("" : "+S"(r_esi) : : "memory");
     if (((r_esi) == 0)) goto L_19;
     r_ecx = r_esi;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
     r_eax = sub_00401040((char*)r_ecx);
     unsigned p1 = r_esi;
     r_eax = sub_00401F10(p1);

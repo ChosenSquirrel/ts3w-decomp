@@ -1,9 +1,11 @@
-extern "C" int __thiscall sub_00799060(int, int, int, int, int);
+#include <stdint.h>
+extern "C" unsigned __thiscall sub_00799060(char*, unsigned, unsigned, unsigned, unsigned);
 
-extern "C" int __thiscall sub_007990F0(int p, volatile int a1, volatile int a2) {
-    int x0 = a2;
-    __asm__ volatile("" : "+a"(x0));
-    int x1 = a1;
-    __asm__ volatile("" : "+d"(x1));
-    return sub_00799060(p, x1, x0, 1, 4);
+extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned __thiscall sub_007990F0(char* a0, volatile unsigned a1, volatile unsigned a2) {
+    unsigned v1 = a2;
+    unsigned v2 = a1;
+    unsigned p3 = v1;
+    unsigned p4 = v2;
+    unsigned v5 = sub_00799060((char*)((uintptr_t)a0), p4, p3, 1u, 4u);
+    return v5;
 }

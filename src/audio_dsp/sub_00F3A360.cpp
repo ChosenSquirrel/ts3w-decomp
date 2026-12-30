@@ -4,9 +4,7 @@ extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __cdecl 
     unsigned r_ecx;
     unsigned r_edx;
     r_eax = a1;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     r_ecx = a2;
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
     double fp1 = *(const volatile double*)((uintptr_t)r_eax);
     *(volatile unsigned*)((uintptr_t)r_eax + 0x70u) += 1u;
     double fp2 = (fp1) + (*(const volatile double*)((uintptr_t)r_ecx));
@@ -45,10 +43,8 @@ extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __cdecl 
     double fp24 = (fp23) + (*(const volatile double*)((uintptr_t)r_eax + 0x60u));
     *(volatile double*)((uintptr_t)r_eax + 0x60u) = (double)(fp24);
     r_edx = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x68u);
-    __asm__ volatile("" : "+d"(r_edx) : : "memory");
     *(volatile unsigned*)((uintptr_t)r_eax + 0x68u) += r_edx;
     r_ecx = *(const volatile unsigned*)((uintptr_t)r_ecx + 0x6Cu);
-    __asm__ volatile("" : "+c"(r_ecx) : : "memory");
     *(volatile unsigned*)((uintptr_t)r_eax + 0x6Cu) += r_ecx;
     return;
 }

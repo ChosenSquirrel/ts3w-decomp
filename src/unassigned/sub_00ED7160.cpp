@@ -1,9 +1,8 @@
-extern "C" __attribute__((minsize)) void __thiscall sub_00ED7160(char* p, volatile unsigned a1) {
-    unsigned x0 = *(const volatile unsigned*)(p + 84);
-    __asm__ volatile("" : "+a"(x0) : : "memory");
-    unsigned x1 = a1;
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    unsigned x2 = *(const volatile unsigned*)(x1 + 0);
-    __asm__ volatile("" : "+d"(x2) : : "memory");
-    *(volatile unsigned*)(x0 + 0) = x2;
+#include <stdint.h>
+extern "C" __attribute__((no_stack_protector)) unsigned long long __thiscall sub_00ED7160(char* a0, volatile unsigned a1) {
+    unsigned v1 = *(const volatile unsigned*)((uintptr_t)((uintptr_t)a0) + 0x54u);
+    unsigned v2 = a1;
+    unsigned v3 = *(const volatile unsigned*)((uintptr_t)(v2));
+    *(volatile unsigned*)((uintptr_t)(v1)) = v3;
+    return ((unsigned long long)(v3) << 32) | (unsigned)(v1);
 }

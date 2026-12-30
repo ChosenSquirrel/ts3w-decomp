@@ -1,14 +1,11 @@
-extern "C" char* __thiscall sub_0099B500(char* p, volatile unsigned a1, volatile unsigned a2) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
-    unsigned x0 = a1;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0x104A67Cu;
-    unsigned x1 = *(const volatile unsigned*)(x0 + 0);
-    __asm__ volatile("" : "+d"(x1) : : "memory");
-    unsigned x2 = a2;
-    __asm__ volatile("" : "+c"(x2) : : "memory");
-    *(volatile unsigned*)(p + 4) = x1;
-    *(volatile unsigned*)(p + 0) = 0x104A68Cu;
-    *(volatile unsigned*)(p + 8) = x2;
-    return p;
+#include <stdint.h>
+extern "C" __attribute__((target("tune=slm"), no_stack_protector)) unsigned long long __thiscall sub_0099B500(char* a0, volatile unsigned a1, volatile unsigned a2) {
+    unsigned v1 = a1;
+    *(volatile unsigned*)((uintptr_t)((uintptr_t)a0)) = 0x104A67Cu;
+    unsigned v2 = *(const unsigned*)((uintptr_t)(v1));
+    unsigned v3 = a2;
+    *(volatile unsigned*)((uintptr_t)((uintptr_t)a0) + 4u) = v2;
+    *(volatile unsigned*)((uintptr_t)((uintptr_t)a0)) = 0x104A68Cu;
+    *(volatile unsigned*)((uintptr_t)((uintptr_t)a0) + 8u) = v3;
+    return ((unsigned long long)(v2) << 32) | (unsigned)((uintptr_t)a0);
 }

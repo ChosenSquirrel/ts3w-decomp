@@ -1,30 +1,20 @@
 extern "C" __attribute__((minsize)) char* __thiscall sub_00625440(char* p, volatile unsigned a1) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
     unsigned x0 = a1;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
     float f1 = *(float*)(x0 + 0);
-    __asm__ volatile("" : "+t"(f1) : : "memory");
     *(float*)(p + 0) = f1;
     float f2 = *(float*)(x0 + 4);
-    __asm__ volatile("" : "+t"(f2) : : "memory");
     *(float*)(p + 4) = f2;
     unsigned x3 = *(const volatile unsigned*)(x0 + 8);
-    __asm__ volatile("" : "+d"(x3) : : "memory");
     *(volatile unsigned*)(p + 8) = x3;
     unsigned x4 = *(const volatile unsigned*)(x0 + 12);
-    __asm__ volatile("" : "+d"(x4) : : "memory");
     *(volatile unsigned*)(p + 12) = x4;
     unsigned x5 = *(const volatile unsigned*)(x0 + 16);
-    __asm__ volatile("" : "+d"(x5) : : "memory");
     *(volatile unsigned*)(p + 16) = x5;
     float f6 = *(float*)(x0 + 20);
-    __asm__ volatile("" : "+t"(f6) : : "memory");
     *(float*)(p + 20) = f6;
     float f7 = *(float*)(x0 + 24);
-    __asm__ volatile("" : "+t"(f7) : : "memory");
     *(float*)(p + 24) = f7;
     unsigned x8 = *(const volatile unsigned*)(x0 + 28);
-    __asm__ volatile("" : "+c"(x8) : : "memory");
     *(volatile unsigned*)(p + 28) = x8;
     return p;
 }

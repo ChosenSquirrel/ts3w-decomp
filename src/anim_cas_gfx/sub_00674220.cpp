@@ -7,10 +7,8 @@ extern "C" __attribute__((no_stack_protector)) void __thiscall sub_00674220(char
     unsigned r_eax = 0;
     unsigned r_esi = 0;
     r_esi = a1;
-    __asm__ volatile("" : "+S"(r_esi) : : "memory");
     if (((r_esi) == 0)) goto L_21;
     r_eax = *(const volatile unsigned*)((uintptr_t)r_esi);
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
     if (((r_eax) == 0)) goto L_18;
     unsigned p1 = r_eax;
     r_eax = sub_004E3F70(p1);
