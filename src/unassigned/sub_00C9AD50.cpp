@@ -1,27 +1,25 @@
-extern "C" unsigned __thiscall sub_00C930C0(char*);
+// compiler: clang-cl /O1 /Oi-
+extern "C" void __thiscall sub_00C930C0(void*);
 
-extern "C" char* __thiscall sub_00C9AD50(char* a) {
-    char* p = a;
-    __asm__ volatile("" : "+S"(p) : : "memory");
-    sub_00C930C0(a);
-    unsigned x1 = 0;
-    __asm__ volatile("" : "+a"(x1) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0x107C2C8u;
-    *(volatile unsigned*)(p + 136) = x1;
-    *(volatile unsigned*)(p + 140) = x1;
-    *(volatile unsigned*)(p + 144) = x1;
-    *(volatile unsigned*)(p + 148) = x1;
-    *(volatile unsigned*)(p + 152) = x1;
-    *(volatile unsigned*)(p + 156) = x1;
-    *(volatile unsigned*)(p + 160) = x1;
-    *(volatile unsigned*)(p + 164) = x1;
-    *(volatile unsigned*)(p + 168) = x1;
-    *(volatile unsigned*)(p + 172) = x1;
-    *(volatile unsigned*)(p + 176) = x1;
-    *(volatile unsigned*)(p + 180) = x1;
-    *(volatile unsigned*)(p + 184) = x1;
-    *(volatile unsigned*)(p + 188) = x1;
-    *(volatile unsigned*)(p + 192) = x1;
-    *(volatile unsigned*)(p + 196) = x1;
-    return p;
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_00C9AD50(char* self) {
+    sub_00C930C0(self);
+    *(unsigned*)self = 0x107C2C8u;
+    *(unsigned*)(self + 0x88) = 0;
+    *(unsigned*)(self + 0x8C) = 0;
+    *(unsigned*)(self + 0x90) = 0;
+    *(unsigned*)(self + 0x94) = 0;
+    *(unsigned*)(self + 0x98) = 0;
+    *(unsigned*)(self + 0x9C) = 0;
+    *(unsigned*)(self + 0xA0) = 0;
+    *(unsigned*)(self + 0xA4) = 0;
+    *(unsigned*)(self + 0xA8) = 0;
+    *(unsigned*)(self + 0xAC) = 0;
+    *(unsigned*)(self + 0xB0) = 0;
+    *(unsigned*)(self + 0xB4) = 0;
+    *(unsigned*)(self + 0xB8) = 0;
+    *(unsigned*)(self + 0xBC) = 0;
+    *(unsigned*)(self + 0xC0) = 0;
+    *(unsigned*)(self + 0xC4) = 0;
+    return (unsigned)self;
 }

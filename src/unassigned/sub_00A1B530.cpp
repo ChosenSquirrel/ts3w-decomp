@@ -1,6 +1,6 @@
+// compiler: clang-cl /O1 /Oi- /clang:-mllvm /clang:-combiner-store-merging=false
 extern "C" char* __thiscall sub_00A1B530(char* p) {
     unsigned int a = 0;
-    __asm__("" : "+a"(p), "+c"(a));
     *(unsigned int*)p = a;
     *(unsigned int*)(p + 0x4) = a;
     *(unsigned int*)(p + 0x8) = a;
