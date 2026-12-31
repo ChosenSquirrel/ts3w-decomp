@@ -1,16 +1,14 @@
-extern "C" char* __thiscall sub_00F22020(char* p, volatile unsigned a1) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
+// compiler: clang-cl /O1 /Oi- /GS-
+extern "C" char* __thiscall sub_00F22020(char* p, unsigned a1) {
     unsigned x0 = 0;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 4) = x0;
-    *(volatile unsigned*)(p + 8) = x0;
-    *(volatile unsigned*)(p + 12) = x0;
-    *(volatile unsigned*)(p + 24) = x0;
-    *(volatile unsigned*)(p + 28) = x0;
-    *(volatile unsigned*)(p + 32) = x0;
-    unsigned x1 = a1;
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0x112CF40u;
-    *(volatile unsigned*)(p + 40) = x1;
+    *(unsigned*)(p + 4) = x0;
+    *(unsigned*)(p + 8) = x0;
+    *(unsigned*)(p + 12) = x0;
+    *(unsigned*)(p + 24) = x0;
+    *(unsigned*)(p + 28) = x0;
+    *(unsigned*)(p + 32) = x0;
+    unsigned x1 = (*(const volatile unsigned*)&a1);
+    *(unsigned*)(p + 0) = 0x112CF40u;
+    *(unsigned*)(p + 40) = x1;
     return p;
 }

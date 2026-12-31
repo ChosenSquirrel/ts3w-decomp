@@ -1,15 +1,13 @@
-#include <stdint.h>
-extern "C" void __thiscall sub_006DCD20(char*);
+// compiler: clang-cl /clang:-mllvm /clang:-simplifycfg-sink-common=false /clang:-mllvm /clang:-simplifycfg-hoist-common=false /clang:-mllvm /clang:-disable-branch-fold
+extern "C" unsigned __thiscall sub_006DCD20(void*);
 
-extern "C" __attribute__((no_stack_protector)) void __thiscall sub_006DCD90(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    if (__builtin_expect(((unsigned)(*(const unsigned*)((uintptr_t)r_ecx + 0x30u)) == (unsigned)(0u)), 0)) goto L_B;
-    __asm__ volatile("");
-    sub_006DCD20((char*)r_ecx);
-    return;
-    L_B:
-    if (__builtin_expect(((unsigned)(*(const unsigned*)((uintptr_t)r_ecx + 0x3Cu)) == (unsigned)(0u)), 0)) goto L_15;
-    *(volatile unsigned char*)((uintptr_t)r_ecx + 0x5Eu) = 1u;
-    L_15:
-    return;
+extern "C" __attribute__((regparm(3)))
+unsigned __cdecl sub_006DCD90(unsigned arg_a, unsigned arg_d, char* arg_c) {
+    if ((*(const unsigned*)(arg_c + 0x30)) == 0) {
+        if ((*(const unsigned*)(arg_c + 0x3C)) != 0) {
+            *(unsigned char*)(arg_c + 0x5E) = 1;
+        }
+        return arg_a;
+    }
+    return sub_006DCD20((void*)arg_c);
 }

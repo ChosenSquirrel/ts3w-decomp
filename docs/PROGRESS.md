@@ -2,9 +2,9 @@
 
 Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `scripts/progress.py`)*
 
-- **Pure C++ Code Bytes (zero `__asm__`):** `81,702 / 7,985,603` (**1.023%**)
-- **Pure C++ Functions (zero `__asm__`):** `3,232 / 35,814` (**9.024%**) — `0` Phase 2 `CLEAN`
-- **Barrier C++ (empty reg-pin barriers only, zero x86 asm):** `1,252` funcs / `69,284` B (0.868% B) — to be cleaned to zero `__asm__`
+- **Pure C++ Code Bytes (zero `__asm__`):** `82,154 / 7,985,603` (**1.029%**)
+- **Pure C++ Functions (zero `__asm__`):** `3,244 / 35,814` (**9.058%**) — `0` Phase 2 `CLEAN`
+- **Barrier C++ (empty reg-pin barriers only, zero x86 asm):** `1,243` funcs / `68,942` B (0.863% B) — to be cleaned to zero `__asm__`
 
 Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C++ with empty compiler-barrier pins only; x86 inline assembly is forbidden by CI)
 
@@ -15,12 +15,12 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | **Low Engine / EACOM / UTFFoundation** | `0x00401000–0x00419000` | 31 / 418 | 7.42% | 761 / 60,553 | 1.26% | 14 | 0 |
 | **Static Media & Compression** | `0x00419000–0x00446000` | 24 / 396 | 6.06% | 515 / 99,985 | 0.52% | 22 | 0 |
 | **Core Engine / EAIO / EAText / XML / T2K** | `0x00446000–0x00500000` | 173 / 2,491 | 6.95% | 3,291 / 450,068 | 0.73% | 75 | 0 |
-| **UTFWin / UI Core** | `0x00500000–0x00570000` | 141 / 1,396 | 10.10% | 3,225 / 293,525 | 1.10% | 117 | 0 |
-| **Animation / CAS / Renderer** | `0x00570000–0x00740000` | 679 / 6,972 | 9.74% | 14,671 / 1,324,950 | 1.11% | 260 | 0 |
-| **Scripting / SACS / Routing / Audio** | `0x00740000–0x00930000` | 499 / 5,882 | 8.48% | 14,309 / 1,321,315 | 1.08% | 275 | 0 |
-| **Objects / World / Lot / Gameplay** | `0x00930000–0x00E44000` | 1,225 / 14,440 | 8.48% | 37,382 / 3,637,679 | 1.03% | 383 | 0 |
-| **Embedded Mono VM / eglib / Boehm GC** | `0x00E44000–0x00EC2000` | 154 / 1,520 | 10.13% | 2,763 / 302,913 | 0.91% | 44 | 0 |
-| **Audio DSP / SND / Codecs** | `0x00EC2000–0x00F4A600` | 150 / 1,248 | 12.02% | 2,903 / 342,836 | 0.85% | 41 | 0 |
+| **UTFWin / UI Core** | `0x00500000–0x00570000` | 142 / 1,396 | 10.17% | 3,266 / 293,525 | 1.11% | 117 | 0 |
+| **Animation / CAS / Renderer** | `0x00570000–0x00740000` | 682 / 6,972 | 9.78% | 14,766 / 1,324,950 | 1.11% | 258 | 0 |
+| **Scripting / SACS / Routing / Audio** | `0x00740000–0x00930000` | 500 / 5,882 | 8.50% | 14,388 / 1,321,315 | 1.09% | 274 | 0 |
+| **Objects / World / Lot / Gameplay** | `0x00930000–0x00E44000` | 1,230 / 14,440 | 8.52% | 37,554 / 3,637,679 | 1.03% | 378 | 0 |
+| **Embedded Mono VM / eglib / Boehm GC** | `0x00E44000–0x00EC2000` | 155 / 1,520 | 10.20% | 2,790 / 302,913 | 0.92% | 44 | 0 |
+| **Audio DSP / SND / Codecs** | `0x00EC2000–0x00F4A600` | 151 / 1,248 | 12.10% | 2,941 / 342,836 | 0.86% | 40 | 0 |
 | **Lua 5.1.4 / LuaXML / LuaSocket** | `0x00F4A600–0x00F6A500` | 29 / 609 | 4.76% | 795 / 80,629 | 0.99% | 16 | 0 |
 | **CRT / STL / Static Initializers** | `0x00F6A500–0x01000000` | 127 / 442 | 28.73% | 1,087 / 71,150 | 1.53% | 5 | 0 |
 
@@ -28,17 +28,17 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 
 | Subsystem | Pure C++ | Pure C++ Bytes | Barrier C++ | Clean |
 | :--- | ---: | ---: | ---: | ---: |
-| `unassigned` | 2,423 | 59,194 | 436 | 0 |
-| `gameplay` | 243 | 6,726 | 262 | 0 |
-| `anim_cas_gfx` | 200 | 5,553 | 168 | 0 |
+| `unassigned` | 2,427 | 59,421 | 432 | 0 |
+| `gameplay` | 246 | 6,788 | 259 | 0 |
+| `anim_cas_gfx` | 203 | 5,648 | 166 | 0 |
 | `script_audio` | 107 | 3,548 | 182 | 0 |
-| `mono_vm` | 78 | 2,118 | 35 | 0 |
+| `mono_vm` | 79 | 2,145 | 35 | 0 |
 | `audio_dsp` | 50 | 1,665 | 30 | 0 |
 | `core_libs` | 42 | 932 | 53 | 0 |
 | `lua_runtime` | 22 | 653 | 13 | 0 |
 | `crt_stl` | 30 | 404 | 5 | 0 |
+| `utfwin_ui` | 14 | 346 | 44 | 0 |
 | `media_codecs` | 12 | 329 | 14 | 0 |
-| `utfwin_ui` | 13 | 305 | 44 | 0 |
 | `low_engine` | 12 | 275 | 10 | 0 |
 
 ## Matched Functions
@@ -459,6 +459,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x0051C710` | `sub_0051C710` | `utfwin_ui` | `unassigned` | 38 | `BARRIER` | `MATCH` | `src/unassigned/sub_0051C710.cpp` |
 | `0x0051CB20` | `sub_0051CB20` | `utfwin_ui` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_0051CB20.cpp` |
 | `0x0051D6E0` | `sub_0051D6E0` | `utfwin_ui` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_0051D6E0.cpp` |
+| `0x0051DAA0` | `sub_0051DAA0` | `utfwin_ui` | `utfwin_ui` | 41 | `PURE C++` | `MATCH` | `src/utfwin_ui/sub_0051DAA0.cpp` |
 | `0x0051F070` | `sub_0051F070` | `utfwin_ui` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_0051F070.cpp` |
 | `0x0051F2B0` | `sub_0051F2B0` | `utfwin_ui` | `unassigned` | 21 | `BARRIER` | `MATCH` | `src/unassigned/sub_0051F2B0.cpp` |
 | `0x0051FB50` | `sub_0051FB50` | `utfwin_ui` | `unassigned` | 35 | `BARRIER` | `MATCH` | `src/unassigned/sub_0051FB50.cpp` |
@@ -1288,6 +1289,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x006B7480` | `sub_006B7480` | `anim_cas_gfx` | `anim_cas_gfx` | 8 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006B7480.cpp` |
 | `0x006B7570` | `sub_006B7570` | `anim_cas_gfx` | `anim_cas_gfx` | 14 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006B7570.cpp` |
 | `0x006B8590` | `sub_006B8590` | `anim_cas_gfx` | `anim_cas_gfx` | 39 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006B8590.cpp` |
+| `0x006BBF90` | `sub_006BBF90` | `anim_cas_gfx` | `anim_cas_gfx` | 42 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006BBF90.cpp` |
 | `0x006BBFC0` | `sub_006BBFC0` | `anim_cas_gfx` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_006BBFC0.cpp` |
 | `0x006BC020` | `sub_006BC020` | `anim_cas_gfx` | `unassigned` | 13 | `PURE C++` | `MATCH` | `src/unassigned/sub_006BC020.cpp` |
 | `0x006BC0B0` | `sub_006BC0B0` | `anim_cas_gfx` | `anim_cas_gfx` | 8 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006BC0B0.cpp` |
@@ -1361,7 +1363,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x006DB810` | `sub_006DB810` | `anim_cas_gfx` | `unassigned` | 14 | `PURE C++` | `MATCH` | `src/unassigned/sub_006DB810.cpp` |
 | `0x006DB820` | `sub_006DB820` | `anim_cas_gfx` | `unassigned` | 14 | `PURE C++` | `MATCH` | `src/unassigned/sub_006DB820.cpp` |
 | `0x006DB9F0` | `sub_006DB9F0` | `anim_cas_gfx` | `anim_cas_gfx` | 84 | `BARRIER` | `MATCH` | `src/anim_cas_gfx/sub_006DB9F0.cpp` |
-| `0x006DCD90` | `sub_006DCD90` | `anim_cas_gfx` | `anim_cas_gfx` | 22 | `BARRIER` | `MATCH` | `src/anim_cas_gfx/sub_006DCD90.cpp` |
+| `0x006DCD90` | `sub_006DCD90` | `anim_cas_gfx` | `anim_cas_gfx` | 22 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006DCD90.cpp` |
 | `0x006DCF10` | `sub_006DCF10` | `anim_cas_gfx` | `anim_cas_gfx` | 10 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006DCF10.cpp` |
 | `0x006DD760` | `sub_006DD760` | `anim_cas_gfx` | `unassigned` | 58 | `BARRIER` | `MATCH` | `src/unassigned/sub_006DD760.cpp` |
 | `0x006DE120` | `sub_006DE120` | `anim_cas_gfx` | `unassigned` | 11 | `PURE C++` | `MATCH` | `src/unassigned/sub_006DE120.cpp` |
@@ -1391,7 +1393,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x006E0560` | `sub_006E0560` | `anim_cas_gfx` | `unassigned` | 6 | `PURE C++` | `MATCH` | `src/unassigned/sub_006E0560.cpp` |
 | `0x006E0570` | `sub_006E0570` | `anim_cas_gfx` | `unassigned` | 15 | `PURE C++` | `MATCH` | `src/unassigned/sub_006E0570.cpp` |
 | `0x006E0580` | `sub_006E0580` | `anim_cas_gfx` | `unassigned` | 17 | `PURE C++` | `MATCH` | `src/unassigned/sub_006E0580.cpp` |
-| `0x006E0FE0` | `sub_006E0FE0` | `anim_cas_gfx` | `anim_cas_gfx` | 31 | `BARRIER` | `MATCH` | `src/anim_cas_gfx/sub_006E0FE0.cpp` |
+| `0x006E0FE0` | `sub_006E0FE0` | `anim_cas_gfx` | `anim_cas_gfx` | 31 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006E0FE0.cpp` |
 | `0x006E10F0` | `sub_006E10F0` | `anim_cas_gfx` | `unassigned` | 7 | `PURE C++` | `MATCH` | `src/unassigned/sub_006E10F0.cpp` |
 | `0x006E20B0` | `sub_006E20B0` | `anim_cas_gfx` | `anim_cas_gfx` | 25 | `PURE C++` | `MATCH` | `src/anim_cas_gfx/sub_006E20B0.cpp` |
 | `0x006E3A20` | `sub_006E3A20` | `anim_cas_gfx` | `unassigned` | 23 | `BARRIER` | `MATCH` | `src/unassigned/sub_006E3A20.cpp` |
@@ -2302,7 +2304,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x008EC6A0` | `sub_008EC6A0` | `script_audio` | `script_audio` | 43 | `BARRIER` | `MATCH` | `src/script_audio/sub_008EC6A0.cpp` |
 | `0x008EDDC0` | `sub_008EDDC0` | `script_audio` | `script_audio` | 91 | `BARRIER` | `MATCH` | `src/script_audio/sub_008EDDC0.cpp` |
 | `0x008EED40` | `sub_008EED40` | `script_audio` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_008EED40.cpp` |
-| `0x008EED60` | `sub_008EED60` | `script_audio` | `unassigned` | 79 | `BARRIER` | `MATCH` | `src/unassigned/sub_008EED60.cpp` |
+| `0x008EED60` | `sub_008EED60` | `script_audio` | `unassigned` | 79 | `PURE C++` | `MATCH` | `src/unassigned/sub_008EED60.cpp` |
 | `0x008F0240` | `sub_008F0240` | `script_audio` | `script_audio` | 43 | `BARRIER` | `MATCH` | `src/script_audio/sub_008F0240.cpp` |
 | `0x008F0D50` | `sub_008F0D50` | `script_audio` | `script_audio` | 50 | `BARRIER` | `MATCH` | `src/script_audio/sub_008F0D50.cpp` |
 | `0x008FE2F0` | `sub_008FE2F0` | `script_audio` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_008FE2F0.cpp` |
@@ -3048,7 +3050,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x00B64030` | `sub_00B64030` | `gameplay` | `gameplay` | 66 | `BARRIER` | `MATCH` | `src/gameplay/sub_00B64030.cpp` |
 | `0x00B64480` | `sub_00B64480` | `gameplay` | `unassigned` | 12 | `PURE C++` | `MATCH` | `src/unassigned/sub_00B64480.cpp` |
 | `0x00B645D0` | `sub_00B645D0` | `gameplay` | `gameplay` | 10 | `PURE C++` | `MATCH` | `src/gameplay/sub_00B645D0.cpp` |
-| `0x00B645E0` | `sub_00B645E0` | `gameplay` | `gameplay` | 18 | `BARRIER` | `MATCH` | `src/gameplay/sub_00B645E0.cpp` |
+| `0x00B645E0` | `sub_00B645E0` | `gameplay` | `gameplay` | 18 | `PURE C++` | `MATCH` | `src/gameplay/sub_00B645E0.cpp` |
 | `0x00B64D80` | `sub_00B64D80` | `gameplay` | `unassigned` | 7 | `PURE C++` | `MATCH` | `src/unassigned/sub_00B64D80.cpp` |
 | `0x00B676C0` | `sub_00B676C0` | `gameplay` | `unassigned` | 13 | `PURE C++` | `MATCH` | `src/unassigned/sub_00B676C0.cpp` |
 | `0x00B67F30` | `sub_00B67F30` | `gameplay` | `unassigned` | 89 | `PURE C++` | `MATCH` | `src/unassigned/sub_00B67F30.cpp` |
@@ -3175,7 +3177,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x00C10B10` | `sub_00C10B10` | `gameplay` | `unassigned` | 20 | `PURE C++` | `MATCH` | `src/unassigned/sub_00C10B10.cpp` |
 | `0x00C10B50` | `sub_00C10B50` | `gameplay` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_00C10B50.cpp` |
 | `0x00C10B70` | `sub_00C10B70` | `gameplay` | `unassigned` | 13 | `PURE C++` | `MATCH` | `src/unassigned/sub_00C10B70.cpp` |
-| `0x00C10B80` | `sub_00C10B80` | `gameplay` | `gameplay` | 27 | `BARRIER` | `MATCH` | `src/gameplay/sub_00C10B80.cpp` |
+| `0x00C10B80` | `sub_00C10B80` | `gameplay` | `gameplay` | 27 | `PURE C++` | `MATCH` | `src/gameplay/sub_00C10B80.cpp` |
 | `0x00C10CD0` | `sub_00C10CD0` | `gameplay` | `unassigned` | 27 | `BARRIER` | `MATCH` | `src/unassigned/sub_00C10CD0.cpp` |
 | `0x00C11720` | `sub_00C11720` | `gameplay` | `unassigned` | 7 | `PURE C++` | `MATCH` | `src/unassigned/sub_00C11720.cpp` |
 | `0x00C14840` | `sub_00C14840` | `gameplay` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_00C14840.cpp` |
@@ -3523,7 +3525,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x00CFA730` | `sub_00CFA730` | `gameplay` | `gameplay` | 32 | `BARRIER` | `MATCH` | `src/gameplay/sub_00CFA730.cpp` |
 | `0x00CFA750` | `sub_00CFA750` | `gameplay` | `gameplay` | 18 | `PURE C++` | `MATCH` | `src/gameplay/sub_00CFA750.cpp` |
 | `0x00CFA7C0` | `sub_00CFA7C0` | `gameplay` | `unassigned` | 6 | `PURE C++` | `MATCH` | `src/unassigned/sub_00CFA7C0.cpp` |
-| `0x00CFB1B0` | `sub_00CFB1B0` | `gameplay` | `gameplay` | 17 | `BARRIER` | `MATCH` | `src/gameplay/sub_00CFB1B0.cpp` |
+| `0x00CFB1B0` | `sub_00CFB1B0` | `gameplay` | `gameplay` | 17 | `PURE C++` | `MATCH` | `src/gameplay/sub_00CFB1B0.cpp` |
 | `0x00CFB930` | `sub_00CFB930` | `gameplay` | `gameplay` | 28 | `BARRIER` | `MATCH` | `src/gameplay/sub_00CFB930.cpp` |
 | `0x00CFE470` | `sub_00CFE470` | `gameplay` | `gameplay` | 50 | `BARRIER` | `MATCH` | `src/gameplay/sub_00CFE470.cpp` |
 | `0x00D00D30` | `sub_00D00D30` | `gameplay` | `gameplay` | 15 | `PURE C++` | `MATCH` | `src/gameplay/sub_00D00D30.cpp` |
@@ -3555,11 +3557,11 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x00D1B6A0` | `sub_00D1B6A0` | `gameplay` | `gameplay` | 25 | `PURE C++` | `MATCH` | `src/gameplay/sub_00D1B6A0.cpp` |
 | `0x00D1C590` | `sub_00D1C590` | `gameplay` | `gameplay` | 68 | `BARRIER` | `MATCH` | `src/gameplay/sub_00D1C590.cpp` |
 | `0x00D1C5E0` | `sub_00D1C5E0` | `gameplay` | `gameplay` | 70 | `BARRIER` | `MATCH` | `src/gameplay/sub_00D1C5E0.cpp` |
-| `0x00D1C6D0` | `sub_00D1C6D0` | `gameplay` | `unassigned` | 55 | `BARRIER` | `MATCH` | `src/unassigned/sub_00D1C6D0.cpp` |
+| `0x00D1C6D0` | `sub_00D1C6D0` | `gameplay` | `unassigned` | 55 | `PURE C++` | `MATCH` | `src/unassigned/sub_00D1C6D0.cpp` |
 | `0x00D1C850` | `sub_00D1C850` | `gameplay` | `unassigned` | 30 | `PURE C++` | `MATCH` | `src/unassigned/sub_00D1C850.cpp` |
 | `0x00D1CB90` | `sub_00D1CB90` | `gameplay` | `gameplay` | 88 | `BARRIER` | `MATCH` | `src/gameplay/sub_00D1CB90.cpp` |
 | `0x00D1CBF0` | `sub_00D1CBF0` | `gameplay` | `gameplay` | 88 | `BARRIER` | `MATCH` | `src/gameplay/sub_00D1CBF0.cpp` |
-| `0x00D1CE30` | `sub_00D1CE30` | `gameplay` | `unassigned` | 55 | `BARRIER` | `MATCH` | `src/unassigned/sub_00D1CE30.cpp` |
+| `0x00D1CE30` | `sub_00D1CE30` | `gameplay` | `unassigned` | 55 | `PURE C++` | `MATCH` | `src/unassigned/sub_00D1CE30.cpp` |
 | `0x00D1CE80` | `sub_00D1CE80` | `gameplay` | `unassigned` | 25 | `PURE C++` | `MATCH` | `src/unassigned/sub_00D1CE80.cpp` |
 | `0x00D1D070` | `sub_00D1D070` | `gameplay` | `unassigned` | 13 | `PURE C++` | `MATCH` | `src/unassigned/sub_00D1D070.cpp` |
 | `0x00D1D0A0` | `sub_00D1D0A0` | `gameplay` | `gameplay` | 77 | `BARRIER` | `MATCH` | `src/gameplay/sub_00D1D0A0.cpp` |
@@ -4134,6 +4136,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x00EA1680` | `sub_00EA1680` | `mono_vm` | `mono_vm` | 40 | `BARRIER` | `MATCH` | `src/mono_vm/sub_00EA1680.cpp` |
 | `0x00EA1750` | `sub_00EA1750` | `mono_vm` | `mono_vm` | 17 | `BARRIER` | `MATCH` | `src/mono_vm/sub_00EA1750.cpp` |
 | `0x00EA18D0` | `sub_00EA18D0` | `mono_vm` | `mono_vm` | 24 | `PURE C++` | `MATCH` | `src/mono_vm/sub_00EA18D0.cpp` |
+| `0x00EA4140` | `sub_00EA4140` | `mono_vm` | `mono_vm` | 27 | `PURE C++` | `MATCH` | `src/mono_vm/sub_00EA4140.cpp` |
 | `0x00EA4B40` | `sub_00EA4B40` | `mono_vm` | `unassigned` | 12 | `PURE C++` | `MATCH` | `src/unassigned/sub_00EA4B40.cpp` |
 | `0x00EA4BA0` | `sub_00EA4BA0` | `mono_vm` | `unassigned` | 6 | `PURE C++` | `MATCH` | `src/unassigned/sub_00EA4BA0.cpp` |
 | `0x00EA4BB0` | `sub_00EA4BB0` | `mono_vm` | `mono_vm` | 36 | `PURE C++` | `MATCH` | `src/mono_vm/sub_00EA4BB0.cpp` |
@@ -4316,7 +4319,7 @@ Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C+
 | `0x00F21860` | `sub_00F21860` | `audio_dsp` | `unassigned` | 39 | `BARRIER` | `MATCH` | `src/unassigned/sub_00F21860.cpp` |
 | `0x00F21AC0` | `sub_00F21AC0` | `audio_dsp` | `audio_dsp` | 45 | `PURE C++` | `MATCH` | `src/audio_dsp/sub_00F21AC0.cpp` |
 | `0x00F21D20` | `sub_00F21D20` | `audio_dsp` | `audio_dsp` | 45 | `PURE C++` | `MATCH` | `src/audio_dsp/sub_00F21D20.cpp` |
-| `0x00F22020` | `sub_00F22020` | `audio_dsp` | `unassigned` | 38 | `BARRIER` | `MATCH` | `src/unassigned/sub_00F22020.cpp` |
+| `0x00F22020` | `sub_00F22020` | `audio_dsp` | `unassigned` | 38 | `PURE C++` | `MATCH` | `src/unassigned/sub_00F22020.cpp` |
 | `0x00F22440` | `sub_00F22440` | `audio_dsp` | `unassigned` | 29 | `PURE C++` | `MATCH` | `src/unassigned/sub_00F22440.cpp` |
 | `0x00F22F30` | `sub_00F22F30` | `audio_dsp` | `audio_dsp` | 14 | `PURE C++` | `MATCH` | `src/audio_dsp/sub_00F22F30.cpp` |
 | `0x00F29ED0` | `sub_00F29ED0` | `audio_dsp` | `unassigned` | 6 | `PURE C++` | `MATCH` | `src/unassigned/sub_00F29ED0.cpp` |
