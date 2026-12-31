@@ -1,17 +1,10 @@
-#include <stdint.h>
-extern "C" void __thiscall sub_00A8FDD0(char*);
+// compiler: clang-cl /clang:-mllvm /clang:-disable-branch-fold
+extern "C" void __thiscall sub_00A8FDD0(int*);
 
-extern "C" __attribute__((target("tune=slm"), no_stack_protector)) void __thiscall sub_00A90820(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    r_eax = *(const unsigned*)((uintptr_t)r_ecx + 0x12Cu);
-    if (__builtin_expect(((int)(r_eax) <= 0), 0)) goto L_1A;
-    r_eax = r_eax + (-0x1);
-    *(volatile unsigned*)((uintptr_t)r_ecx + 0x12Cu) = r_eax;
-    if (__builtin_expect(((r_eax) != 0), 0)) goto L_1A;
-    __asm__ volatile("");
-    sub_00A8FDD0((char*)r_ecx);
-    return;
-    L_1A:
-    return;
+extern "C" __attribute__((target("tune=slm"))) void __thiscall sub_00A90820(int* p) {
+    if (p[75] <= 0)
+        return;
+    --p[75];
+    if (__builtin_expect(p[75] == 0, 1))
+        sub_00A8FDD0(p);
 }

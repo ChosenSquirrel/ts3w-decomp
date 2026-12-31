@@ -1,9 +1,5 @@
-#include <stdint.h>
-extern "C" __attribute__((target("sse2"), no_stack_protector)) void __thiscall sub_0097C240(char* a0, volatile unsigned a1, volatile unsigned a2) {
-    float f1 = *(const volatile float*)&a1;
-    __asm__ volatile("" : "+x"(f1) : : "memory");
-    *(volatile float*)((uintptr_t)a0 + 0x71Cu) = f1;
-    float f2 = *(const volatile float*)&a2;
-    __asm__ volatile("" : "+x"(f2) : : "memory");
-    *(volatile float*)((uintptr_t)a0 + 0x720u) = f2;
+// compiler: clang-cl /arch:SSE2 /clang:-mllvm /clang:-misched=ilpmax
+extern "C" void __thiscall sub_0097C240(float* p, float x, float y) {
+    p[455] = x;
+    p[456] = y;
 }
