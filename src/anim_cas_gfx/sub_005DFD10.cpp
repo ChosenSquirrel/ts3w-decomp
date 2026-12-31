@@ -1,12 +1,8 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __stdcall sub_005DFD10(volatile unsigned a1, volatile unsigned a2, volatile unsigned a3) {
-    unsigned x1 = a1;
-    __asm__ volatile("" : "+a"(x1) : : "memory");
-    unsigned x2 = 0;
-    __asm__ volatile("" : "+c"(x2) : : "memory");
-    *(volatile unsigned*)((uintptr_t)x1) = (unsigned)x2;
-    *(volatile unsigned*)((uintptr_t)x1 + 4u) = (unsigned)x2;
-    *(volatile unsigned*)((uintptr_t)x1 + 8u) = (unsigned)x2;
-    *(volatile unsigned*)((uintptr_t)x1 + 0xCu) = (unsigned)x2;
-    return (unsigned)x1;
+// compiler: clang-cl /O1 /Oi-
+extern "C" unsigned __stdcall sub_005DFD10(unsigned a1, unsigned a2, unsigned a3) {
+    *(unsigned*)a1 = 0;
+    *(unsigned*)((char*)a1 + 4) = 0;
+    *(unsigned*)((char*)a1 + 8) = 0;
+    *(unsigned*)((char*)a1 + 0xC) = 0;
+    return a1;
 }

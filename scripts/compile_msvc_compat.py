@@ -33,6 +33,13 @@ def find_tool(name: str, env_var: str) -> str:
     raise FileNotFoundError(f"Required tool '{name}' not found on PATH (or set ${env_var})")
 
 
+def rewrite_assembly(source: str) -> str:
+    source = re.sub(r"(?m)^\s*\.text[ \t]*$", '.section .text$fn,"xr0"', source)
+    source = re.sub(r'(?m)^(\s*\.section\s+\.rdata,"dr"),discard,\S+\s*$', r"\1", source)
+    source = re.sub(r"(?m)^[ \t]*\.p2align[ \t]+4[ \t]*$", ".p2align 0", source, count=1)
+    return _REG_LOAD_RE.sub(r"\1{load} \2\3", source)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     clang_cl = find_tool("clang-cl", "TS3W_CLANG_CL")
@@ -61,10 +68,7 @@ def main(argv: list[str] | None = None) -> int:
             f"/Fa{asm_path}",
         ]
         subprocess.run(cmd, check=True)
-        source = asm_path.read_text(encoding="utf-8")
-        source = re.sub(r"(?m)^\s*\.text[ \t]*$", '.section .text$fn,"xr0"', source)
-        source = re.sub(r"(?m)^[ \t]*\.p2align[ \t]+4[ \t]*$", ".p2align 0", source, count=1)
-        source = _REG_LOAD_RE.sub(r"\1{load} \2\3", source)
+        source = rewrite_assembly(asm_path.read_text(encoding="utf-8"))
         subprocess.run(
             [gnu_as, "-no-pad-sections", "-o", str(obj_path)],
             input=source,

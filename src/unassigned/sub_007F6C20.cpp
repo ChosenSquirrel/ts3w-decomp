@@ -1,20 +1,16 @@
-extern "C" char* __thiscall sub_007F6C20(char* p) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
-    *(volatile unsigned*)(p + 16) = 0x101EF1Cu;
-    *(volatile unsigned*)(p + 12) = 0x11C7E55u;
-    unsigned x0 = 0x11C7E54u;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 4) = x0;
-    *(volatile unsigned*)(p + 8) = x0;
-    unsigned x1 = 0;
-    __asm__ volatile("" : "+c"(x1) : : "memory");
-    *(volatile unsigned*)(p + 24) = x1;
-    *(volatile unsigned*)(p + 28) = x1;
-    *(volatile unsigned*)(p + 32) = x1;
-    *(volatile unsigned*)(p + 36) = x1;
-    *(volatile unsigned*)(p + 40) = x1;
-    *(volatile unsigned*)(p + 44) = x1;
-    *(volatile unsigned*)(p + 48) = x1;
-    *(volatile unsigned*)(p + 52) = x1;
-    return p;
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-fixup-byte-word-insts=false /clang:-mllvm /clang:-disable-copyprop
+extern "C" unsigned __thiscall sub_007F6C20(char* self) {
+    *(unsigned*)(self + 0x10) = 0x101EF1Cu;
+    *(unsigned*)(self + 0xC) = 0x11C7E55u;
+    *(unsigned*)(self + 4) = 0x11C7E54u;
+    *(unsigned*)(self + 8) = 0x11C7E54u;
+    *(unsigned*)(self + 0x18) = 0;
+    *(unsigned*)(self + 0x1C) = 0;
+    *(unsigned*)(self + 0x20) = 0;
+    *(unsigned*)(self + 0x24) = 0;
+    *(unsigned*)(self + 0x28) = 0;
+    *(unsigned*)(self + 0x2C) = 0;
+    *(unsigned*)(self + 0x30) = 0;
+    *(unsigned*)(self + 0x34) = 0;
+    return (unsigned)self;
 }

@@ -1,18 +1,13 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_007EAEA0(char*);
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-disable-copyprop
+extern "C" unsigned char __cdecl sub_007EAEA0();
 
-extern "C" __attribute__((minsize, no_stack_protector)) unsigned char __thiscall sub_005450F0(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    unsigned r_edx;
-    unsigned r_esi;
-    r_esi = r_ecx;
-    __asm__ volatile("" : "+S"(r_esi) : : "memory");
-    if (((unsigned char)(*(const unsigned char*)((uintptr_t)r_esi + 0x254u)) != (unsigned char)(0u))) goto L_1C;
-    r_eax = sub_007EAEA0((char*)r_ecx);
-    if ((((unsigned char)r_eax) == 0)) goto L_1C;
-    *(volatile unsigned char*)((uintptr_t)r_esi + 0x254u) = 1u;
-    L_1C:
-    r_eax = (unsigned)(unsigned char)(*(const volatile unsigned char*)((uintptr_t)r_esi + 0x254u));
-    return (unsigned char)r_eax;
+extern "C" unsigned char __thiscall sub_005450F0(char* self) {
+    unsigned res = 0;
+    if ((*(const unsigned char*)(self + 0x254)) == 0) {
+        unsigned char val = sub_007EAEA0();
+        res = val;
+        if (((unsigned char)res) == 0) return (unsigned char)(*(const volatile unsigned char*)(self + 0x254));
+        *(unsigned char*)(self + 0x254) = 1;
+    }
+    return (unsigned char)(*(const volatile unsigned char*)(self + 0x254));
 }

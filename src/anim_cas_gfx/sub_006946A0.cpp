@@ -1,20 +1,12 @@
-#include <stdint.h>
-extern "C" unsigned __thiscall sub_0060E2C0(char*, unsigned, unsigned);
-extern "C" unsigned __thiscall sub_0060E840(char*);
-extern "C" unsigned __thiscall sub_006940A0(char*);
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-misched=ilpmax /clang:-mllvm /clang:-disable-copyprop
+extern "C" unsigned __stdcall sub_0060E2C0(unsigned, unsigned);
+extern "C" void __thiscall sub_0060E840(void*);
+extern "C" void __thiscall sub_006940A0(void*);
 
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_006946A0(char* a0) {
-    char* x1 = a0;
-    __asm__ volatile("" : "+S"(x1) : : "memory");
-    unsigned x2 = sub_0060E2C0((char*)a0, 0x694690u, (unsigned)x1);
-    unsigned x3 = (unsigned)x2;
-    __asm__ volatile("" : "+c"(x3) : : "memory");
-    unsigned x4 = sub_0060E840((char*)x3);
-    unsigned x5 = 0x1158948u;
-    __asm__ volatile("" : "+c"(x5) : : "memory");
-    unsigned x6 = sub_006940A0((char*)x5);
-    unsigned x7 = (unsigned)x1;
-    __asm__ volatile("" : "+a"(x7) : : "memory");
-    *(volatile unsigned char*)(uintptr_t)0x1158988u = 1u;
-    return (unsigned)x7;
+extern "C" unsigned __thiscall sub_006946A0(char* self) {
+    unsigned res = sub_0060E2C0(0x694690u, (unsigned)self);
+    sub_0060E840((void*)res);
+    sub_006940A0((void*)0x1158948u);
+    *(unsigned char*)0x01158988u = 1;
+    return (unsigned)self;
 }

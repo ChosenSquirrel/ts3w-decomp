@@ -1,6 +1,6 @@
+// compiler: clang-cl /O1 /Oi-
 extern "C" char* __thiscall sub_005F2430(char* p) {
     unsigned int a = 0;
-    __asm__("" : "+a"(p), "+c"(a));
     *(unsigned int*)p = a;
     *(unsigned int*)(p + 0x4) = a;
     *(unsigned int*)(p + 0x8) = a;

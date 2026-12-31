@@ -1,10 +1,12 @@
-extern "C" int __cdecl sub_004FA590(unsigned int, unsigned int, int);
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-disable-copyprop
+extern "C" unsigned __cdecl sub_004FA590(unsigned, unsigned, unsigned);
 
-extern "C" [[clang::minsize]] int __thiscall sub_008701E0(char* p) {
-    __asm__("" : "+S"(p));
-    int* q = (int*)(p + 0x44);
-    if (__builtin_expect(!*q, 1))
-        *q = sub_004FA590(0x1016A2C, 0x811C9DC5, 1);
-    __asm__ volatile("" ::: "memory");
-    return *q;
+extern "C" unsigned __thiscall sub_008701E0(char* self) {
+    unsigned res = 0;
+    if ((*(const unsigned*)(self + 0x44)) == 0) {
+        unsigned val = sub_004FA590(0x1016A2Cu, 0x811C9DC5u, 1);
+        res = val;
+        *(unsigned*)(self + 0x44) = res;
+    }
+    return *(const volatile unsigned*)(self + 0x44);
 }

@@ -1,23 +1,22 @@
-extern "C" char* __thiscall sub_00EC6D30(char* p) {
-    __asm__ volatile("" : "+a"(p) : : "memory");
-    unsigned x0 = 0x5u;
-    __asm__ volatile("" : "+c"(x0) : : "memory");
-    *(volatile unsigned*)(p + 0) = 0x10F433Cu;
-    *(volatile unsigned*)(p + 4) = x0;
-    *(volatile unsigned*)(p + 8) = x0;
-    *(volatile unsigned*)(p + 12) = x0;
-    *(volatile unsigned*)(p + 16) = x0;
-    *(volatile unsigned*)(p + 20) = x0;
-    *(volatile unsigned*)(p + 24) = x0;
-    *(volatile unsigned*)(p + 28) = x0;
-    *(volatile unsigned*)(p + 32) = x0;
-    *(volatile unsigned*)(p + 36) = x0;
-    *(volatile unsigned*)(p + 40) = x0;
-    *(volatile unsigned*)(p + 44) = x0;
-    *(volatile unsigned*)(p + 48) = x0;
-    *(volatile unsigned*)(p + 52) = x0;
-    *(volatile unsigned*)(p + 56) = x0;
-    *(volatile unsigned*)(p + 60) = x0;
-    *(volatile unsigned*)(p + 64) = x0;
-    return p;
+// compiler: clang-cl /O1 /clang:-mllvm /clang:-disable-copyprop
+extern "C" __attribute__((target("tune=slm")))
+unsigned __thiscall sub_00EC6D30(char* self) {
+    *(unsigned*)self = 0x10F433Cu;
+    *(unsigned*)(self + 4) = 5;
+    *(unsigned*)(self + 8) = 5;
+    *(unsigned*)(self + 0xC) = 5;
+    *(unsigned*)(self + 0x10) = 5;
+    *(unsigned*)(self + 0x14) = 5;
+    *(unsigned*)(self + 0x18) = 5;
+    *(unsigned*)(self + 0x1C) = 5;
+    *(unsigned*)(self + 0x20) = 5;
+    *(unsigned*)(self + 0x24) = 5;
+    *(unsigned*)(self + 0x28) = 5;
+    *(unsigned*)(self + 0x2C) = 5;
+    *(unsigned*)(self + 0x30) = 5;
+    *(unsigned*)(self + 0x34) = 5;
+    *(unsigned*)(self + 0x38) = 5;
+    *(unsigned*)(self + 0x3C) = 5;
+    *(unsigned*)(self + 0x40) = 5;
+    return (unsigned)self;
 }

@@ -36,7 +36,7 @@ _GOTO_HEX_RE = re.compile(r"\bgoto\s+L_[0-9A-Fa-f]+\b")
 # Optional first-lines directive: `// compiler: clang-cl|msvc8 [safe flags...]`
 _COMPILER_DIRECTIVE_RE = re.compile(r"^\s*//\s*compiler\s*:\s*([A-Za-z0-9_.-]+)(.*)$", re.M)
 _ALLOWED_DIRECTIVE_COMPILERS = {"clang-cl", "msvc8"}
-_SAFE_STD_FLAG_RE = re.compile(r"^/(?:O[12s]|Oy-?|GS-?|arch:(?:IA32|SSE|SSE2)|fp:(?:precise|fast|strict))$")
+_SAFE_STD_FLAG_RE = re.compile(r"^/(?:O[12s]|Oi-?|Oy-?|GS-?|arch:(?:IA32|SSE|SSE2)|fp:(?:precise|fast|strict))$")
 _SAFE_MLLVM_ARG_RE = re.compile(r"^/clang:-[a-z][a-z0-9-]*(?:=[a-zA-Z0-9_.,-]+)?$")
 _BLOCKED_MLLVM_PREFIXES = ("/clang:-load", "/clang:-plugin", "/clang:-pass-plugin", "/clang:-debug-pass", "/clang:-print-", "/clang:-save-")
 FN_FILE_RE = re.compile(r"^sub_[0-9A-Fa-f]{8}\.cpp$")

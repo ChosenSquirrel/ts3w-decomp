@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import claim as claim_mod  # noqa: E402
 import compile_msvc8  # noqa: E402
+import compile_msvc_compat  # noqa: E402
 import export_hashes  # noqa: E402
 import progress as progress_mod  # noqa: E402
 import setup as setup_mod  # noqa: E402
@@ -292,10 +293,10 @@ class TestTooling(unittest.TestCase):
             self.assertEqual(flags, ["/clang:-mllvm", "/clang:-disable-copyprop"])
 
             f_msvc = tmp_path / "sub_00501010.cpp"
-            f_msvc.write_text("// compiler: msvc8 /GS- /arch:SSE2\nint f() { return 0; }\n", encoding="utf-8")
+            f_msvc.write_text("// compiler: msvc8 /GS- /Oi- /arch:SSE2\nint f() { return 0; }\n", encoding="utf-8")
             comp2, flags2 = verify_fn.resolve_file_compiler(f_msvc, "clang-compat", [], "msvc8-wrap")
             self.assertEqual(comp2, "msvc8-wrap")
-            self.assertEqual(flags2, ["/GS-", "/arch:SSE2"])
+            self.assertEqual(flags2, ["/GS-", "/Oi-", "/arch:SSE2"])
 
             for bad_dir in (
                 "// compiler: gcc -O2\nint f() { return 0; }\n",
@@ -328,6 +329,14 @@ class TestTooling(unittest.TestCase):
                 runner=None,
             )
             self.assertEqual(cmd_win[0], str(cl))
+
+            rewritten = compile_msvc_compat.rewrite_assembly(
+                '\t.section\t.rdata,"dr",discard,__real@3f800000\n\t.text\n\t.p2align\t4\n\tmovl\t%ecx, %eax\n'
+            )
+            self.assertIn('.section\t.rdata,"dr"\n', rewritten)
+            self.assertIn('.section .text$fn,"xr0"\n', rewritten)
+            self.assertIn(".p2align 0\n", rewritten)
+            self.assertIn("\t{load} movl\t%ecx, %eax\n", rewritten)
 
     def test_claim_picker_skips_matched_and_claimed_and_sync_src(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
