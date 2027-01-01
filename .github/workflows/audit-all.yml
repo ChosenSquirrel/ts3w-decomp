@@ -23,6 +23,35 @@ jobs:
           echo "TS3W_CLANG_CL=/usr/bin/clang-cl-21" >> "$GITHUB_ENV"
           /usr/bin/clang-cl-21 --version
 
+      - name: Detect whether any src/ file requires MSVC 8.0
+        id: detect
+        run: |
+          if grep -Eril '^\s*//\s*compiler\s*:\s*msvc8\b' src/ >/dev/null 2>&1; then
+            echo "needs_msvc8=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_msvc8=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup BYO MSVC 8.0 runner (wibo + private CI secret)
+        if: steps.detect.outputs.needs_msvc8 == 'true'
+        env:
+          MSVC8_URL: ${{ secrets.MSVC8_TOOLCHAIN_URL }}
+          MSVC8_SHA256: ${{ secrets.MSVC8_TOOLCHAIN_SHA256 }}
+        run: |
+          if [ -z "${MSVC8_URL}" ]; then
+            echo "::error::src/ contains '// compiler: msvc8' files, but secrets.MSVC8_TOOLCHAIN_URL is not configured."
+            exit 1
+          fi
+          python3 scripts/compile_msvc8.py --install-wibo
+          curl -fsSL "${MSVC8_URL}" -o /tmp/msvc8.tar.gz
+          if [ -n "${MSVC8_SHA256}" ]; then
+            echo "${MSVC8_SHA256}  /tmp/msvc8.tar.gz" | sha256sum -c -
+          fi
+          mkdir -p tools/msvc8
+          tar -xzf /tmp/msvc8.tar.gz -C tools/msvc8
+          rm -f /tmp/msvc8.tar.gz
+          python3 scripts/compile_msvc8.py --check
+
       - name: Audit src/ layout and cryptographically verify every matched function
         run: |
           python3 scripts/verify_fn.py \

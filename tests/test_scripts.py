@@ -392,6 +392,12 @@ class TestTooling(unittest.TestCase):
             )
             self.assertEqual(cmd_win[0], str(cl))
 
+            # Local gitignored tools/wibo is auto-detected when executable
+            fake_wibo = tmp_path / "wibo"
+            fake_wibo.write_text("#!/bin/sh\n", encoding="utf-8")
+            fake_wibo.chmod(0o755)
+            self.assertEqual(compile_msvc8.find_wine_runner(local_wibo=fake_wibo), str(fake_wibo))
+
             rewritten = compile_msvc_compat.rewrite_assembly(
                 '\t.section\t.rdata,"dr",discard,__real@3f800000\n\t.text\n\t.p2align\t4\n\tmovl\t%ecx, %eax\n'
             )

@@ -1,19 +1,47 @@
 # Agent & Contributor Guide (`ts3w-decomp`)
 
-This repository uses an automated, conflict-free **claim → match → cryptographic CI verify → auto-publish** pipeline so multiple human contributors and AI agents can work on `TS3W.exe` sections concurrently without stepping on each other.
+This repository uses an automated, conflict-free **claim → match → Schema 2 cryptographic CI verify → auto-publish** pipeline so multiple human contributors and AI agents can work on `TS3W.exe` sections concurrently without stepping on each other.
 
 ## Hard Rules (Enforced by CI)
-1. **BYO-Binary & BYO-Toolchain:** Never commit `TS3W.exe`, `tools/` (BYO MSVC `cl.exe` / SDKs), `.obj`/`.dll`/`.pdb`/`.asm`/`.bin`, or `work/manifest.json`.
-2. **Phase 1 Byte-Exact Readable Pure C++ Only:** Follow [agent_prompt.md](agent_prompt.md). Write minimal, human-readable C++ in `src/<section>/sub_XXXXXXXX.cpp` with **strictly zero `__asm__`**. CI (`scripts/verify_fn.py`) rejects raw machine-code directives (`.byte`, `.long`, `_emit`), any inline assembly (including empty `__asm__` barriers on new PRs), and mechanical register-SSA dumps (`r_eax`/`r_ecx`/`r_esi`, `fp1`, `goto L_...`, `volatile unsigned a1`).
-3. **Safe Per-File Compiler Directives:** If a function needs a specific codegen switch or BYO MSVC 8.0, put an allowlisted directive on line 1 (e.g. `// compiler: clang-cl /clang:-mllvm /clang:-disable-copyprop` or `// compiler: msvc8`). Arbitrary flags/plugins are rejected by CI.
-4. **Never Edit Progress Files in a Match PR:** Do **not** modify `docs/progress.json`, `docs/PROGRESS.md`, or `docs/target_hashes.json` in a PR that adds `src/**/*.cpp`. GitHub Actions verifies every `.cpp` cryptographically against `docs/target_hashes.json` on the PR and automatically updates progress + GitHub Pages when merged.
+1. **BYO-Binary & BYO-Toolchain:** Never commit `TS3W.exe`, `tools/` (BYO MSVC 8.0 `cl.exe`, `wibo`, SDKs), `objdiff.json`, `.obj`/`.dll`/`.pdb`/`.asm`/`.bin`, or `work/manifest.json`.
+2. **100% Pure Readable C++ (Zero `__asm__`):** Follow [agent_prompt.md](agent_prompt.md). Write minimal, human-readable C++ in the canonical `src/<section>/sub_XXXXXXXX.cpp` directory with **strictly zero `__asm__`** (no inline assembly, no empty register-pin barriers, no raw `.byte`/`_emit` directives, no register-SSA dumps like `r_eax`/`r_ecx`/`r_esi`/`fp1`, no `goto L_...`, and no `volatile unsigned a1` hacks).
+3. **Canonical Layout & Zero Duplicates:** Every new or modified match must be placed in its canonical `src/<section>/sub_XXXXXXXX.cpp` folder (never `src/unassigned/`). CI (`scripts/verify_fn.py --check-layout`) rejects duplicate functions, wrong section folders, invalid filenames, and accidental deletions.
+4. **Schema 2 Cryptographic Verification:** Every submitted `.cpp` must pass `scripts/verify_fn.py` against `docs/target_hashes.json` (Schema 2), which verifies:
+   - Exact masked `.text` SHA-256 and function size
+   - Exact exported `sub_XXXXXXXX` symbol in the COFF symbol table
+   - Exact `REL32` call/jump target VA (`sub_XXXXXXXX`) and `DIR32` data/IAT targets (626 Win32/CRT imports)
+   - Exact un-relocated immediate/displacement VAs in `.text`
+   - Exact `.rdata` 4-byte / 8-byte constant hashes (floats, doubles, literals)
+5. **Strict Per-File Compiler Directives:**
+   - Default Linux/CI compiler is pinned **Clang 21** (`clang-cl-21` + GNU `as` `{load}` via `scripts/compile_msvc_compat.py`), best for small/medium leaf and helper functions. Only the 15 vetted flags in `ALLOWED_MLLVM_FLAGS` (plus `/O1`, `/O2`, `/Os`, `/Oi-`, `/Oy-`, `/GS-`, `/arch:IA32|SSE|SSE2`, `/fp:precise|fast|strict`) are permitted in `// compiler: clang-cl ...`.
+   - For larger MSVC 8.0 functions (100+ bytes, SEH `fs:[0]`, complex x87 FPU / EBP frames, STL inlining), prefer real **BYO MSVC 8.0 (`cl.exe 14.00.50727` / VS 2005 SP1)** with `// compiler: msvc8` on line 1 (see setup below).
+6. **Never Edit Progress Files in a Match PR:** Do **not** modify `docs/progress.json`, `docs/PROGRESS.md`, or `docs/target_hashes.json` in a PR that adds/edits `src/**/*.cpp`. GitHub Actions verifies every `.cpp` on the PR and updates progress + GitHub Pages automatically on merge.
 
 ## 4-Step Autonomous Workflow
 
-### 1. Local One-Time Setup (Your Legally Owned `TS3W.exe`)
-Place Steam `1.67.2.024037` `TS3W.exe` in `retail/TS3W.exe` and export your local manifest:
+### 1. Local One-Time Setup
+
+**Retail binary (`TS3W.exe`):** Place your legally owned Steam `1.67.2.024037` `TS3W.exe` in `retail/TS3W.exe` (gitignored) and export your local manifest:
 ```bash
 python3 scripts/setup.py
+```
+
+**Optional BYO MSVC 8.0 (`cl.exe` 14.00.50727 / VS 2005 SP1 via `wibo`):**
+For matching medium/large functions natively with the original compiler on Linux/macOS:
+```bash
+# 1. Install pinned open-source wibo runner (SHA-256 verified -> gitignored tools/wibo):
+python3 scripts/compile_msvc8.py --install-wibo
+
+# 2. Copy your legally owned VS 2005 SP1 VC/bin/* -> tools/msvc8/bin/
+#    and VC/include/* -> tools/msvc8/include/ (gitignored), then verify:
+python3 scripts/compile_msvc8.py --check
+```
+To enable automated CI verification of `// compiler: msvc8` files on GitHub Actions, set repository secret `MSVC8_TOOLCHAIN_URL` (and optional `MSVC8_TOOLCHAIN_SHA256`) pointing to a private `.tar.gz` containing `bin/` and `include/`. Workflows only fetch it when a commit/PR actually contains `// compiler: msvc8` files.
+
+**Optional `objdiff` live disassembly diffing:**
+```bash
+python3 scripts/gen_objdiff.py --section utfwin_ui --build-current
+# Generates local objdiff.json (gitignored) + build/objdiff/{target,current}/ COFF .obj files
 ```
 
 ### 2. Request & Lock an Unclaimed Chunk
@@ -30,25 +58,28 @@ The claims bot checks for VA range overlaps automatically, locks the chunk for y
 ### 3. Implement & Verify Byte-Exact Locally
 Place each matched function in `src/<section>/sub_XXXXXXXX.cpp` and verify with `--no-record` (so you don't dirty `docs/progress.json`):
 ```bash
-# Default Linux / CI compiler (clang-cl + GNU as {load}):
+# Default Linux / CI compiler (pinned Clang 21 + GNU as {load}):
 python3 scripts/verify_fn.py --no-record \
   --compiler "python3 scripts/compile_msvc_compat.py" \
   sub_00501000 src/utfwin_ui/sub_00501000.cpp
 
-# Optional BYO MSVC 8.0 (place VS 2005 SP1 cl.exe in tools/msvc8/bin/cl.exe, gitignored):
+# BYO MSVC 8.0 (requires tools/msvc8/bin/cl.exe + tools/wibo on Linux):
 python3 scripts/verify_fn.py --no-record \
   --compiler "python3 scripts/compile_msvc8.py" \
   sub_00501000 src/utfwin_ui/sub_00501000.cpp
 ```
-You can also test the exact CI zero-knowledge SHA-256 verifier locally:
+Before opening a PR, run the exact CI checks locally:
 ```bash
+python3 scripts/verify_fn.py --check-layout --changed-files src/utfwin_ui/sub_00501000.cpp
 python3 scripts/verify_fn.py --hashes docs/target_hashes.json \
   --compiler "python3 scripts/compile_msvc_compat.py" \
-  --verify-files src/utfwin_ui/sub_00501000.cpp
+  --jobs 0 --verify-files src/utfwin_ui/sub_00501000.cpp
 ```
-Files starting with `// compiler: clang-cl ...` or `// compiler: msvc8` are routed automatically by `scripts/verify_fn.py`. Use `--allow-legacy-barriers` only when auditing older grandfathered `barrier_cpp` files already in `src/`.
+Files starting with `// compiler: clang-cl ...` or `// compiler: msvc8` are routed automatically by `scripts/verify_fn.py`.
 
 ### 4. Open a PR (`src/**/*.cpp` Only)
 Commit **only** your new `src/<section>/sub_XXXXXXXX.cpp` files, reference `Closes #<claim_issue>` in the PR body, and open a pull request to `main`:
-- `Verify Decomp PR (Byte-Exact SHA-256)` compiles and cryptographically verifies every submitted function on GitHub Actions.
-- Once merged, `Sync Progress & Deploy GitHub Pages` automatically updates `docs/progress.json`, `docs/PROGRESS.md`, and [https://chosensquirrel.github.io/ts3w-decomp/](https://chosensquirrel.github.io/ts3w-decomp/).
+- `Repo Hygiene & Tooling Checks` validates blocked files, repo layout, and self-tests.
+- `Verify Decomp PR (Byte-Exact SHA-256)` compiles with pinned Clang 21 (and `wibo` + BYO MSVC 8.0 when `// compiler: msvc8` is used), verifies Schema 2 receipts, and posts a PR verification report.
+- `Nightly Full-Repo Byte-Exact Audit` re-verifies every function in `src/` daily.
+- Once merged, `Sync Progress & Deploy GitHub Pages` updates `docs/progress.json`, `docs/PROGRESS.md`, and [https://chosensquirrel.github.io/ts3w-decomp/](https://chosensquirrel.github.io/ts3w-decomp/).
