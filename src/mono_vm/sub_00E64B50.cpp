@@ -1,5 +1,5 @@
 extern "C" void __cdecl sub_00E78DE0();
-extern "C" void __cdecl sub_00EBA750();
+extern "C" int __cdecl sub_00EBA750();
 extern "C" void __cdecl sub_00EB8970();
 extern "C" void __cdecl sub_00E88440();
 extern "C" void __cdecl sub_00EA0810();
