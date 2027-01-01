@@ -36,7 +36,10 @@ python3 scripts/compile_msvc8.py --install-wibo
 #    and VC/include/* -> tools/msvc8/include/ (gitignored), then verify:
 python3 scripts/compile_msvc8.py --check
 ```
-To enable automated CI verification of `// compiler: msvc8` files on GitHub Actions, set repository secret `MSVC8_TOOLCHAIN_URL` (and optional `MSVC8_TOOLCHAIN_SHA256`) pointing to a private `.tar.gz` containing `bin/` and `include/`. Workflows only fetch it when a commit/PR actually contains `// compiler: msvc8` files.
+To enable automated CI verification of `// compiler: msvc8` files on GitHub Actions, either:
+- Set `MSVC8_TOOLCHAIN_REPO` (a private repo containing release `v1` with `msvc8.tar.gz`) + `MSVC8_TOOLCHAIN_TOKEN` (a fine-grained read-only PAT scoped to that private repo), or
+- Set `MSVC8_TOOLCHAIN_URL` pointing to a private `.tar.gz` containing `bin/` and `include/`.
+Optionally set `MSVC8_TOOLCHAIN_SHA256` to pin the archive hash. Workflows only fetch it when a commit/PR actually contains `// compiler: msvc8` files.
 
 **Optional `objdiff` live disassembly diffing:**
 ```bash
