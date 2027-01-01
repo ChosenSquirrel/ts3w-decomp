@@ -1,20 +1,13 @@
-#include <stdint.h>
-extern "C" __attribute__((no_stack_protector)) unsigned __thiscall sub_00814B50(char* a0) {
-    unsigned r_ecx = (unsigned)a0;
-    unsigned r_eax;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 1u)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 2u)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 3u)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 5u)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 6u)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 8u)) != (unsigned char)(0u)), 0)) goto L_32;
-    if (__builtin_expect(((unsigned char)(*(const unsigned char*)((uintptr_t)r_ecx + 9u)) != (unsigned char)(0u)), 0)) goto L_32;
-    r_eax = 0;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
-    return r_eax;
-    L_32:
-    r_eax = 1u;
-    __asm__ volatile("" : "+a"(r_eax) : : "memory");
-    return r_eax;
+// compiler: clang-cl /clang:-mllvm /clang:-disable-block-placement
+extern "C" unsigned __thiscall sub_00814B50(const char* p) {
+    if (p[0] == 0 &&
+        p[1] == 0 &&
+        p[2] == 0 &&
+        p[3] == 0 &&
+        p[5] == 0 &&
+        p[6] == 0 &&
+        p[8] == 0 &&
+        p[9] == 0)
+        return 0;
+    return 1;
 }
