@@ -3,49 +3,124 @@ name: Verify Decomp PR (Byte-Exact SHA-256)
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   verify-matches:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Detect changed files and enforce Phase 1 PR boundaries
+      - name: Detect changed files and enforce Phase 1 boundaries
         id: changes
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
-          git diff --name-only --diff-filter=AM "origin/${BASE_REF}...HEAD" > changed_am.txt
-          git diff --name-only "origin/${BASE_REF}...HEAD" > changed_all.txt
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            RANGE="origin/${BASE_REF}...HEAD"
+          else
+            if [ "${BEFORE_SHA}" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+              RANGE="HEAD~1..HEAD"
+            else
+              RANGE="${BEFORE_SHA}..${HEAD_SHA}"
+            fi
+          fi
+
+          git diff --no-renames --name-only --diff-filter=AM "${RANGE}" > changed_am.txt
+          git diff --no-renames --name-only --diff-filter=A "${RANGE}" > changed_a.txt
+          git diff --no-renames --name-only --diff-filter=D "${RANGE}" > changed_d.txt
+          git diff --no-renames --name-only "${RANGE}" > changed_all.txt
 
           grep -E '^src/.*\.cpp$' changed_am.txt > changed_cpp.txt || true
           cpp_count=$(wc -l < changed_cpp.txt | tr -d ' ')
           echo "cpp_count=${cpp_count}" >> "$GITHUB_OUTPUT"
           echo "Found ${cpp_count} added/modified candidate .cpp file(s)."
 
-          if [ "${cpp_count}" -gt 0 ]; then
-            if grep -Eq '^docs/(progress\.json|PROGRESS\.md|target_hashes\.json)$' changed_all.txt; then
-              echo "::error::PRs adding/editing src/**/*.cpp must not edit docs/progress.json, docs/PROGRESS.md, or docs/target_hashes.json. CI updates progress and GitHub Pages automatically on merge to avoid merge conflicts."
-              exit 1
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            if [ "${cpp_count}" -gt 0 ]; then
+              if grep -Eq '^docs/(progress\.json|PROGRESS\.md|target_hashes\.json)$' changed_all.txt; then
+                echo "::error::PRs adding/editing src/**/*.cpp must not edit docs/progress.json, docs/PROGRESS.md, or docs/target_hashes.json. CI updates progress and GitHub Pages automatically on merge."
+                exit 1
+              fi
+            fi
+
+            # Guard against accidental deletion of matched functions (moves across sections are allowed)
+            grep -E '^src/.*\.cpp$' changed_d.txt > deleted_cpp.txt || true
+            if [ -s deleted_cpp.txt ]; then
+              added_names=$(grep -E '^src/.*\.cpp$' changed_a.txt | xargs -r -n1 basename || true)
+              while IFS= read -r del_path; do
+                base=$(basename "${del_path}")
+                if ! printf '%s\n' "${added_names}" | grep -Fxq "${base}"; then
+                  echo "::error::PR deletes matched function ${del_path} without moving it to another section."
+                  exit 1
+                fi
+              done < deleted_cpp.txt
             fi
           fi
 
-      - name: Install clang-cl and 32-bit MinGW assembler
+      - name: Check src/ layout and section placement
         if: steps.changes.outputs.cpp_count != '0'
         run: |
+          mapfile -t files < changed_cpp.txt
+          python3 scripts/verify_fn.py --check-layout --changed-files "${files[@]}"
+
+      - name: Install pinned Clang 21 and 32-bit MinGW assembler
+        if: steps.changes.outputs.cpp_count != '0'
+        run: |
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/llvm.asc > /dev/null
+          echo "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" | sudo tee /etc/apt/sources.list.d/llvm.list > /dev/null
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang binutils-mingw-w64-i686
+          sudo apt-get install -y -qq clang-21 binutils-mingw-w64-i686
+          echo "TS3W_CLANG_CL=/usr/bin/clang-cl-21" >> "$GITHUB_ENV"
+          /usr/bin/clang-cl-21 --version
 
       - name: Cryptographically verify byte-exact matches against docs/target_hashes.json
+        id: verify
         if: steps.changes.outputs.cpp_count != '0'
         run: |
           mapfile -t files < changed_cpp.txt
           python3 scripts/verify_fn.py \
             --hashes docs/target_hashes.json \
             --compiler "python3 scripts/compile_msvc_compat.py" \
+            --jobs 0 \
+            --summary-md verify-summary.md \
             --verify-files "${files[@]}"
+
+      - name: Publish job summary
+        if: always() && steps.changes.outputs.cpp_count != '0'
+        run: |
+          if [ -f verify-summary.md ]; then
+            cat verify-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Post or update PR verification comment
+        if: always() && github.event_name == 'pull_request' && steps.changes.outputs.cpp_count != '0' && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            if (!fs.existsSync("verify-summary.md")) return;
+            const body = fs.readFileSync("verify-summary.md", "utf8");
+            const marker = "<!-- ts3w-verify-report -->";
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100
+            });
+            const existing = comments.find(c => (c.body || "").includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

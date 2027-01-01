@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -160,6 +161,8 @@ def compile_candidate(
     obj_path: Path,
     compiler: str,
     extra_flags: list[str],
+    *,
+    capture_output: bool = False,
 ) -> None:
     obj_path.parent.mkdir(parents=True, exist_ok=True)
     # shortcut: assumes MSVC/clang-cl syntax (/c /Fo); pass --flags to tune for exact retail compiler
@@ -180,7 +183,13 @@ def compile_candidate(
         f"/Fo{obj_path}",
         str(cpp_path),
     ]
-    subprocess.run(cmd, check=True)
+    if capture_output:
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode != 0:
+            detail = (res.stderr or res.stdout or "").strip()
+            raise subprocess.CalledProcessError(res.returncode, cmd, output=res.stdout, stderr=detail)
+    else:
+        subprocess.run(cmd, check=True)
 
 
 def lookup_function(manifest: dict, fn_id: str) -> tuple[str, dict]:
@@ -341,6 +350,102 @@ def verify_against_hash_entry(
     return True, f"MATCH {key} ({exp_size} bytes, {len(obj_masked)} reloc bytes verified via SHA-256)"
 
 
+def check_src_layout(
+    src_dir: Path,
+    hashes_path: Path,
+    *,
+    changed_files: list[Path] | None = None,
+) -> list[str]:
+    """Validate src/**/*.cpp naming, uniqueness, target_hashes membership, and section folders."""
+    errors: list[str] = []
+    if not hashes_path.is_file():
+        return [f"missing target hashes file: {hashes_path}"]
+    if not src_dir.is_dir():
+        return [f"missing source directory: {src_dir}"]
+
+    import progress as progress_mod
+
+    receipts = json.loads(hashes_path.read_text(encoding="utf-8")).get("functions", {})
+    changed_resolved = {p.resolve() for p in (changed_files or [])}
+    seen: dict[str, Path] = {}
+
+    for path in sorted(src_dir.rglob("*.cpp")):
+        if not FN_FILE_RE.match(path.name):
+            errors.append(f"{path}: filename must match sub_XXXXXXXX.cpp")
+            continue
+        key = "sub_" + path.stem[4:].upper()
+        if key in seen:
+            errors.append(f"duplicate function {key}: {seen[key]} and {path}")
+        else:
+            seen[key] = path
+        if key not in receipts:
+            errors.append(f"{path}: {key} not found in {hashes_path.name}")
+            continue
+        subdir = path.parent.name
+        expected_sec = progress_mod.section_for_address("0x" + key[4:])
+        if subdir == "unassigned":
+            if path.resolve() in changed_resolved:
+                errors.append(
+                    f"{path}: new/modified matches must be placed in src/{expected_sec}/, not src/unassigned/"
+                )
+        elif subdir != expected_sec:
+            errors.append(f"{path}: wrong section directory '{subdir}' (expected '{expected_sec}' for {key})")
+
+    return errors
+
+
+def _format_summary_md(
+    *,
+    results: list[dict],
+    passed: int,
+    failed: int,
+    progress_fns: dict | None,
+) -> str:
+    total = passed + failed
+    status = "PASS" if failed == 0 else "FAIL"
+    icon = "✅" if failed == 0 else "❌"
+    total_bytes = sum(r["size"] for r in results if r["ok"])
+    new_pure = sum(1 for r in results if r["ok"] and r["delta"] == "new_pure")
+    upgraded_pure = sum(1 for r in results if r["ok"] and r["delta"] == "upgraded_pure")
+    updated_pure = sum(1 for r in results if r["ok"] and r["delta"] == "updated_pure")
+    barrier_ok = sum(1 for r in results if r["ok"] and r["kind"] == "barrier_cpp")
+    net_pure_bytes = sum(r["size"] for r in results if r["ok"] and r["delta"] in ("new_pure", "upgraded_pure"))
+    custom_flag_count = sum(1 for r in results if r["ok"] and r["directive"])
+
+    lines = [
+        "<!-- ts3w-verify-report -->",
+        f"### {icon} Byte-Exact SHA-256 Verification: **{status}** ({passed}/{total})",
+        "",
+        "| Metric | Value |",
+        "| :--- | :--- |",
+        f"| Verified files | **{passed}/{total}** ({failed} failed) |",
+        f"| Verified code size | **{total_bytes:,} B** |",
+    ]
+    if progress_fns is not None:
+        lines.append(
+            f"| Pure C++ delta | **+{new_pure}** new, **+{upgraded_pure}** upgraded from barrier, "
+            f"{updated_pure} updated (**+{net_pure_bytes:,} B** net pure) |"
+        )
+    else:
+        pure_ok = sum(1 for r in results if r["ok"] and r["kind"] == "pure_cpp")
+        if pure_ok:
+            lines.append(f"| Pure C++ verified (zero `__asm__`) | **{pure_ok:,}** |")
+    if barrier_ok:
+        lines.append(f"| Legacy barrier C++ verified | {barrier_ok:,} |")
+    lines.append(f"| Files with `// compiler:` directives | {custom_flag_count:,} |")
+
+    failures = [r for r in results if not r["ok"]]
+    if failures:
+        lines += ["", "#### Failures", "", "| File | Error |", "| :--- | :--- |"]
+        for r in failures[:50]:
+            err = str(r["msg"]).replace("\n", " ").replace("|", "\\|")[:220]
+            lines.append(f"| `{r['path']}` | {err} |")
+        if len(failures) > 50:
+            lines.append(f"| … | _and {len(failures) - 50} more failure(s)_ |")
+    lines.append("")
+    return "\n".join(lines)
+
+
 def verify_files_with_hashes(
     files: list[Path],
     hashes_path: Path,
@@ -348,7 +453,11 @@ def verify_files_with_hashes(
     extra_flags: list[str],
     *,
     allow_barriers: bool = False,
+    audit_mixed: bool = False,
     compiler_msvc8: str | None = None,
+    jobs: int = 1,
+    summary_md: Path | None = None,
+    progress_path: Path | None = None,
 ) -> int:
     """Batch-verify candidate .cpp files against docs/target_hashes.json (for public CI)."""
     if not hashes_path.is_file():
@@ -357,50 +466,104 @@ def verify_files_with_hashes(
     receipts = json.loads(hashes_path.read_text(encoding="utf-8")).get("functions", {})
     if not files:
         print("[verify] No candidate .cpp files to verify.")
+        if summary_md is not None:
+            summary_md.write_text(
+                _format_summary_md(results=[], passed=0, failed=0, progress_fns=None),
+                encoding="utf-8",
+            )
         return 0
 
+    import progress as progress_mod
+
+    progress_fns: dict | None = None
+    if progress_path is not None and progress_path.is_file():
+        try:
+            progress_fns = json.loads(progress_path.read_text(encoding="utf-8")).get("functions", {})
+        except (OSError, json.JSONDecodeError):
+            progress_fns = None
+
     msvc8_comp = compiler_msvc8 or default_msvc8_compiler()
-    passed = 0
-    failed = 0
+    workers = (os.cpu_count() or 4) if jobs <= 0 else max(1, jobs)
+    quiet_passes = len(files) > 200
+
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
-        for src in files:
+
+        def _verify_one(item: tuple[int, Path]) -> dict:
+            idx, src = item
+            base = {"path": str(src), "ok": False, "msg": "", "size": 0, "kind": "pure_cpp", "delta": "", "directive": ""}
             if not FN_FILE_RE.match(src.name):
-                print(f"[verify] FAIL {src}: filename must match sub_XXXXXXXX.cpp", file=sys.stderr)
-                failed += 1
-                continue
+                base["msg"] = f"FAIL {src}: filename must match sub_XXXXXXXX.cpp"
+                return base
             key = "sub_" + src.stem[4:].upper()
             if key not in receipts:
-                print(f"[verify] FAIL {src}: {key} not found in {hashes_path.name}", file=sys.stderr)
-                failed += 1
-                continue
-            hygiene_err = check_source_hygiene(src, allow_barriers=allow_barriers)
+                base["msg"] = f"FAIL {src}: {key} not found in {hashes_path.name}"
+                return base
+            kind = progress_mod.classify_cpp_file(src)
+            base["kind"] = kind
+            file_allow_barriers = allow_barriers or (audit_mixed and kind == "barrier_cpp")
+            hygiene_err = check_source_hygiene(src, allow_barriers=file_allow_barriers)
             if hygiene_err:
-                print(f"[verify] FAIL {src}: {hygiene_err}", file=sys.stderr)
-                failed += 1
-                continue
+                base["msg"] = f"FAIL {src}: {hygiene_err}"
+                return base
             try:
+                dir_name, dir_flags = parse_compiler_directive(src)
                 file_compiler, file_flags = resolve_file_compiler(src, compiler, extra_flags, msvc8_comp)
             except ValueError as exc:
-                print(f"[verify] FAIL {src}: {exc}", file=sys.stderr)
-                failed += 1
-                continue
-            obj_path = tmp_dir / f"{key}.obj"
+                base["msg"] = f"FAIL {src}: {exc}"
+                return base
+            if dir_name:
+                base["directive"] = " ".join([dir_name, *dir_flags])
+            obj_path = tmp_dir / f"{idx}_{key}.obj"
             try:
-                compile_candidate(src, obj_path, file_compiler, file_flags)
+                compile_candidate(src, obj_path, file_compiler, file_flags, capture_output=True)
                 actual, obj_masked = extract_coff_code_section(obj_path.read_bytes())
-            except (FileNotFoundError, OSError, ValueError, subprocess.CalledProcessError) as exc:
-                print(f"[verify] FAIL {src}: compile/COFF error: {exc}", file=sys.stderr)
-                failed += 1
-                continue
+            except subprocess.CalledProcessError as exc:
+                detail = (exc.stderr or str(exc)).strip().splitlines()[:3]
+                base["msg"] = f"FAIL {src}: compile error: {' | '.join(detail)}"
+                return base
+            except (FileNotFoundError, OSError, ValueError) as exc:
+                base["msg"] = f"FAIL {src}: compile/COFF error: {exc}"
+                return base
             ok, msg = verify_against_hash_entry(key, receipts[key], actual, obj_masked)
-            print(f"[verify] {msg}", file=sys.stdout if ok else sys.stderr)
-            if ok:
-                passed += 1
-            else:
-                failed += 1
+            base["ok"] = ok
+            base["msg"] = msg if ok else f"FAIL {src}: {msg}"
+            base["size"] = int(receipts[key][0])
+            if ok and progress_fns is not None and kind == "pure_cpp":
+                prev = progress_fns.get(key)
+                if prev is None:
+                    base["delta"] = "new_pure"
+                elif prev.get("match_kind") == "barrier_cpp":
+                    base["delta"] = "upgraded_pure"
+                else:
+                    base["delta"] = "updated_pure"
+            return base
+
+        indexed = list(enumerate(files))
+        if workers == 1:
+            results = [_verify_one(item) for item in indexed]
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+                results = list(ex.map(_verify_one, indexed))
+
+    passed = 0
+    failed = 0
+    for r in results:
+        if r["ok"]:
+            passed += 1
+            if not quiet_passes:
+                print(f"[verify] {r['msg']}", file=sys.stdout)
+        else:
+            failed += 1
+            print(f"[verify] {r['msg']}", file=sys.stderr)
 
     print(f"[verify] Batch summary: {passed}/{passed + failed} verified byte-exact ({failed} failed)")
+    if summary_md is not None:
+        summary_md.parent.mkdir(parents=True, exist_ok=True)
+        summary_md.write_text(
+            _format_summary_md(results=results, passed=passed, failed=failed, progress_fns=progress_fns),
+            encoding="utf-8",
+        )
     return 0 if failed == 0 else 1
 
 
@@ -422,6 +585,41 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         metavar="CPP",
         help="Batch-verify one or more src/.../sub_XXXXXXXX.cpp files against --hashes",
+    )
+    parser.add_argument(
+        "--verify-all",
+        action="store_true",
+        help="Verify every src/**/*.cpp file against --hashes (use --jobs 0 for parallel full-repo audit)",
+    )
+    parser.add_argument(
+        "--check-layout",
+        action="store_true",
+        help="Check src/**/*.cpp for duplicate functions, invalid names, missing hashes, and section placement",
+    )
+    parser.add_argument(
+        "--src-dir",
+        type=Path,
+        default=ROOT / "src",
+        help="Source directory for --check-layout / --verify-all (default: src/)",
+    )
+    parser.add_argument(
+        "--changed-files",
+        nargs="*",
+        type=Path,
+        default=None,
+        help="Optional changed .cpp paths (for --check-layout to forbid new files in src/unassigned/)",
+    )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help="Parallel worker count for batch verification (0 = auto CPU count, default: 1)",
+    )
+    parser.add_argument(
+        "--summary-md",
+        type=Path,
+        default=None,
+        help="Optional Markdown summary report output path for batch verification",
     )
     parser.add_argument(
         "--compiler",
@@ -457,15 +655,32 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    if args.verify_files:
+    if args.check_layout:
         hashes_path = args.hashes or DEFAULT_HASHES
+        layout_errors = check_src_layout(args.src_dir, hashes_path, changed_files=args.changed_files)
+        if layout_errors:
+            for err in layout_errors:
+                print(f"[layout] ERROR: {err}", file=sys.stderr)
+            print(f"[layout] FAILED with {len(layout_errors)} layout error(s).", file=sys.stderr)
+            return 1
+        print(f"[layout] OK: {args.src_dir} layout verified cleanly.")
+        if not args.verify_files and not args.verify_all:
+            return 0
+
+    if args.verify_files or args.verify_all:
+        hashes_path = args.hashes or DEFAULT_HASHES
+        target_files = sorted(args.src_dir.rglob("*.cpp")) if args.verify_all else list(args.verify_files)
         return verify_files_with_hashes(
-            args.verify_files,
+            target_files,
             hashes_path,
             args.compiler,
             shlex.split(args.flags),
             allow_barriers=args.allow_legacy_barriers,
+            audit_mixed=args.verify_all,
             compiler_msvc8=args.compiler_msvc8,
+            jobs=args.jobs,
+            summary_md=args.summary_md,
+            progress_path=None if args.verify_all else args.progress,
         )
 
     if not args.function:

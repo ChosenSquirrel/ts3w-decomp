@@ -432,6 +432,59 @@ class TestTooling(unittest.TestCase):
             self.assertEqual(changed2, 1)
             self.assertNotIn("sub_00501020", data2["functions"])
 
+    def test_check_src_layout_and_summary_report(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            src_dir = tmp_path / "src"
+            (src_dir / "utfwin_ui").mkdir(parents=True)
+            (src_dir / "gameplay").mkdir(parents=True)
+            (src_dir / "unassigned").mkdir(parents=True)
+            hashes_path = tmp_path / "target_hashes.json"
+            hashes_path.write_text(
+                json.dumps(
+                    {
+                        "functions": {
+                            "sub_00501000": [10, "a" * 64, []],
+                            "sub_00501020": [12, "b" * 64, []],
+                            "sub_00940000": [20, "c" * 64, []],
+                        }
+                    }
+                ),
+                encoding="utf-8",
+            )
+            f_ok = src_dir / "utfwin_ui" / "sub_00501000.cpp"
+            f_unassigned = src_dir / "unassigned" / "sub_00501020.cpp"
+            f_ok.write_text("int sub_00501000() { return 0; }\n", encoding="utf-8")
+            f_unassigned.write_text("int sub_00501020() { return 0; }\n", encoding="utf-8")
+
+            # Legacy unassigned file is allowed when not in changed_files
+            self.assertEqual(verify_fn.check_src_layout(src_dir, hashes_path), [])
+            # But newly added/modified files in unassigned/ are rejected
+            errs_unassigned = verify_fn.check_src_layout(src_dir, hashes_path, changed_files=[f_unassigned])
+            self.assertEqual(len(errs_unassigned), 1)
+            self.assertIn("src/utfwin_ui/", errs_unassigned[0])
+
+            # Duplicate function across folders + wrong section folder are both caught
+            f_dup = src_dir / "gameplay" / "sub_00501000.cpp"
+            f_dup.write_text("int sub_00501000() { return 0; }\n", encoding="utf-8")
+            errs_dup = verify_fn.check_src_layout(src_dir, hashes_path)
+            self.assertTrue(any("duplicate function sub_00501000" in e for e in errs_dup))
+            self.assertTrue(any("wrong section directory 'gameplay'" in e for e in errs_dup))
+
+            # Markdown summary builder reports deltas cleanly
+            md = verify_fn._format_summary_md(
+                results=[
+                    {"path": "src/utfwin_ui/sub_00501000.cpp", "ok": True, "msg": "MATCH", "size": 10, "kind": "pure_cpp", "delta": "new_pure", "directive": ""},
+                    {"path": "src/utfwin_ui/sub_00501020.cpp", "ok": True, "msg": "MATCH", "size": 12, "kind": "pure_cpp", "delta": "upgraded_pure", "directive": "clang-cl /O1"},
+                ],
+                passed=2,
+                failed=0,
+                progress_fns={},
+            )
+            self.assertIn("**PASS** (2/2)", md)
+            self.assertIn("**+1** new, **+1** upgraded from barrier", md)
+            self.assertIn("**+22 B** net pure", md)
+
 
 if __name__ == "__main__":
     unittest.main()

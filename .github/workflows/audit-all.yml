@@ -1,0 +1,41 @@
+name: Nightly Full-Repo Byte-Exact Audit
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-all:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pinned Clang 21 and 32-bit MinGW assembler
+        run: |
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/llvm.asc > /dev/null
+          echo "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" | sudo tee /etc/apt/sources.list.d/llvm.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang-21 binutils-mingw-w64-i686
+          echo "TS3W_CLANG_CL=/usr/bin/clang-cl-21" >> "$GITHUB_ENV"
+          /usr/bin/clang-cl-21 --version
+
+      - name: Audit src/ layout and cryptographically verify every matched function
+        run: |
+          python3 scripts/verify_fn.py \
+            --check-layout \
+            --verify-all \
+            --hashes docs/target_hashes.json \
+            --compiler "python3 scripts/compile_msvc_compat.py" \
+            --jobs 0 \
+            --summary-md audit-summary.md
+
+      - name: Publish audit summary
+        if: always()
+        run: |
+          if [ -f audit-summary.md ]; then
+            cat audit-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
