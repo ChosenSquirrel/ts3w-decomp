@@ -17,6 +17,7 @@ import claim as claim_mod  # noqa: E402
 import compile_msvc8  # noqa: E402
 import compile_msvc_compat  # noqa: E402
 import export_hashes  # noqa: E402
+import gen_objdiff  # noqa: E402
 import progress as progress_mod  # noqa: E402
 import setup as setup_mod  # noqa: E402
 import verify_fn  # noqa: E402
@@ -234,9 +235,11 @@ class TestTooling(unittest.TestCase):
             },
         }
         receipts = export_hashes.build_target_hashes(manifest)
+        self.assertEqual(receipts["schema"], 2)
         entry = receipts["functions"]["sub_00401000"]
         self.assertEqual(entry[0], len(target))
-        self.assertEqual(entry[2], [1])  # rel32 at offset 1..4
+        expected_tgt = (0x00401000 + 1 + 4 + 0x44332211) & 0xFFFFFFFF
+        self.assertEqual(entry[2], [[1, "r", expected_tgt]])  # rel32 at offset 1..4 with exact target VA
 
         # Valid compiled obj with REL32 relocation at offset 1 passes
         ok, _ = verify_fn.verify_against_hash_entry("sub_00401000", entry, bytes.fromhex("e800000000c3"), {1, 2, 3, 4})
@@ -246,6 +249,64 @@ class TestTooling(unittest.TestCase):
         ok_cheat, msg = verify_fn.verify_against_hash_entry("sub_00401000", entry, bytes.fromhex("0000000000c3"), {0, 1, 2, 3})
         self.assertFalse(ok_cheat)
         self.assertIn("REJECTED", msg)
+
+        # Schema 2 rejects wrong exported symbol, wrong call target, wrong un-relocated VA, and wrong .rdata constant
+        bad_sym_coff = {"has_symtab": True, "defined_syms": ["_wrong_name"], "relocs": {}}
+        ok_sym, msg_sym = verify_fn.verify_against_hash_entry(
+            "sub_00401000", entry, bytes.fromhex("e800000000c3"), {1, 2, 3, 4}, coff_details=bad_sym_coff
+        )
+        self.assertFalse(ok_sym)
+        self.assertIn("does not export", msg_sym)
+
+        bad_call_coff = {
+            "has_symtab": True,
+            "defined_syms": ["_sub_00401000"],
+            "relocs": {1: {"type": 0x0014, "sym": "_sub_DEADBEEF", "sym_val": 0, "sym_sec": 0, "sec_name": "", "sec_bytes": b""}},
+        }
+        ok_call, msg_call = verify_fn.verify_against_hash_entry(
+            "sub_00401000", entry, bytes.fromhex("e800000000c3"), {1, 2, 3, 4}, coff_details=bad_call_coff
+        )
+        self.assertFalse(ok_call)
+        self.assertIn("targets '_sub_DEADBEEF'", msg_call)
+
+        # Data ref: mov eax, [0x01040000]; ret -> a1 00 00 04 01 c3
+        rdata_good = struct.pack("<f", 1.0)
+        rdata_bad = struct.pack("<f", 999.0)
+        h4 = hashlib.sha256(rdata_good).hexdigest()[:16]
+        d_code = bytes.fromhex("a100000401c3")
+        d_entry = [len(d_code), export_hashes.hash_masked_code(d_code, [1]), [[1, "d", 0x01040000, h4]]]
+        # Un-relocated wrong VA (0xDEADBEEF) is REJECTED
+        ok_unrel, msg_unrel = verify_fn.verify_against_hash_entry(
+            "sub_00401000", d_entry, bytes.fromhex("a1efbeadde c3".replace(" ", "")), set()
+        )
+        self.assertFalse(ok_unrel)
+        self.assertIn("un-relocated VA", msg_unrel)
+        # .rdata constant mismatch (999.0f vs 1.0f) is REJECTED; matching 1.0f PASSES
+        rdata_coff_bad = {
+            "has_symtab": True,
+            "defined_syms": ["_sub_00401000"],
+            "relocs": {1: {"type": 0x0006, "sym": ".rdata", "sym_val": 0, "sym_sec": 2, "sec_name": ".rdata", "sec_bytes": rdata_bad}},
+        }
+        ok_rd_bad, msg_rd_bad = verify_fn.verify_against_hash_entry(
+            "sub_00401000", d_entry, bytes.fromhex("a100000000c3"), {1, 2, 3, 4}, coff_details=rdata_coff_bad
+        )
+        self.assertFalse(ok_rd_bad)
+        self.assertIn(".rdata 4B constant mismatch", msg_rd_bad)
+        rdata_coff_ok = {
+            "has_symtab": True,
+            "defined_syms": ["_sub_00401000"],
+            "relocs": {1: {"type": 0x0006, "sym": ".rdata", "sym_val": 0, "sym_sec": 2, "sec_name": ".rdata", "sec_bytes": rdata_good}},
+        }
+        ok_rd_ok, _ = verify_fn.verify_against_hash_entry(
+            "sub_00401000", d_entry, bytes.fromhex("a100000000c3"), {1, 2, 3, 4}, coff_details=rdata_coff_ok
+        )
+        self.assertTrue(ok_rd_ok)
+
+        # Target COFF emitter for objdiff produces a valid x86 COFF with symbol + relocation
+        obj_out = gen_objdiff.build_target_coff_obj("sub_00401000", 0x00401000, target)
+        details = verify_fn.extract_coff_details(obj_out)
+        self.assertEqual(details["defined_syms"], ["_sub_00401000"])
+        self.assertEqual(details["relocs"][1]["sym"], f"_sub_{expected_tgt:08X}")
 
         # Forbidden raw machine-code directive and inline x86 assembly check
         with tempfile.TemporaryDirectory() as tmp:
@@ -302,6 +363,7 @@ class TestTooling(unittest.TestCase):
                 "// compiler: gcc -O2\nint f() { return 0; }\n",
                 "// compiler: clang-cl /clang:-fplugin=/tmp/evil.so\nint f() { return 0; }\n",
                 "// compiler: clang-cl /clang:-mllvm /clang:-load=/tmp/x\nint f() { return 0; }\n",
+                "// compiler: clang-cl /clang:-mllvm /clang:-unlisted-random-flag\nint f() { return 0; }\n",
                 "// compiler: msvc8 /Fo/tmp/override.obj\nint f() { return 0; }\n",
             ):
                 f_bad = tmp_path / "sub_00501020.cpp"

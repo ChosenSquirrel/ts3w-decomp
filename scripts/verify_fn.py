@@ -38,9 +38,26 @@ _GOTO_HEX_RE = re.compile(r"\bgoto\s+L_[0-9A-Fa-f]+\b")
 _COMPILER_DIRECTIVE_RE = re.compile(r"^\s*//\s*compiler\s*:\s*([A-Za-z0-9_.-]+)(.*)$", re.M)
 _ALLOWED_DIRECTIVE_COMPILERS = {"clang-cl", "msvc8"}
 _SAFE_STD_FLAG_RE = re.compile(r"^/(?:O[12s]|Oi-?|Oy-?|GS-?|arch:(?:IA32|SSE|SSE2)|fp:(?:precise|fast|strict))$")
-_SAFE_MLLVM_ARG_RE = re.compile(r"^/clang:-[a-z][a-z0-9-]*(?:=[a-zA-Z0-9_.,-]+)?$")
-_BLOCKED_MLLVM_PREFIXES = ("/clang:-load", "/clang:-plugin", "/clang:-pass-plugin", "/clang:-debug-pass", "/clang:-print-", "/clang:-save-")
+# Explicit allowlist of vetted LLVM codegen knobs (prevents arbitrary undocumented flag sprawl).
+ALLOWED_MLLVM_FLAGS = frozenset({
+    "/clang:-combiner-reduce-load-op-store-width=false",
+    "/clang:-combiner-store-merging=false",
+    "/clang:-disable-block-placement",
+    "/clang:-disable-branch-fold",
+    "/clang:-disable-copyprop",
+    "/clang:-enable-misched=false",
+    "/clang:-enable-shrink-wrap=false",
+    "/clang:-fixup-byte-word-insts=false",
+    "/clang:-misched=ilpmax",
+    "/clang:-misched=ilpmin",
+    "/clang:-phi-node-folding-threshold=0",
+    "/clang:-regalloc=basic",
+    "/clang:-simplifycfg-branch-fold-threshold=0",
+    "/clang:-simplifycfg-hoist-common=false",
+    "/clang:-simplifycfg-sink-common=false",
+})
 FN_FILE_RE = re.compile(r"^sub_[0-9A-Fa-f]{8}\.cpp$")
+_SYM_ADDR_RE = re.compile(r"(?:^|_)(?:sub|dat|loc|off|unk|g)_([0-9A-Fa-f]{6,8})(?:$|@)", re.I)
 
 IMAGE_FILE_MACHINE_I386 = 0x014C
 IMAGE_SCN_CNT_CODE = 0x00000020
@@ -49,12 +66,12 @@ IMAGE_SCN_LNK_NRELOC_OVFL = 0x01000000
 X86_RELOC_WIDTH = {0x0006: 4, 0x0007: 4, 0x000A: 2, 0x000B: 4, 0x0014: 4}
 
 
-def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
-    """Return (code_bytes, masked_offsets) from the primary code section of a 32-bit COFF .obj."""
+def extract_coff_details(obj_bytes: bytes) -> dict:
+    """Parse a 32-bit x86 COFF .obj: code bytes, relocations with symbol/.rdata info, and defined symbols."""
     if len(obj_bytes) < 20:
         raise ValueError("Invalid COFF .obj: truncated header")
 
-    machine, num_sections, _, _, _, opt_size, _ = struct.unpack_from("<HHIIIHH", obj_bytes, 0)
+    machine, num_sections, _, sym_ptr, num_syms, opt_size, _ = struct.unpack_from("<HHIIIHH", obj_bytes, 0)
     if machine != IMAGE_FILE_MACHINE_I386:
         raise ValueError(f"Expected x86 (0x014c) COFF .obj, got machine 0x{machine:04x}")
 
@@ -62,6 +79,24 @@ def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
     table_end = sec_table + num_sections * 40
     if table_end > len(obj_bytes):
         raise ValueError("Invalid COFF .obj: truncated section table")
+
+    str_ptr = sym_ptr + num_syms * 18 if (sym_ptr and num_syms) else 0
+    has_symtab = bool(sym_ptr and num_syms and str_ptr <= len(obj_bytes))
+
+    def read_sym(idx: int) -> tuple[str, int, int, int]:
+        if not has_symtab or idx >= num_syms:
+            return ("", 0, 0, 0)
+        o = sym_ptr + idx * 18
+        raw, val, secnum, _, sclass, _ = struct.unpack_from("<8sIhHBB", obj_bytes, o)
+        if raw[:4] == b"\x00\x00\x00\x00":
+            so = struct.unpack_from("<I", raw, 4)[0]
+            end = obj_bytes.find(b"\x00", str_ptr + so)
+            nm = obj_bytes[str_ptr + so : end].decode("ascii", errors="replace") if end >= 0 else ""
+        else:
+            nm = raw.split(b"\x00", 1)[0].decode("ascii", errors="replace")
+        return (nm, val, secnum, sclass)
+
+    sections: dict[int, tuple[str, bytes, int]] = {}
     chosen = None
     for idx in range(num_sections):
         off = sec_table + idx * 40
@@ -78,23 +113,28 @@ def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
             chars,
         ) = struct.unpack_from("<8sIIIIIIHHI", obj_bytes, off)
         name = raw_name.split(b"\x00", 1)[0].decode("ascii", errors="replace")
+        if raw_size:
+            if raw_ptr < table_end:
+                raise ValueError("Invalid COFF .obj: code overlaps headers")
+            if raw_ptr + raw_size > len(obj_bytes):
+                raise ValueError("Invalid COFF .obj: code section exceeds file size")
+            sec_data = obj_bytes[raw_ptr : raw_ptr + raw_size]
+        else:
+            sec_data = b""
+        sections[idx + 1] = (name, sec_data, chars)
         if raw_size == 0 or not (chars & IMAGE_SCN_CNT_CODE):
             continue
-        chosen = (name, raw_size, raw_ptr, reloc_ptr, num_relocs, chars)
-        if name == ".text" or name.startswith(".text$"):
-            break
+        if chosen is None or (chosen[1] != ".text" and not chosen[1].startswith(".text$")):
+            chosen = (idx + 1, name, raw_size, raw_ptr, reloc_ptr, num_relocs, chars)
 
     if chosen is None:
         raise ValueError("No non-empty code section (.text) found in COFF .obj")
 
-    _name, raw_size, raw_ptr, reloc_ptr, num_relocs, chars = chosen
-    if raw_ptr < table_end:
-        raise ValueError("Invalid COFF .obj: code overlaps headers")
-    if raw_ptr + raw_size > len(obj_bytes):
-        raise ValueError("Invalid COFF .obj: code section exceeds file size")
-    code = obj_bytes[raw_ptr : raw_ptr + raw_size]
+    code_sec_idx, _name, raw_size, raw_ptr, reloc_ptr, num_relocs, chars = chosen
+    code = sections[code_sec_idx][1]
 
     masked: set[int] = set()
+    relocs: dict[int, dict] = {}
     overflow = chars & IMAGE_SCN_LNK_NRELOC_OVFL
     if overflow and num_relocs != 0xFFFF:
         raise ValueError("Invalid COFF .obj: inconsistent relocation overflow flag")
@@ -114,7 +154,7 @@ def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
         if reloc_ptr < raw_ptr + raw_size and end > raw_ptr:
             raise ValueError("Invalid COFF .obj: relocations overlap code")
         for offset in range(cursor, end, 10):
-            r_vaddr, _sym_idx, r_type = struct.unpack_from("<IIH", obj_bytes, offset)
+            r_vaddr, sym_idx, r_type = struct.unpack_from("<IIH", obj_bytes, offset)
             if r_type == 0:  # IMAGE_REL_I386_ABSOLUTE is padding.
                 continue
             if r_type not in X86_RELOC_WIDTH:
@@ -123,8 +163,40 @@ def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
             if stop > raw_size:
                 raise ValueError("Invalid COFF .obj: relocation exceeds code section")
             masked.update(range(r_vaddr, stop))
+            sn, sval, ssec, _scls = read_sym(sym_idx)
+            sec_name, sec_bytes, _ = sections.get(ssec, ("", b"", 0))
+            relocs[r_vaddr] = {
+                "type": r_type,
+                "sym": sn,
+                "sym_val": sval,
+                "sym_sec": ssec,
+                "sec_name": sec_name,
+                "sec_bytes": sec_bytes,
+            }
 
-    return code, masked
+    defined_syms: list[str] = []
+    if has_symtab:
+        i = 0
+        while i < num_syms:
+            naux = obj_bytes[sym_ptr + i * 18 + 17]
+            sn, _sval, ssec, scls = read_sym(i)
+            if ssec == code_sec_idx and scls == 2:
+                defined_syms.append(sn)
+            i += 1 + naux
+
+    return {
+        "code": code,
+        "masked": masked,
+        "relocs": relocs,
+        "defined_syms": defined_syms,
+        "has_symtab": has_symtab,
+    }
+
+
+def extract_coff_code_section(obj_bytes: bytes) -> tuple[bytes, set[int]]:
+    """Return (code_bytes, masked_offsets) from the primary code section of a 32-bit COFF .obj."""
+    details = extract_coff_details(obj_bytes)
+    return details["code"], details["masked"]
 
 
 def diff_masked_bytes(
@@ -227,7 +299,7 @@ def _validate_directive_flags(compiler_name: str, flags: list[str]) -> list[str]
             if i + 1 >= len(flags):
                 raise ValueError("incomplete /clang:-mllvm flag in compiler directive")
             nxt = flags[i + 1]
-            if not _SAFE_MLLVM_ARG_RE.fullmatch(nxt) or any(nxt.startswith(p) for p in _BLOCKED_MLLVM_PREFIXES):
+            if nxt not in ALLOWED_MLLVM_FLAGS:
                 raise ValueError(f"disallowed LLVM option '{nxt}' in compiler directive")
             i += 2
             continue
@@ -322,17 +394,48 @@ def check_source_hygiene(cpp_path: Path, *, allow_barriers: bool = False) -> str
     return None
 
 
+def _strip_coff_sym(sym: str) -> str:
+    s = sym
+    if s.startswith("__imp_"):
+        s = s[6:]
+    if s.startswith(("_", "@")):
+        s = s[1:]
+    if "@" in s:
+        s = s.split("@", 1)[0]
+    return s
+
+
+def _symbol_matches_va(sym: str, target_va: int, imports: dict[str, str] | None) -> bool:
+    if not sym:
+        return False
+    m = _SYM_ADDR_RE.search(sym)
+    if m and int(m.group(1), 16) == target_va:
+        return True
+    if imports:
+        imp_name = imports.get(f"{target_va:08X}")
+        if imp_name and _strip_coff_sym(sym) == imp_name:
+            return True
+    return False
+
+
 def verify_against_hash_entry(
     key: str,
     entry: list,
     actual: bytes,
     obj_masked: set[int],
+    *,
+    coff_details: dict | None = None,
+    imports: dict[str, str] | None = None,
 ) -> tuple[bool, str]:
-    """Verify compiled COFF code bytes against a zero-knowledge [size, sha256, relocs] receipt."""
-    exp_size, exp_hash, relocs = int(entry[0]), str(entry[1]), [int(r) for r in entry[2]]
+    """Verify compiled COFF code bytes, exported symbol, relocation targets, and .rdata constants."""
+    exp_size, exp_hash, raw_relocs = int(entry[0]), str(entry[1]), entry[2]
     if len(actual) != exp_size:
         return False, f"MISMATCH {key}: expected {exp_size} bytes, got {len(actual)} bytes"
-    allowed = {i for s in relocs for i in range(s, min(exp_size, s + 4))}
+
+    # Support both Schema 1 ([off, ...]) and Schema 2 ([[off, kind, target_va, ...], ...])
+    is_v2 = bool(raw_relocs) and isinstance(raw_relocs[0], list)
+    rel_offs = [int(r[0]) for r in raw_relocs] if is_v2 else [int(r) for r in raw_relocs]
+    allowed = {i for s in rel_offs for i in range(s, min(exp_size, s + 4))}
     if len(allowed) >= exp_size:
         return False, f"ERROR {key}: receipt has no unmasked bytes"
     extra_relocs = obj_masked - allowed
@@ -341,12 +444,74 @@ def verify_against_hash_entry(
             False,
             f"REJECTED {key}: unexpected COFF relocation at non-relocatable byte offset(s) {sorted(extra_relocs)[:8]}",
         )
+
+    if coff_details and coff_details.get("has_symtab"):
+        defined = coff_details.get("defined_syms", [])
+        if not any(_strip_coff_sym(s).lower() == key.lower() for s in defined):
+            return False, f"REJECTED {key}: compiled .obj does not export '{key}' (found {defined[:4]})"
+
     buf = bytearray(actual)
     for i in allowed:
         buf[i] = 0
     got_hash = hashlib.sha256(buf).hexdigest()
     if got_hash != exp_hash:
         return False, f"MISMATCH {key}: {exp_size} bytes compiled, masked SHA-256 mismatch ({got_hash[:12]} != {exp_hash[:12]})"
+
+    if is_v2:
+        obj_relocs = (coff_details or {}).get("relocs", {})
+        for rec in raw_relocs:
+            off, kind, target_va = int(rec[0]), str(rec[1]), int(rec[2])
+            rdata_hashes = rec[3:]
+            rel = obj_relocs.get(off)
+            if rel is None:
+                if off not in obj_masked:
+                    # Un-relocated immediate/displacement in .text must equal the exact retail VA
+                    if kind == "d" and off + 4 <= exp_size:
+                        got_va = struct.unpack_from("<I", actual, off)[0]
+                        if got_va != target_va:
+                            return (
+                                False,
+                                f"REJECTED {key}: un-relocated VA at +0x{off:X} is 0x{got_va:08X}, expected 0x{target_va:08X}",
+                            )
+                continue
+            r_type = rel["type"]
+            sym = rel["sym"]
+            if kind == "r":
+                if r_type != 0x0014:
+                    return False, f"REJECTED {key}: expected REL32 relocation at +0x{off:X}, got 0x{r_type:04X}"
+                if coff_details and coff_details.get("has_symtab") and not _symbol_matches_va(sym, target_va, imports):
+                    return (
+                        False,
+                        f"REJECTED {key}: call/jmp at +0x{off:X} targets '{sym}', expected 0x{target_va:08X}",
+                    )
+            elif kind == "d":
+                if r_type != 0x0006:
+                    return False, f"REJECTED {key}: expected DIR32 relocation at +0x{off:X}, got 0x{r_type:04X}"
+                if rel["sec_name"].startswith(".rdata"):
+                    if not rdata_hashes:
+                        return False, f"REJECTED {key}: .rdata relocation at +0x{off:X} has no .rdata constant at 0x{target_va:08X}"
+                    addend = struct.unpack_from("<I", actual, off)[0]
+                    r_off = rel["sym_val"] + addend
+                    r_bytes = rel["sec_bytes"]
+                    if r_off + 4 > len(r_bytes):
+                        return False, f"REJECTED {key}: .rdata relocation at +0x{off:X} out of bounds"
+                    got4 = hashlib.sha256(r_bytes[r_off : r_off + 4]).hexdigest()[:16]
+                    if got4 != rdata_hashes[0]:
+                        return False, f"REJECTED {key}: .rdata 4B constant mismatch at +0x{off:X} (target 0x{target_va:08X})"
+                    # Check 8-byte constant when instruction is a 64-bit load (x87 DD / SSE2 F2 0F / 66 0F)
+                    is_64_load = (off >= 2 and actual[off - 2] == 0xDD) or (
+                        off >= 4 and actual[off - 4] in (0xF2, 0x66) and actual[off - 3] == 0x0F
+                    )
+                    if is_64_load and len(rdata_hashes) >= 2 and r_off + 8 <= len(r_bytes):
+                        got8 = hashlib.sha256(r_bytes[r_off : r_off + 8]).hexdigest()[:16]
+                        if got8 != rdata_hashes[1]:
+                            return False, f"REJECTED {key}: .rdata 8B constant mismatch at +0x{off:X} (target 0x{target_va:08X})"
+                elif coff_details and coff_details.get("has_symtab") and not _symbol_matches_va(sym, target_va, imports):
+                    return (
+                        False,
+                        f"REJECTED {key}: data ref at +0x{off:X} targets '{sym}', expected 0x{target_va:08X}",
+                    )
+
     return True, f"MATCH {key} ({exp_size} bytes, {len(obj_masked)} reloc bytes verified via SHA-256)"
 
 
@@ -463,7 +628,9 @@ def verify_files_with_hashes(
     if not hashes_path.is_file():
         print(f"[verify] ERROR: Missing target hashes file {hashes_path}", file=sys.stderr)
         return 1
-    receipts = json.loads(hashes_path.read_text(encoding="utf-8")).get("functions", {})
+    hashes_doc = json.loads(hashes_path.read_text(encoding="utf-8"))
+    receipts = hashes_doc.get("functions", {})
+    imports = hashes_doc.get("imports", {})
     if not files:
         print("[verify] No candidate .cpp files to verify.")
         if summary_md is not None:
@@ -501,8 +668,7 @@ def verify_files_with_hashes(
                 return base
             kind = progress_mod.classify_cpp_file(src)
             base["kind"] = kind
-            file_allow_barriers = allow_barriers or (audit_mixed and kind == "barrier_cpp")
-            hygiene_err = check_source_hygiene(src, allow_barriers=file_allow_barriers)
+            hygiene_err = check_source_hygiene(src, allow_barriers=allow_barriers)
             if hygiene_err:
                 base["msg"] = f"FAIL {src}: {hygiene_err}"
                 return base
@@ -517,7 +683,8 @@ def verify_files_with_hashes(
             obj_path = tmp_dir / f"{idx}_{key}.obj"
             try:
                 compile_candidate(src, obj_path, file_compiler, file_flags, capture_output=True)
-                actual, obj_masked = extract_coff_code_section(obj_path.read_bytes())
+                details = extract_coff_details(obj_path.read_bytes())
+                actual, obj_masked = details["code"], details["masked"]
             except subprocess.CalledProcessError as exc:
                 detail = (exc.stderr or str(exc)).strip().splitlines()[:3]
                 base["msg"] = f"FAIL {src}: compile error: {' | '.join(detail)}"
@@ -525,7 +692,9 @@ def verify_files_with_hashes(
             except (FileNotFoundError, OSError, ValueError) as exc:
                 base["msg"] = f"FAIL {src}: compile/COFF error: {exc}"
                 return base
-            ok, msg = verify_against_hash_entry(key, receipts[key], actual, obj_masked)
+            ok, msg = verify_against_hash_entry(
+                key, receipts[key], actual, obj_masked, coff_details=details, imports=imports
+            )
             base["ok"] = ok
             base["msg"] = msg if ok else f"FAIL {src}: {msg}"
             base["size"] = int(receipts[key][0])
@@ -719,11 +888,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"[verify] ERROR: Compilation failed: {exc}", file=sys.stderr)
                 return 1
         try:
-            actual, obj_masked = extract_coff_code_section(obj_path.read_bytes())
+            details = extract_coff_details(obj_path.read_bytes())
+            actual, obj_masked = details["code"], details["masked"]
         except (OSError, ValueError) as exc:
             print(f"[verify] ERROR: Failed reading {obj_path}: {exc}", file=sys.stderr)
             return 1
-        ok, msg = verify_against_hash_entry(key, entry, actual, obj_masked)
+        ok, msg = verify_against_hash_entry(
+            key, entry, actual, obj_masked, coff_details=details, imports=receipts.get("imports", {})
+        )
         print(msg, file=sys.stdout if ok else sys.stderr)
         return 0 if ok else 1
 

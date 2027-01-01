@@ -23,6 +23,6 @@ jobs:
 
       - name: Check Python syntax, src layout & run self-tests
         run: |
-          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/export_hashes.py scripts/compile_msvc_compat.py scripts/compile_msvc8.py scripts/verify_fn.py scripts/progress.py scripts/claim.py tests/test_scripts.py
+          python3 -m py_compile scripts/setup.py scripts/export_functions.py scripts/export_hashes.py scripts/compile_msvc_compat.py scripts/compile_msvc8.py scripts/verify_fn.py scripts/progress.py scripts/claim.py scripts/gen_objdiff.py tests/test_scripts.py
           python3 scripts/verify_fn.py --check-layout
           python3 -m unittest discover -s tests -v

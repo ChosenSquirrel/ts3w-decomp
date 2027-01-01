@@ -757,11 +757,11 @@ def render_terminal(data: dict) -> str:
     s = compute_stats(data)
     lines = [
         f"TS3W.exe Decompilation Progress — {s['target'] or 'unconfigured'}",
-        f"  Pure C++ bytes : {_bar(s['pure_byte_pct'])} {s['pure_byte_pct']:6.3f}%  ({s['pure_bytes']:,} / {s['total_bytes']:,} B, zero __asm__)",
-        f"  Pure C++ funcs : {_bar(s['pure_fn_pct'])} {s['pure_fn_pct']:6.3f}%  ({s['pure_fns']:,} / {s['total_fns']:,}, {s['clean_fns']:,} CLEAN)",
-        f"  Barrier C++    : {_bar(s['asm_byte_pct'])} {s['asm_byte_pct']:6.3f}%  ({s['asm_fns']:,} funcs, {s['asm_bytes']:,} B — empty reg-pin barriers only)",
-        f"  Total C++ match: {s['matched_fns']:,} / {s['total_fns']:,} ({s['fn_pct']:.3f}%) · {s['matched_bytes']:,} / {s['total_bytes']:,} B ({s['byte_pct']:.3f}%)",
+        f"  Code bytes : {_bar(s['pure_byte_pct'])} {s['pure_byte_pct']:6.3f}%  ({s['pure_bytes']:,} / {s['total_bytes']:,} B, 100% pure C++)",
+        f"  Functions  : {_bar(s['pure_fn_pct'])} {s['pure_fn_pct']:6.3f}%  ({s['pure_fns']:,} / {s['total_fns']:,}, {s['clean_fns']:,} CLEAN)",
     ]
+    if s["asm_fns"]:
+        lines.append(f"  Legacy pin : {s['asm_fns']:,} funcs ({s['asm_bytes']:,} B)")
     if any(sec["matched_fns"] or sec["total_fns"] for sec in s["sections"]):
         lines.append("")
         lines.append("Binary Sections (Pure C++ / zero __asm__):")
@@ -770,21 +770,18 @@ def render_terminal(data: dict) -> str:
                 continue
             fn_str = f"{sec['pure_fns']:,}/{sec['total_fns']:,} ({sec['pure_fn_pct']:5.2f}%)" if sec["total_fns"] else f"{sec['pure_fns']:,}"
             by_str = f"{sec['pure_bytes']:,}/{sec['total_bytes']:,} B ({sec['pure_byte_pct']:5.2f}%)" if sec["total_bytes"] else f"{sec['pure_bytes']:,} B"
-            lines.append(f"  {sec['short_label']:<20} {sec['start']}..{sec['end']}  {by_str:>28}  {fn_str:>20}  [Barrier: {sec['asm_fns']:,}]")
+            lines.append(f"  {sec['short_label']:<20} {sec['start']}..{sec['end']}  {by_str:>28}  {fn_str:>20}")
     if s["subsystems"]:
         lines.append("")
         lines.append("Subsystems:")
         for sub, b in sorted(s["subsystems"].items(), key=lambda kv: (-kv[1]["pure_bytes"], -kv[1]["bytes"], kv[0])):
-            lines.append(
-                f"  {sub:<18} {b['pure']:>5} pure C++ ({b['pure_bytes']:>9,} B) | {b['asm']:>5} barrier ({b['asm_bytes']:>9,} B)"
-            )
+            lines.append(f"  {sub:<18} {b['pure']:>5} funcs ({b['pure_bytes']:>9,} B)")
     if s["recent"]:
         lines.append("")
         lines.append("Latest matches:")
         for ts, key, info in s["recent"]:
-            k_lbl = "PURE" if info.get("kind", "pure_cpp") == "pure_cpp" else "PIN "
             lines.append(
-                f"  {ts or '-':<20}  {key:<14} {k_lbl} {info.get('status', 'MATCH'):<5} "
+                f"  {ts or '-':<20}  {key:<14} {info.get('status', 'MATCH'):<5} "
                 f"{int(info.get('size', 0)):>6} B  {info.get('file', '')}"
             )
     return "\n".join(lines)
@@ -797,16 +794,14 @@ def render_markdown(data: dict) -> str:
         "",
         f"Target: **{s['target'] or 'TS3W.exe'}** *(auto-generated from `docs/progress.json` by `scripts/progress.py`)*",
         "",
-        f"- **Pure C++ Code Bytes (zero `__asm__`):** `{s['pure_bytes']:,} / {s['total_bytes']:,}` (**{s['pure_byte_pct']:.3f}%**)",
-        f"- **Pure C++ Functions (zero `__asm__`):** `{s['pure_fns']:,} / {s['total_fns']:,}` (**{s['pure_fn_pct']:.3f}%**) — `{s['clean_fns']:,}` Phase 2 `CLEAN`",
-        f"- **Barrier C++ (empty reg-pin barriers only, zero x86 asm):** `{s['asm_fns']:,}` funcs / `{s['asm_bytes']:,}` B ({s['asm_byte_pct']:.3f}% B) — to be cleaned to zero `__asm__`",
-        "",
-        "Kind legend: `PURE C++` (zero `__asm__`, readable portable C++) · `BARRIER` (C++ with empty compiler-barrier pins only; x86 inline assembly is forbidden by CI)",
+        f"- **Matched Code Bytes (Pure C++, zero `__asm__`):** `{s['pure_bytes']:,} / {s['total_bytes']:,}` (**{s['pure_byte_pct']:.3f}%**)",
+        f"- **Matched Functions (Pure C++, zero `__asm__`):** `{s['pure_fns']:,} / {s['total_fns']:,}` (**{s['pure_fn_pct']:.3f}%**) — `{s['clean_fns']:,}` Phase 2 `CLEAN`",
+        "- **Verification:** Schema 2 zero-knowledge SHA-256 (masked `.text` + exported symbol + relocation targets + `.rdata` constants)",
         "",
         "## Binary Sections",
         "",
-        "| Section | Address Range | Pure C++ Funcs | Pure Fn % | Pure C++ Bytes | Pure Byte % | Barrier C++ | Clean |",
-        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Section | Address Range | Functions | Fn % | Code Bytes | Byte % | Clean |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for sec in s["sections"]:
         fn_cell = f"{sec['pure_fns']:,} / {sec['total_fns']:,}" if sec["total_fns"] else f"{sec['pure_fns']:,}"
@@ -814,28 +809,28 @@ def render_markdown(data: dict) -> str:
         fn_pct_cell = f"{sec['pure_fn_pct']:.2f}%" if sec["total_fns"] else "—"
         by_pct_cell = f"{sec['pure_byte_pct']:.2f}%" if sec["total_bytes"] else "—"
         lines.append(
-            f"| **{sec['name']}** | `{sec['start']}–{sec['end']}` | {fn_cell} | {fn_pct_cell} | {by_cell} | {by_pct_cell} | {sec['asm_fns']:,} | {sec['clean_fns']:,} |"
+            f"| **{sec['name']}** | `{sec['start']}–{sec['end']}` | {fn_cell} | {fn_pct_cell} | {by_cell} | {by_pct_cell} | {sec['clean_fns']:,} |"
         )
 
     lines += [
         "",
         "## Subsystems",
         "",
-        "| Subsystem | Pure C++ | Pure C++ Bytes | Barrier C++ | Clean |",
-        "| :--- | ---: | ---: | ---: | ---: |",
+        "| Subsystem | Functions | Code Bytes | Clean |",
+        "| :--- | ---: | ---: | ---: |",
     ]
     if s["subsystems"]:
         for sub, b in sorted(s["subsystems"].items(), key=lambda kv: (-kv[1]["pure_bytes"], -kv[1]["bytes"], kv[0])):
-            lines.append(f"| `{sub}` | {b['pure']:,} | {b['pure_bytes']:,} | {b['asm']:,} | {b['clean']:,} |")
+            lines.append(f"| `{sub}` | {b['pure']:,} | {b['pure_bytes']:,} | {b['clean']:,} |")
     else:
-        lines.append("| — | 0 | 0 | 0 | 0 |")
+        lines.append("| — | 0 | 0 | 0 |")
 
     lines += [
         "",
         "## Matched Functions",
         "",
-        "| Address | Symbol | Section | Subsystem | Size (B) | Kind | Status | File |",
-        "| :--- | :--- | :--- | :--- | ---: | :---: | :---: | :--- |",
+        "| Address | Symbol | Section | Subsystem | Size (B) | Status | File |",
+        "| :--- | :--- | :--- | :--- | ---: | :---: | :--- |",
     ]
     fns = data.get("functions", {})
     if fns:
@@ -843,13 +838,12 @@ def render_markdown(data: dict) -> str:
             info = fns[key]
             file_cell = f"`{info['file']}`" if info.get("file") else "—"
             sec_slug = section_for_address(info.get("address", ""))
-            kind_cell = "PURE C++" if info.get("kind", "pure_cpp") == "pure_cpp" else "BARRIER"
             lines.append(
                 f"| `{info.get('address', '')}` | `{key}` | `{sec_slug}` | `{info.get('subsystem', 'unassigned')}` "
-                f"| {int(info.get('size', 0)):,} | `{kind_cell}` | `{info.get('status', 'MATCH')}` | {file_cell} |"
+                f"| {int(info.get('size', 0)):,} | `{info.get('status', 'MATCH')}` | {file_cell} |"
             )
     else:
-        lines.append("| — | — | — | — | — | — | — | — |")
+        lines.append("| — | — | — | — | — | — | — |")
 
     return "\n".join(lines) + "\n"
 

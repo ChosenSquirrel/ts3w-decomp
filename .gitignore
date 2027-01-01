@@ -4,6 +4,7 @@ tools/
 work/
 build/
 _site/
+objdiff.json
 
 # Executable, library, object, and reverse-engineering artifacts
 *.exe
