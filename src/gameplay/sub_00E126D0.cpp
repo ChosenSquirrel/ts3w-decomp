@@ -1,0 +1,48 @@
+// compiler: msvc8
+extern "C" unsigned __cdecl sub_00F7E8B8(void*, int, unsigned);
+extern "C" void* __cdecl sub_00E770E0();
+extern "C" void __cdecl sub_00E3B840(char*, void**, void*, void*, void*);
+extern "C" void __cdecl sub_00D8A8E0(char*, void*, void*, void*, void**, void*);
+extern "C" char* __cdecl sub_00E520E0(char*, void*);
+extern "C" char* dat_011F1BD8;
+extern "C" char* dat_011F1BDC;
+
+struct Slot {
+    void* lo;
+    void* hi;
+};
+
+extern "C" void __cdecl sub_00E126D0(void*, void** exc, void* thread, void** out, void* a0, void* a1) {
+    typedef void (__cdecl *AotFn)(char*, void**, void*, void*, void*, void*);
+    Slot slot[9];
+    sub_00F7E8B8(slot, 0, sizeof(slot));
+    slot[0].lo = a0;
+    if (!slot[0].lo) {
+        *exc = sub_00E770E0();
+        return;
+    }
+    if (*(void**)(dat_011F1BD8 + 0x28))
+        sub_00E3B840(dat_011F1BD8, exc, thread, &slot[1], slot[0].lo);
+    else
+        sub_00D8A8E0(dat_011F1BD8, slot[0].lo, 0, &slot[1], exc, thread);
+    if (*exc)
+        return;
+    slot[0] = slot[1];
+    slot[1].lo = a1;
+    if (!slot[0].lo) {
+        *exc = sub_00E770E0();
+        return;
+    }
+    char* m1 = sub_00E520E0(dat_011F1BDC, slot[0].lo);
+    char* self = (char*)slot[0].lo;
+    if ((*(unsigned char*)(**(unsigned**)self + 0x14) & 8) && (*(unsigned*)(m1 + 0x44) & 0x400))
+        self += 4;
+    AotFn fn = *(AotFn*)(m1 + 0x28);
+    if (fn)
+        fn(m1, exc, thread, &slot[2], self, slot[1].lo);
+    else
+        sub_00D8A8E0(m1, self, &slot[1], &slot[2], exc, thread);
+    if (*exc)
+        return;
+    *out = slot[2].lo;
+}

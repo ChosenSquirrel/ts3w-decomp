@@ -1,0 +1,20 @@
+// compiler: msvc8
+extern "C" unsigned __cdecl sub_00F7E8B8(unsigned, unsigned, unsigned);
+extern "C" void __cdecl sub_00D8A8E0(char*, void*, void*, void*, void**, void*);
+extern "C" void __cdecl sub_00DDC630(char*, void**, void*, void*, void*, void*, void*);
+extern "C" char* dat_011EEA50;
+
+extern "C" void __cdecl sub_00D9EA80(void*, void** result, void* arg, void** out, void* a0, void* a1, void* a2) {
+    void* buffer[18];
+    sub_00F7E8B8((unsigned)buffer, 0, sizeof(buffer));
+    buffer[0] = a0;
+    buffer[2] = a1;
+    buffer[4] = a2;
+    char* m = dat_011EEA50;
+    if (*(void**)(m + 0x28))
+        sub_00DDC630(m, result, arg, buffer + 6, buffer[0], buffer[2], buffer[4]);
+    else
+        sub_00D8A8E0(m, 0, buffer, buffer + 6, result, arg);
+    if (!*result)
+        *out = buffer[6];
+}
