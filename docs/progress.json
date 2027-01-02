@@ -130,6 +130,16 @@
       "subsystem": "low_engine",
       "updated_at": "2027-01-01T18:23:19Z"
     },
+    "sub_00405240": {
+      "address": "0x00405240",
+      "file": "src/low_engine/sub_00405240.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 72,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004052F0": {
       "address": "0x004052F0",
       "file": "src/low_engine/sub_004052F0.cpp",
@@ -199,6 +209,26 @@
       "status": "MATCH",
       "subsystem": "low_engine",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_00405A50": {
+      "address": "0x00405A50",
+      "file": "src/low_engine/sub_00405A50.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 122,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00405FB0": {
+      "address": "0x00405FB0",
+      "file": "src/low_engine/sub_00405FB0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 265,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00406220": {
       "address": "0x00406220",
@@ -290,6 +320,36 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00408B30": {
+      "address": "0x00408B30",
+      "file": "src/low_engine/sub_00408B30.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00408B90": {
+      "address": "0x00408B90",
+      "file": "src/low_engine/sub_00408B90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 293,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00408E20": {
+      "address": "0x00408E20",
+      "file": "src/low_engine/sub_00408E20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 143,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00409800": {
       "address": "0x00409800",
       "file": "src/unassigned/sub_00409800.cpp",
@@ -299,6 +359,26 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_00409A10": {
+      "address": "0x00409A10",
+      "file": "src/low_engine/sub_00409A10.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 57,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00409A50": {
+      "address": "0x00409A50",
+      "file": "src/low_engine/sub_00409A50.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 65,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00409AD0": {
       "address": "0x00409AD0",
@@ -340,6 +420,16 @@
       "subsystem": "low_engine",
       "updated_at": "2027-01-01T18:23:19Z"
     },
+    "sub_00409BB0": {
+      "address": "0x00409BB0",
+      "file": "src/low_engine/sub_00409BB0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 199,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00409F00": {
       "address": "0x00409F00",
       "file": "src/low_engine/sub_00409F00.cpp",
@@ -359,6 +449,16 @@
       "status": "MATCH",
       "subsystem": "low_engine",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_0040AB90": {
+      "address": "0x0040AB90",
+      "file": "src/low_engine/sub_0040AB90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 218,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0040B4E0": {
       "address": "0x0040B4E0",
@@ -380,6 +480,16 @@
       "subsystem": "low_engine",
       "updated_at": "2027-01-02T05:59:26Z"
     },
+    "sub_0040EC90": {
+      "address": "0x0040EC90",
+      "file": "src/low_engine/sub_0040EC90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 247,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0040FF70": {
       "address": "0x0040FF70",
       "file": "src/unassigned/sub_0040FF70.cpp",
@@ -390,6 +500,66 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00410000": {
+      "address": "0x00410000",
+      "file": "src/low_engine/sub_00410000.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 39,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00410030": {
+      "address": "0x00410030",
+      "file": "src/low_engine/sub_00410030.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 71,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00410080": {
+      "address": "0x00410080",
+      "file": "src/low_engine/sub_00410080.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 67,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00410350": {
+      "address": "0x00410350",
+      "file": "src/low_engine/sub_00410350.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 67,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004103A0": {
+      "address": "0x004103A0",
+      "file": "src/low_engine/sub_004103A0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 27,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00410520": {
+      "address": "0x00410520",
+      "file": "src/low_engine/sub_00410520.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 69,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004105D0": {
       "address": "0x004105D0",
       "file": "src/unassigned/sub_004105D0.cpp",
@@ -399,6 +569,76 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_00411070": {
+      "address": "0x00411070",
+      "file": "src/low_engine/sub_00411070.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004110B0": {
+      "address": "0x004110B0",
+      "file": "src/low_engine/sub_004110B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004110F0": {
+      "address": "0x004110F0",
+      "file": "src/low_engine/sub_004110F0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00411130": {
+      "address": "0x00411130",
+      "file": "src/low_engine/sub_00411130.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 44,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00411160": {
+      "address": "0x00411160",
+      "file": "src/low_engine/sub_00411160.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 44,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00411190": {
+      "address": "0x00411190",
+      "file": "src/low_engine/sub_00411190.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 44,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00412380": {
+      "address": "0x00412380",
+      "file": "src/low_engine/sub_00412380.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 58,
+      "status": "MATCH",
+      "subsystem": "low_engine",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00412E20": {
       "address": "0x00412E20",
@@ -930,6 +1170,16 @@
       "subsystem": "core_libs",
       "updated_at": "2026-12-30T18:16:51Z"
     },
+    "sub_00446CD0": {
+      "address": "0x00446CD0",
+      "file": "src/core_libs/sub_00446CD0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 143,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00448570": {
       "address": "0x00448570",
       "file": "src/core_libs/sub_00448570.cpp",
@@ -1020,6 +1270,16 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T05:59:26Z"
     },
+    "sub_0044E210": {
+      "address": "0x0044E210",
+      "file": "src/core_libs/sub_0044E210.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 209,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0044EB90": {
       "address": "0x0044EB90",
       "file": "src/core_libs/sub_0044EB90.cpp",
@@ -1079,6 +1339,36 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_0044FC30": {
+      "address": "0x0044FC30",
+      "file": "src/core_libs/sub_0044FC30.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00451300": {
+      "address": "0x00451300",
+      "file": "src/core_libs/sub_00451300.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 292,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00451530": {
+      "address": "0x00451530",
+      "file": "src/core_libs/sub_00451530.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 143,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004515C0": {
       "address": "0x004515C0",
@@ -1220,6 +1510,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00455F50": {
+      "address": "0x00455F50",
+      "file": "src/core_libs/sub_00455F50.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 298,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00456F30": {
       "address": "0x00456F30",
       "file": "src/unassigned/sub_00456F30.cpp",
@@ -1360,6 +1660,126 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-01T18:23:19Z"
     },
+    "sub_00460630": {
+      "address": "0x00460630",
+      "file": "src/core_libs/sub_00460630.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 73,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460B90": {
+      "address": "0x00460B90",
+      "file": "src/core_libs/sub_00460B90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460BF0": {
+      "address": "0x00460BF0",
+      "file": "src/core_libs/sub_00460BF0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460C50": {
+      "address": "0x00460C50",
+      "file": "src/core_libs/sub_00460C50.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460CB0": {
+      "address": "0x00460CB0",
+      "file": "src/core_libs/sub_00460CB0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 96,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460D10": {
+      "address": "0x00460D10",
+      "file": "src/core_libs/sub_00460D10.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460D70": {
+      "address": "0x00460D70",
+      "file": "src/core_libs/sub_00460D70.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460DD0": {
+      "address": "0x00460DD0",
+      "file": "src/core_libs/sub_00460DD0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 95,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460E30": {
+      "address": "0x00460E30",
+      "file": "src/core_libs/sub_00460E30.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460E90": {
+      "address": "0x00460E90",
+      "file": "src/core_libs/sub_00460E90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460EF0": {
+      "address": "0x00460EF0",
+      "file": "src/core_libs/sub_00460EF0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00460F50": {
+      "address": "0x00460F50",
+      "file": "src/core_libs/sub_00460F50.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004621F0": {
       "address": "0x004621F0",
       "file": "src/core_libs/sub_004621F0.cpp",
@@ -1410,6 +1830,16 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-01T18:23:19Z"
     },
+    "sub_004637C0": {
+      "address": "0x004637C0",
+      "file": "src/core_libs/sub_004637C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 234,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00463C70": {
       "address": "0x00463C70",
       "file": "src/core_libs/sub_00463C70.cpp",
@@ -1459,6 +1889,26 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_0046AC10": {
+      "address": "0x0046AC10",
+      "file": "src/core_libs/sub_0046AC10.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 264,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0046AD60": {
+      "address": "0x0046AD60",
+      "file": "src/core_libs/sub_0046AD60.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 171,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0046CB20": {
       "address": "0x0046CB20",
@@ -1630,6 +2080,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
+    "sub_0049C1F0": {
+      "address": "0x0049C1F0",
+      "file": "src/core_libs/sub_0049C1F0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 38,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0049C3E0": {
       "address": "0x0049C3E0",
       "file": "src/unassigned/sub_0049C3E0.cpp",
@@ -1649,6 +2109,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_0049CE70": {
+      "address": "0x0049CE70",
+      "file": "src/core_libs/sub_0049CE70.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 40,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0049D020": {
       "address": "0x0049D020",
@@ -1740,6 +2210,36 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_0049F220": {
+      "address": "0x0049F220",
+      "file": "src/core_libs/sub_0049F220.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 41,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004A08B0": {
+      "address": "0x004A08B0",
+      "file": "src/core_libs/sub_004A08B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 41,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004A0980": {
+      "address": "0x004A0980",
+      "file": "src/core_libs/sub_004A0980.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 46,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004A09E0": {
       "address": "0x004A09E0",
       "file": "src/unassigned/sub_004A09E0.cpp",
@@ -1759,6 +2259,16 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T00:35:24Z"
+    },
+    "sub_004A1630": {
+      "address": "0x004A1630",
+      "file": "src/core_libs/sub_004A1630.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 297,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004A3890": {
       "address": "0x004A3890",
@@ -2130,6 +2640,16 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-01T01:53:17Z"
     },
+    "sub_004B4490": {
+      "address": "0x004B4490",
+      "file": "src/core_libs/sub_004B4490.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 111,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004B47F0": {
       "address": "0x004B47F0",
       "file": "src/unassigned/sub_004B47F0.cpp",
@@ -2189,6 +2709,16 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_004B72E0": {
+      "address": "0x004B72E0",
+      "file": "src/core_libs/sub_004B72E0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 137,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004B8580": {
       "address": "0x004B8580",
@@ -2370,6 +2900,36 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T05:59:26Z"
     },
+    "sub_004CDEF0": {
+      "address": "0x004CDEF0",
+      "file": "src/core_libs/sub_004CDEF0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 216,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004CE110": {
+      "address": "0x004CE110",
+      "file": "src/core_libs/sub_004CE110.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 291,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004CE380": {
+      "address": "0x004CE380",
+      "file": "src/core_libs/sub_004CE380.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 122,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004CE5D0": {
       "address": "0x004CE5D0",
       "file": "src/unassigned/sub_004CE5D0.cpp",
@@ -2409,6 +2969,26 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T21:27:51Z"
+    },
+    "sub_004CF8B0": {
+      "address": "0x004CF8B0",
+      "file": "src/core_libs/sub_004CF8B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 286,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004CFB90": {
+      "address": "0x004CFB90",
+      "file": "src/core_libs/sub_004CFB90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 122,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004D0010": {
       "address": "0x004D0010",
@@ -2459,6 +3039,16 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_004D21B0": {
+      "address": "0x004D21B0",
+      "file": "src/core_libs/sub_004D21B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 80,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004D2F20": {
       "address": "0x004D2F20",
@@ -2640,6 +3230,56 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_004D7440": {
+      "address": "0x004D7440",
+      "file": "src/core_libs/sub_004D7440.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 36,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004D74D0": {
+      "address": "0x004D74D0",
+      "file": "src/core_libs/sub_004D74D0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 36,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004D7770": {
+      "address": "0x004D7770",
+      "file": "src/core_libs/sub_004D7770.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 78,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004D89B0": {
+      "address": "0x004D89B0",
+      "file": "src/core_libs/sub_004D89B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 25,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004D8B40": {
+      "address": "0x004D8B40",
+      "file": "src/core_libs/sub_004D8B40.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 51,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004D8C80": {
       "address": "0x004D8C80",
       "file": "src/unassigned/sub_004D8C80.cpp",
@@ -2679,6 +3319,26 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_004D9BA0": {
+      "address": "0x004D9BA0",
+      "file": "src/core_libs/sub_004D9BA0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 59,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004DA020": {
+      "address": "0x004DA020",
+      "file": "src/core_libs/sub_004DA020.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 143,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004DA9D0": {
       "address": "0x004DA9D0",
@@ -2730,6 +3390,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T21:27:51Z"
     },
+    "sub_004DAC10": {
+      "address": "0x004DAC10",
+      "file": "src/core_libs/sub_004DAC10.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 244,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004DADE0": {
       "address": "0x004DADE0",
       "file": "src/core_libs/sub_004DADE0.cpp",
@@ -2749,6 +3419,36 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_004DB3B0": {
+      "address": "0x004DB3B0",
+      "file": "src/core_libs/sub_004DB3B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 42,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004DB3E0": {
+      "address": "0x004DB3E0",
+      "file": "src/core_libs/sub_004DB3E0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 36,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004DB600": {
+      "address": "0x004DB600",
+      "file": "src/core_libs/sub_004DB600.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 55,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004DB670": {
       "address": "0x004DB670",
@@ -2789,6 +3489,36 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_004DB910": {
+      "address": "0x004DB910",
+      "file": "src/core_libs/sub_004DB910.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 95,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004DB970": {
+      "address": "0x004DB970",
+      "file": "src/core_libs/sub_004DB970.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 90,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004DB9D0": {
+      "address": "0x004DB9D0",
+      "file": "src/core_libs/sub_004DB9D0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 65,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004DBA80": {
       "address": "0x004DBA80",
@@ -3100,6 +3830,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_004E1340": {
+      "address": "0x004E1340",
+      "file": "src/core_libs/sub_004E1340.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 53,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004E1670": {
       "address": "0x004E1670",
       "file": "src/core_libs/sub_004E1670.cpp",
@@ -3129,6 +3869,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T20:53:04Z"
+    },
+    "sub_004E26A0": {
+      "address": "0x004E26A0",
+      "file": "src/core_libs/sub_004E26A0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004E26E0": {
       "address": "0x004E26E0",
@@ -3189,6 +3939,16 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_004E3BE0": {
+      "address": "0x004E3BE0",
+      "file": "src/core_libs/sub_004E3BE0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 101,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004E3F50": {
       "address": "0x004E3F50",
@@ -3400,6 +4160,16 @@
       "subsystem": "core_libs",
       "updated_at": "2026-12-30T20:53:04Z"
     },
+    "sub_004E9750": {
+      "address": "0x004E9750",
+      "file": "src/core_libs/sub_004E9750.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004EA5A0": {
       "address": "0x004EA5A0",
       "file": "src/unassigned/sub_004EA5A0.cpp",
@@ -3540,6 +4310,16 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T02:13:01Z"
     },
+    "sub_004F1E60": {
+      "address": "0x004F1E60",
+      "file": "src/core_libs/sub_004F1E60.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 39,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004F1E90": {
       "address": "0x004F1E90",
       "file": "src/core_libs/sub_004F1E90.cpp",
@@ -3549,6 +4329,16 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2026-12-30T22:29:38Z"
+    },
+    "sub_004F1F20": {
+      "address": "0x004F1F20",
+      "file": "src/core_libs/sub_004F1F20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 44,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004F27E0": {
       "address": "0x004F27E0",
@@ -3860,6 +4650,26 @@
       "subsystem": "core_libs",
       "updated_at": "2027-01-02T02:13:01Z"
     },
+    "sub_004F9AC0": {
+      "address": "0x004F9AC0",
+      "file": "src/core_libs/sub_004F9AC0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 40,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004F9F40": {
+      "address": "0x004F9F40",
+      "file": "src/core_libs/sub_004F9F40.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 104,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_004FBF60": {
       "address": "0x004FBF60",
       "file": "src/core_libs/sub_004FBF60.cpp",
@@ -3939,6 +4749,26 @@
       "status": "MATCH",
       "subsystem": "core_libs",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_004FE610": {
+      "address": "0x004FE610",
+      "file": "src/core_libs/sub_004FE610.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 66,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_004FE660": {
+      "address": "0x004FE660",
+      "file": "src/core_libs/sub_004FE660.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 66,
+      "status": "MATCH",
+      "subsystem": "core_libs",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_004FED50": {
       "address": "0x004FED50",
@@ -4049,6 +4879,16 @@
       "status": "MATCH",
       "subsystem": "utfwin_ui",
       "updated_at": "2026-12-31T03:16:02Z"
+    },
+    "sub_00502170": {
+      "address": "0x00502170",
+      "file": "src/utfwin_ui/sub_00502170.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 45,
+      "status": "MATCH",
+      "subsystem": "utfwin_ui",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00502B00": {
       "address": "0x00502B00",
@@ -6630,6 +7470,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_0056DBE0": {
+      "address": "0x0056DBE0",
+      "file": "src/utfwin_ui/sub_0056DBE0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 94,
+      "status": "MATCH",
+      "subsystem": "utfwin_ui",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0056E7A0": {
       "address": "0x0056E7A0",
       "file": "src/unassigned/sub_0056E7A0.cpp",
@@ -6890,6 +7740,16 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-01T18:23:19Z"
     },
+    "sub_00575430": {
+      "address": "0x00575430",
+      "file": "src/anim_cas_gfx/sub_00575430.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 64,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00575D50": {
       "address": "0x00575D50",
       "file": "src/anim_cas_gfx/sub_00575D50.cpp",
@@ -6959,6 +7819,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T22:29:37Z"
+    },
+    "sub_00577C20": {
+      "address": "0x00577C20",
+      "file": "src/anim_cas_gfx/sub_00577C20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 122,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00577D30": {
       "address": "0x00577D30",
@@ -7600,6 +8470,76 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T21:27:51Z"
     },
+    "sub_0058A8D0": {
+      "address": "0x0058A8D0",
+      "file": "src/anim_cas_gfx/sub_0058A8D0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 41,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058A900": {
+      "address": "0x0058A900",
+      "file": "src/anim_cas_gfx/sub_0058A900.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 44,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058A930": {
+      "address": "0x0058A930",
+      "file": "src/anim_cas_gfx/sub_0058A930.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 50,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058A970": {
+      "address": "0x0058A970",
+      "file": "src/anim_cas_gfx/sub_0058A970.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 34,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058AAD0": {
+      "address": "0x0058AAD0",
+      "file": "src/anim_cas_gfx/sub_0058AAD0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 203,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058ABA0": {
+      "address": "0x0058ABA0",
+      "file": "src/anim_cas_gfx/sub_0058ABA0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 72,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058ABF0": {
+      "address": "0x0058ABF0",
+      "file": "src/anim_cas_gfx/sub_0058ABF0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 58,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0058AD60": {
       "address": "0x0058AD60",
       "file": "src/anim_cas_gfx/sub_0058AD60.cpp",
@@ -7609,6 +8549,46 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T20:53:04Z"
+    },
+    "sub_0058AD80": {
+      "address": "0x0058AD80",
+      "file": "src/anim_cas_gfx/sub_0058AD80.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 74,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058B100": {
+      "address": "0x0058B100",
+      "file": "src/anim_cas_gfx/sub_0058B100.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 91,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058B160": {
+      "address": "0x0058B160",
+      "file": "src/anim_cas_gfx/sub_0058B160.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 91,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0058B1C0": {
+      "address": "0x0058B1C0",
+      "file": "src/anim_cas_gfx/sub_0058B1C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 136,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0058B2F0": {
       "address": "0x0058B2F0",
@@ -7929,6 +8909,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_0059ABA0": {
+      "address": "0x0059ABA0",
+      "file": "src/anim_cas_gfx/sub_0059ABA0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 88,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0059ADA0": {
       "address": "0x0059ADA0",
@@ -9390,6 +10380,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_005D1D60": {
+      "address": "0x005D1D60",
+      "file": "src/anim_cas_gfx/sub_005D1D60.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 261,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_005D1E70": {
       "address": "0x005D1E70",
       "file": "src/anim_cas_gfx/sub_005D1E70.cpp",
@@ -9739,6 +10739,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-02T12:44:19Z"
+    },
+    "sub_005E63C0": {
+      "address": "0x005E63C0",
+      "file": "src/anim_cas_gfx/sub_005E63C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 92,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_005E6420": {
       "address": "0x005E6420",
@@ -11110,6 +12120,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T22:29:38Z"
     },
+    "sub_0061F120": {
+      "address": "0x0061F120",
+      "file": "src/anim_cas_gfx/sub_0061F120.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0061F280": {
       "address": "0x0061F280",
       "file": "src/anim_cas_gfx/sub_0061F280.cpp",
@@ -12300,6 +13320,16 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-02T05:59:26Z"
     },
+    "sub_0067F0C0": {
+      "address": "0x0067F0C0",
+      "file": "src/anim_cas_gfx/sub_0067F0C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 126,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_006819D0": {
       "address": "0x006819D0",
       "file": "src/unassigned/sub_006819D0.cpp",
@@ -12379,6 +13409,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_00685950": {
+      "address": "0x00685950",
+      "file": "src/anim_cas_gfx/sub_00685950.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00686A90": {
       "address": "0x00686A90",
@@ -12539,6 +13579,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_0068A0A0": {
+      "address": "0x0068A0A0",
+      "file": "src/anim_cas_gfx/sub_0068A0A0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 147,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0068A140": {
       "address": "0x0068A140",
@@ -13670,6 +14720,16 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-02T00:35:24Z"
     },
+    "sub_006AEEF0": {
+      "address": "0x006AEEF0",
+      "file": "src/anim_cas_gfx/sub_006AEEF0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 107,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_006AF6E0": {
       "address": "0x006AF6E0",
       "file": "src/anim_cas_gfx/sub_006AF6E0.cpp",
@@ -13799,6 +14859,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_006B5FC0": {
+      "address": "0x006B5FC0",
+      "file": "src/anim_cas_gfx/sub_006B5FC0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 131,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_006B6050": {
       "address": "0x006B6050",
@@ -14510,6 +15580,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_006D48D0": {
+      "address": "0x006D48D0",
+      "file": "src/anim_cas_gfx/sub_006D48D0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_006D49E0": {
       "address": "0x006D49E0",
       "file": "src/anim_cas_gfx/sub_006D49E0.cpp",
@@ -14729,6 +15809,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_006DD220": {
+      "address": "0x006DD220",
+      "file": "src/anim_cas_gfx/sub_006DD220.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 65,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_006DE120": {
       "address": "0x006DE120",
@@ -15009,6 +16099,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_006E34F0": {
+      "address": "0x006E34F0",
+      "file": "src/anim_cas_gfx/sub_006E34F0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 77,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_006E3A60": {
       "address": "0x006E3A60",
@@ -15409,6 +16509,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-02T02:13:01Z"
+    },
+    "sub_006EEEF0": {
+      "address": "0x006EEEF0",
+      "file": "src/anim_cas_gfx/sub_006EEEF0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 70,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_006F3C70": {
       "address": "0x006F3C70",
@@ -15900,6 +17010,16 @@
       "subsystem": "anim_cas_gfx",
       "updated_at": "2027-01-02T00:35:24Z"
     },
+    "sub_0070FB20": {
+      "address": "0x0070FB20",
+      "file": "src/anim_cas_gfx/sub_0070FB20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 62,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0070FCA0": {
       "address": "0x0070FCA0",
       "file": "src/unassigned/sub_0070FCA0.cpp",
@@ -16320,6 +17440,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T18:16:51Z"
     },
+    "sub_00726B20": {
+      "address": "0x00726B20",
+      "file": "src/anim_cas_gfx/sub_00726B20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 118,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00727220": {
       "address": "0x00727220",
       "file": "src/unassigned/sub_00727220.cpp",
@@ -16699,6 +17829,16 @@
       "status": "MATCH",
       "subsystem": "anim_cas_gfx",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_007354B0": {
+      "address": "0x007354B0",
+      "file": "src/anim_cas_gfx/sub_007354B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 59,
+      "status": "MATCH",
+      "subsystem": "anim_cas_gfx",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00735BC0": {
       "address": "0x00735BC0",
@@ -19360,6 +20500,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_007BFB90": {
+      "address": "0x007BFB90",
+      "file": "src/script_audio/sub_007BFB90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 76,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_007C0660": {
       "address": "0x007C0660",
       "file": "src/unassigned/sub_007C0660.cpp",
@@ -19429,6 +20579,16 @@
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_007C44B0": {
+      "address": "0x007C44B0",
+      "file": "src/script_audio/sub_007C44B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 64,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_007C4670": {
       "address": "0x007C4670",
@@ -21050,6 +22210,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_007F2E50": {
+      "address": "0x007F2E50",
+      "file": "src/script_audio/sub_007F2E50.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 52,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_007F3660": {
       "address": "0x007F3660",
       "file": "src/unassigned/sub_007F3660.cpp",
@@ -21189,6 +22359,16 @@
       "status": "MATCH",
       "subsystem": "script_audio",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_007FD320": {
+      "address": "0x007FD320",
+      "file": "src/script_audio/sub_007FD320.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 102,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_007FD6C0": {
       "address": "0x007FD6C0",
@@ -21920,6 +23100,16 @@
       "subsystem": "script_audio",
       "updated_at": "2026-12-30T20:53:04Z"
     },
+    "sub_0082F790": {
+      "address": "0x0082F790",
+      "file": "src/script_audio/sub_0082F790.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 87,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00830230": {
       "address": "0x00830230",
       "file": "src/unassigned/sub_00830230.cpp",
@@ -22389,6 +23579,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_008621C0": {
+      "address": "0x008621C0",
+      "file": "src/script_audio/sub_008621C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 265,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00862850": {
       "address": "0x00862850",
@@ -23290,6 +24490,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T21:27:51Z"
     },
+    "sub_00882130": {
+      "address": "0x00882130",
+      "file": "src/script_audio/sub_00882130.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 41,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00882210": {
       "address": "0x00882210",
       "file": "src/script_audio/sub_00882210.cpp",
@@ -23980,6 +25190,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_008AA9C0": {
+      "address": "0x008AA9C0",
+      "file": "src/script_audio/sub_008AA9C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 270,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_008AB2B0": {
       "address": "0x008AB2B0",
       "file": "src/unassigned/sub_008AB2B0.cpp",
@@ -24660,6 +25880,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_009085E0": {
+      "address": "0x009085E0",
+      "file": "src/script_audio/sub_009085E0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 94,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00908640": {
       "address": "0x00908640",
       "file": "src/script_audio/sub_00908640.cpp",
@@ -24899,6 +26129,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_0091A640": {
+      "address": "0x0091A640",
+      "file": "src/script_audio/sub_0091A640.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 116,
+      "status": "MATCH",
+      "subsystem": "script_audio",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0091A6C0": {
       "address": "0x0091A6C0",
@@ -25240,6 +26480,16 @@
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T00:35:24Z"
     },
+    "sub_00934800": {
+      "address": "0x00934800",
+      "file": "src/gameplay/sub_00934800.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 242,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_009353C0": {
       "address": "0x009353C0",
       "file": "src/unassigned/sub_009353C0.cpp",
@@ -25399,6 +26649,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_0093B2C0": {
+      "address": "0x0093B2C0",
+      "file": "src/gameplay/sub_0093B2C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 269,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_0093B880": {
       "address": "0x0093B880",
@@ -26110,6 +27370,26 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_0095CEC0": {
+      "address": "0x0095CEC0",
+      "file": "src/gameplay/sub_0095CEC0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 97,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_0095E140": {
+      "address": "0x0095E140",
+      "file": "src/gameplay/sub_0095E140.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 99,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_0095E9E0": {
       "address": "0x0095E9E0",
       "file": "src/gameplay/sub_0095E9E0.cpp",
@@ -26550,6 +27830,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_009826A0": {
+      "address": "0x009826A0",
+      "file": "src/gameplay/sub_009826A0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 58,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_009826E0": {
       "address": "0x009826E0",
       "file": "src/gameplay/sub_009826E0.cpp",
@@ -26839,6 +28129,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_00995A40": {
+      "address": "0x00995A40",
+      "file": "src/gameplay/sub_00995A40.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 73,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00996210": {
       "address": "0x00996210",
@@ -27159,6 +28459,26 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_009B5C30": {
+      "address": "0x009B5C30",
+      "file": "src/gameplay/sub_009B5C30.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 79,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_009B5C80": {
+      "address": "0x009B5C80",
+      "file": "src/gameplay/sub_009B5C80.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 166,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_009C12A0": {
       "address": "0x009C12A0",
@@ -28040,6 +29360,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_009EFEB0": {
+      "address": "0x009EFEB0",
+      "file": "src/gameplay/sub_009EFEB0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 306,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_009F0DE0": {
       "address": "0x009F0DE0",
       "file": "src/unassigned/sub_009F0DE0.cpp",
@@ -28079,6 +29409,36 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_009F2340": {
+      "address": "0x009F2340",
+      "file": "src/gameplay/sub_009F2340.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 313,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_009F2480": {
+      "address": "0x009F2480",
+      "file": "src/gameplay/sub_009F2480.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 270,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_009F2590": {
+      "address": "0x009F2590",
+      "file": "src/gameplay/sub_009F2590.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 243,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_009F3340": {
       "address": "0x009F3340",
@@ -30300,6 +31660,26 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00A3A400": {
+      "address": "0x00A3A400",
+      "file": "src/gameplay/sub_00A3A400.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 54,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00A3A440": {
+      "address": "0x00A3A440",
+      "file": "src/gameplay/sub_00A3A440.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 54,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00A3ADA0": {
       "address": "0x00A3ADA0",
       "file": "src/unassigned/sub_00A3ADA0.cpp",
@@ -31060,6 +32440,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00A77D20": {
+      "address": "0x00A77D20",
+      "file": "src/gameplay/sub_00A77D20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 79,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00A78CC0": {
       "address": "0x00A78CC0",
       "file": "src/gameplay/sub_00A78CC0.cpp",
@@ -31339,6 +32729,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T16:58:16Z"
+    },
+    "sub_00A92210": {
+      "address": "0x00A92210",
+      "file": "src/gameplay/sub_00A92210.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 105,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00A935F0": {
       "address": "0x00A935F0",
@@ -32080,6 +33480,46 @@
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T12:44:19Z"
     },
+    "sub_00ABFED0": {
+      "address": "0x00ABFED0",
+      "file": "src/gameplay/sub_00ABFED0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 67,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00ABFF20": {
+      "address": "0x00ABFF20",
+      "file": "src/gameplay/sub_00ABFF20.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 109,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00ABFF90": {
+      "address": "0x00ABFF90",
+      "file": "src/gameplay/sub_00ABFF90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 89,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00AC07A0": {
+      "address": "0x00AC07A0",
+      "file": "src/gameplay/sub_00AC07A0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 97,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00AC16E0": {
       "address": "0x00AC16E0",
       "file": "src/unassigned/sub_00AC16E0.cpp",
@@ -32509,6 +33949,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T00:35:24Z"
+    },
+    "sub_00AEF830": {
+      "address": "0x00AEF830",
+      "file": "src/gameplay/sub_00AEF830.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00AF1950": {
       "address": "0x00AF1950",
@@ -33669,6 +35119,26 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T00:35:24Z"
+    },
+    "sub_00B7B1E0": {
+      "address": "0x00B7B1E0",
+      "file": "src/gameplay/sub_00B7B1E0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 270,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00B7B530": {
+      "address": "0x00B7B530",
+      "file": "src/gameplay/sub_00B7B530.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 166,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00B7B8E0": {
       "address": "0x00B7B8E0",
@@ -35620,6 +37090,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T22:29:38Z"
     },
+    "sub_00C233E0": {
+      "address": "0x00C233E0",
+      "file": "src/gameplay/sub_00C233E0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 80,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00C23430": {
       "address": "0x00C23430",
       "file": "src/unassigned/sub_00C23430.cpp",
@@ -35719,6 +37199,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_00C2AE60": {
+      "address": "0x00C2AE60",
+      "file": "src/gameplay/sub_00C2AE60.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 137,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00C2CC30": {
       "address": "0x00C2CC30",
@@ -36770,6 +38260,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00C6F1B0": {
+      "address": "0x00C6F1B0",
+      "file": "src/gameplay/sub_00C6F1B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 70,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00C6FBD0": {
       "address": "0x00C6FBD0",
       "file": "src/unassigned/sub_00C6FBD0.cpp",
@@ -36789,6 +38289,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_00C71930": {
+      "address": "0x00C71930",
+      "file": "src/gameplay/sub_00C71930.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 79,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00C72010": {
       "address": "0x00C72010",
@@ -36829,6 +38339,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_00C7DBD0": {
+      "address": "0x00C7DBD0",
+      "file": "src/gameplay/sub_00C7DBD0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 81,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00C7DDB0": {
       "address": "0x00C7DDB0",
@@ -38780,6 +40300,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00CE9450": {
+      "address": "0x00CE9450",
+      "file": "src/gameplay/sub_00CE9450.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 52,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00CEA5C0": {
       "address": "0x00CEA5C0",
       "file": "src/gameplay/sub_00CEA5C0.cpp",
@@ -40270,6 +41800,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00D54230": {
+      "address": "0x00D54230",
+      "file": "src/gameplay/sub_00D54230.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 171,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00D58130": {
       "address": "0x00D58130",
       "file": "src/unassigned/sub_00D58130.cpp",
@@ -40590,6 +42130,16 @@
       "subsystem": "gameplay",
       "updated_at": "2026-12-30T16:58:16Z"
     },
+    "sub_00D72050": {
+      "address": "0x00D72050",
+      "file": "src/gameplay/sub_00D72050.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 102,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00D72430": {
       "address": "0x00D72430",
       "file": "src/gameplay/sub_00D72430.cpp",
@@ -40609,6 +42159,16 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_00D728F0": {
+      "address": "0x00D728F0",
+      "file": "src/gameplay/sub_00D728F0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 276,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00D73070": {
       "address": "0x00D73070",
@@ -40710,6 +42270,16 @@
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T02:13:01Z"
     },
+    "sub_00D73890": {
+      "address": "0x00D73890",
+      "file": "src/gameplay/sub_00D73890.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 122,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00D73F00": {
       "address": "0x00D73F00",
       "file": "src/gameplay/sub_00D73F00.cpp",
@@ -40739,6 +42309,26 @@
       "status": "MATCH",
       "subsystem": "gameplay",
       "updated_at": "2027-01-02T12:44:19Z"
+    },
+    "sub_00D78170": {
+      "address": "0x00D78170",
+      "file": "src/gameplay/sub_00D78170.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 93,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00D78590": {
+      "address": "0x00D78590",
+      "file": "src/gameplay/sub_00D78590.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 259,
+      "status": "MATCH",
+      "subsystem": "gameplay",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00D78960": {
       "address": "0x00D78960",
@@ -53480,6 +55070,16 @@
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
     },
+    "sub_00E47A10": {
+      "address": "0x00E47A10",
+      "file": "src/mono_vm/sub_00E47A10.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 98,
+      "status": "MATCH",
+      "subsystem": "mono_vm",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00E47A80": {
       "address": "0x00E47A80",
       "file": "src/mono_vm/sub_00E47A80.cpp",
@@ -53510,6 +55110,16 @@
       "subsystem": "mono_vm",
       "updated_at": "2027-01-01T18:23:19Z"
     },
+    "sub_00E47E90": {
+      "address": "0x00E47E90",
+      "file": "src/mono_vm/sub_00E47E90.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 74,
+      "status": "MATCH",
+      "subsystem": "mono_vm",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00E48090": {
       "address": "0x00E48090",
       "file": "src/mono_vm/sub_00E48090.cpp",
@@ -53519,6 +55129,16 @@
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2026-12-30T18:16:51Z"
+    },
+    "sub_00E480B0": {
+      "address": "0x00E480B0",
+      "file": "src/mono_vm/sub_00E480B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 60,
+      "status": "MATCH",
+      "subsystem": "mono_vm",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00E48300": {
       "address": "0x00E48300",
@@ -54069,6 +55689,16 @@
       "status": "MATCH",
       "subsystem": "mono_vm",
       "updated_at": "2027-01-01T18:23:19Z"
+    },
+    "sub_00E6B4B0": {
+      "address": "0x00E6B4B0",
+      "file": "src/mono_vm/sub_00E6B4B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 41,
+      "status": "MATCH",
+      "subsystem": "mono_vm",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00E6B690": {
       "address": "0x00E6B690",
@@ -55559,6 +57189,16 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_00EC00C0": {
+      "address": "0x00EC00C0",
+      "file": "src/mono_vm/sub_00EC00C0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 228,
+      "status": "MATCH",
+      "subsystem": "mono_vm",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00EC0280": {
       "address": "0x00EC0280",
@@ -57780,6 +59420,16 @@
       "subsystem": "lua_runtime",
       "updated_at": "2026-12-30T20:53:04Z"
     },
+    "sub_00F4E6B0": {
+      "address": "0x00F4E6B0",
+      "file": "src/lua_runtime/sub_00F4E6B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 64,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00F4E990": {
       "address": "0x00F4E990",
       "file": "src/lua_runtime/sub_00F4E990.cpp",
@@ -57830,6 +59480,16 @@
       "subsystem": "lua_runtime",
       "updated_at": "2026-12-30T18:16:51Z"
     },
+    "sub_00F4ECB0": {
+      "address": "0x00F4ECB0",
+      "file": "src/lua_runtime/sub_00F4ECB0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 79,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00F4ED10": {
       "address": "0x00F4ED10",
       "file": "src/lua_runtime/sub_00F4ED10.cpp",
@@ -57859,6 +59519,16 @@
       "status": "MATCH",
       "subsystem": "lua_runtime",
       "updated_at": "2026-12-31T08:09:12Z"
+    },
+    "sub_00F4F080": {
+      "address": "0x00F4F080",
+      "file": "src/lua_runtime/sub_00F4F080.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 64,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00F4F0C0": {
       "address": "0x00F4F0C0",
@@ -58410,6 +60080,16 @@
       "subsystem": "lua_runtime",
       "updated_at": "2027-01-02T05:59:26Z"
     },
+    "sub_00F61410": {
+      "address": "0x00F61410",
+      "file": "src/lua_runtime/sub_00F61410.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 74,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00F61510": {
       "address": "0x00F61510",
       "file": "src/lua_runtime/sub_00F61510.cpp",
@@ -58499,6 +60179,26 @@
       "status": "MATCH",
       "subsystem": "lua_runtime",
       "updated_at": "2027-01-02T05:59:26Z"
+    },
+    "sub_00F62B40": {
+      "address": "0x00F62B40",
+      "file": "src/lua_runtime/sub_00F62B40.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 41,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00F63340": {
+      "address": "0x00F63340",
+      "file": "src/lua_runtime/sub_00F63340.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 72,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00F654D0": {
       "address": "0x00F654D0",
@@ -58740,6 +60440,26 @@
       "subsystem": "lua_runtime",
       "updated_at": "2027-01-02T05:59:26Z"
     },
+    "sub_00F671B0": {
+      "address": "0x00F671B0",
+      "file": "src/lua_runtime/sub_00F671B0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 78,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00F67200": {
+      "address": "0x00F67200",
+      "file": "src/lua_runtime/sub_00F67200.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 78,
+      "status": "MATCH",
+      "subsystem": "lua_runtime",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
     "sub_00F672A0": {
       "address": "0x00F672A0",
       "file": "src/lua_runtime/sub_00F672A0.cpp",
@@ -58969,6 +60689,36 @@
       "status": "MATCH",
       "subsystem": "unassigned",
       "updated_at": "2026-12-30T16:58:17Z"
+    },
+    "sub_00F7CF70": {
+      "address": "0x00F7CF70",
+      "file": "src/crt_stl/sub_00F7CF70.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 73,
+      "status": "MATCH",
+      "subsystem": "crt_stl",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00F7D280": {
+      "address": "0x00F7D280",
+      "file": "src/crt_stl/sub_00F7D280.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 87,
+      "status": "MATCH",
+      "subsystem": "crt_stl",
+      "updated_at": "2027-01-02T13:43:03Z"
+    },
+    "sub_00F7D2E0": {
+      "address": "0x00F7D2E0",
+      "file": "src/crt_stl/sub_00F7D2E0.cpp",
+      "kind": "pure_cpp",
+      "matched_at": "2027-01-02T13:43:03Z",
+      "size": 62,
+      "status": "MATCH",
+      "subsystem": "crt_stl",
+      "updated_at": "2027-01-02T13:43:03Z"
     },
     "sub_00F7D7C0": {
       "address": "0x00F7D7C0",
