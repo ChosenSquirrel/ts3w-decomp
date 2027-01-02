@@ -1,0 +1,74 @@
+// compiler: msvc8
+extern "C" unsigned char __cdecl sub_00D89D40(unsigned, unsigned);
+extern "C" unsigned __cdecl sub_00D9A890(unsigned, unsigned, unsigned, unsigned);
+extern "C" unsigned __cdecl sub_00D89D90(unsigned, unsigned, unsigned);
+extern "C" unsigned __cdecl sub_00D89DE0(unsigned, unsigned, unsigned, unsigned);
+
+extern "C" void __cdecl sub_00E3B970(unsigned a, unsigned b, unsigned c) {
+    if (sub_00D89D40(0x47CFE91Bu, b)) {
+        *(unsigned*)0x11F2B40 = sub_00D9A890(a, 9, b, c);
+        *(unsigned*)0x11F2B44 = sub_00D9A890(a, 775, b, c);
+        *(unsigned*)0x11F2B48 = sub_00D9A890(a, 784, b, c);
+        *(unsigned*)0x11F2B4C = sub_00D9A890(a, 794, b, c);
+        *(unsigned*)0x11F2B50 = sub_00D89D90(a, b, 801);
+        *(unsigned*)0x11F2B54 = sub_00D9A890(a, 806, b, c);
+        *(unsigned*)0x11F2B58 = sub_00D9A890(a, 817, b, c);
+        *(unsigned*)0x11F2B5C = sub_00D9A890(a, 189, b, c);
+        *(unsigned*)0x11F2B60 = sub_00D9A890(a, 218, b, c);
+        *(unsigned*)0x11F2B64 = sub_00D9A890(a, 260, b, c);
+        *(unsigned*)0x11F2B68 = sub_00D9A890(a, 314, b, c);
+        *(unsigned*)0x11F2B6C = sub_00D89D90(a, b, 346);
+        *(unsigned*)0x11F2B70 = sub_00D9A890(a, 351, b, c);
+        *(unsigned*)0x11F2B74 = sub_00D9A890(a, 363, b, c);
+        *(unsigned*)0x11F2B78 = sub_00D89D90(a, b, 402);
+        *(unsigned*)0x11F2B7C = sub_00D9A890(a, 407, b, c);
+        *(unsigned*)0x11F2B80 = sub_00D89D90(a, b, 374);
+        *(unsigned*)0x11F2B84 = sub_00D9A890(a, 379, b, c);
+        *(unsigned*)0x11F2B88 = sub_00D9A890(a, 391, b, c);
+        *(unsigned*)0x11F2B8C = sub_00D89D90(a, b, 442);
+        *(unsigned*)0x11F2B90 = sub_00D9A890(a, 447, b, c);
+        *(unsigned*)0x11F2B94 = sub_00D9A890(a, 459, b, c);
+        *(unsigned*)0x11F2B98 = sub_00D89D90(a, b, 470);
+        *(unsigned*)0x11F2B9C = sub_00D9A890(a, 475, b, c);
+        *(unsigned*)0x11F2BA0 = sub_00D9A890(a, 487, b, c);
+        *(unsigned*)0x11F2BA4 = sub_00D89D90(a, b, 414);
+        *(unsigned*)0x11F2BA8 = sub_00D9A890(a, 419, b, c);
+        *(unsigned*)0x11F2BAC = sub_00D9A890(a, 431, b, c);
+        *(unsigned*)0x11F2BB0 = sub_00D89D90(a, b, 498);
+        *(unsigned*)0x11F2BB4 = sub_00D89DE0(a, b, 505, c);
+        *(unsigned*)0x11F2BB8 = sub_00D9A890(a, 510, b, c);
+        *(unsigned*)0x11F2BBC = sub_00D9A890(a, 515, b, c);
+        *(unsigned*)0x11F2BC0 = sub_00D9A890(a, 249, b, c);
+        *(unsigned*)0x11F2BC4 = sub_00D9A890(a, 659, b, c);
+        *(unsigned*)0x11F2BC8 = sub_00D9A890(a, 715, b, c);
+        *(unsigned*)0x11F2BCC = sub_00D89D90(a, b, 727);
+        *(unsigned*)0x11F2BD0 = sub_00D9A890(a, 732, b, c);
+        *(unsigned*)0x11F2BD4 = sub_00D9A890(a, 739, b, c);
+        *(unsigned*)0x11F2BD8 = sub_00D9A890(a, 751, b, c);
+        *(unsigned*)0x11F2BDC = sub_00D9A890(a, 766, b, c);
+        *(unsigned*)0x11F2BE0 = sub_00D9A890(a, 103, b, c);
+        *(unsigned*)0x11F2BE4 = sub_00D9A890(a, 143, b, c);
+        *(unsigned*)0x11F2BE8 = sub_00D9A890(a, 151, b, c);
+        *(unsigned*)0x11F2BEC = sub_00D89D90(a, b, 165);
+        *(unsigned*)0x11F2BF0 = sub_00D9A890(a, 170, b, c);
+        *(unsigned*)0x11F2BF4 = sub_00D89D90(a, b, 177);
+        *(unsigned*)0x11F2BF8 = sub_00D9A890(a, 182, b, c);
+        *(unsigned*)0x11F2BFC = sub_00D9A890(a, 590, b, c);
+        *(unsigned*)0x11F2C00 = sub_00D9A890(a, 617, b, c);
+        *(unsigned*)0x11F2C04 = sub_00D9A890(a, 629, b, c);
+        *(unsigned*)0x11F2C08 = sub_00D9A890(a, 648, b, c);
+        *(unsigned*)0x11F2C0C = sub_00D9A890(a, 605, b, c);
+        *(unsigned*)0x11F2C10 = sub_00D9A890(a, 826, b, c);
+        *(unsigned*)0x11F2C14 = sub_00D9A890(a, 835, b, c);
+        *(unsigned*)0x11F2C18 = sub_00D9A890(a, 844, b, c);
+        *(unsigned*)0x11F2C1C = sub_00D9A890(a, 853, b, c);
+        *(unsigned*)0x11F2C20 = sub_00D9A890(a, 863, b, c);
+        *(unsigned*)0x11F2C24 = sub_00D89D90(a, b, 872);
+        *(unsigned*)0x11F2C28 = sub_00D9A890(a, 877, b, c);
+        *(unsigned*)0x11F2C2C = sub_00D9A890(a, 522, b, c);
+        *(unsigned*)0x11F2C30 = sub_00D9A890(a, 548, b, c);
+        *(unsigned*)0x11F2C34 = sub_00D9A890(a, 561, b, c);
+        *(unsigned*)0x11F2C38 = sub_00D9A890(a, 579, b, c);
+        *(unsigned*)0x11F2C3C = sub_00D9A890(a, 536, b, c);
+    }
+}

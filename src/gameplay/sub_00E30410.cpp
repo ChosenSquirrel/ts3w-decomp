@@ -1,0 +1,13 @@
+// compiler: msvc8
+extern "C" unsigned char __cdecl sub_00D89D40(unsigned, unsigned);
+extern "C" unsigned __cdecl sub_00D9A890(unsigned, unsigned, unsigned, unsigned);
+extern "C" unsigned __cdecl sub_00D89DE0(unsigned, unsigned, unsigned, unsigned);
+
+extern "C" void __cdecl sub_00E30410(unsigned a, unsigned b, unsigned c) {
+    if (sub_00D89D40(0xAA08B394u, b)) {
+        *(unsigned*)0x11F2564 = sub_00D9A890(a, 126, b, c);
+        *(unsigned*)0x11F2568 = sub_00D9A890(a, 95, b, c);
+        *(unsigned*)0x11F256C = sub_00D89DE0(a, b, 41, c);
+        *(unsigned*)0x11F2570 = sub_00D9A890(a, 55, b, c);
+    }
+}
