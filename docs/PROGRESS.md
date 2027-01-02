@@ -2,8 +2,8 @@
 
 Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `scripts/progress.py`)*
 
-- **Matched Code Bytes (Pure C++, zero `__asm__`):** `367,570 / 7,985,603` (**4.603%**)
-- **Matched Functions (Pure C++, zero `__asm__`):** `5,852 / 35,814` (**16.340%**) — `0` Phase 2 `CLEAN`
+- **Matched Code Bytes (Pure C++, zero `__asm__`):** `400,433 / 7,985,603` (**5.014%**)
+- **Matched Functions (Pure C++, zero `__asm__`):** `6,011 / 35,814` (**16.784%**) — `0` Phase 2 `CLEAN`
 - **Verification:** Schema 2 zero-knowledge SHA-256 (masked `.text` + exported symbol + relocation targets + `.rdata` constants)
 
 ## Binary Sections
@@ -12,13 +12,13 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Low Engine / EACOM / UTFFoundation** | `0x00401000–0x00419000` | 41 / 418 | 9.81% | 1,289 / 60,553 | 2.13% | 0 |
 | **Static Media & Compression** | `0x00419000–0x00446000` | 47 / 396 | 11.87% | 1,197 / 99,985 | 1.20% | 0 |
-| **Core Engine / EAIO / EAText / XML / T2K** | `0x00446000–0x00500000` | 305 / 2,491 | 12.24% | 9,846 / 450,068 | 2.19% | 0 |
-| **UTFWin / UI Core** | `0x00500000–0x00570000` | 265 / 1,396 | 18.98% | 7,437 / 293,525 | 2.53% | 0 |
-| **Animation / CAS / Renderer** | `0x00570000–0x00740000` | 991 / 6,972 | 14.21% | 33,647 / 1,324,950 | 2.54% | 0 |
-| **Scripting / SACS / Routing / Audio** | `0x00740000–0x00930000` | 780 / 5,882 | 13.26% | 38,449 / 1,321,315 | 2.91% | 0 |
-| **Objects / World / Lot / Gameplay** | `0x00930000–0x00E44000` | 2,738 / 14,440 | 18.96% | 256,219 / 3,637,679 | 7.04% | 0 |
+| **Core Engine / EAIO / EAText / XML / T2K** | `0x00446000–0x00500000` | 311 / 2,491 | 12.48% | 10,960 / 450,068 | 2.44% | 0 |
+| **UTFWin / UI Core** | `0x00500000–0x00570000` | 270 / 1,396 | 19.34% | 8,112 / 293,525 | 2.76% | 0 |
+| **Animation / CAS / Renderer** | `0x00570000–0x00740000` | 1,021 / 6,972 | 14.64% | 40,643 / 1,324,950 | 3.07% | 0 |
+| **Scripting / SACS / Routing / Audio** | `0x00740000–0x00930000` | 816 / 5,882 | 13.87% | 44,885 / 1,321,315 | 3.40% | 0 |
+| **Objects / World / Lot / Gameplay** | `0x00930000–0x00E44000` | 2,818 / 14,440 | 19.52% | 273,432 / 3,637,679 | 7.52% | 0 |
 | **Embedded Mono VM / eglib / Boehm GC** | `0x00E44000–0x00EC2000` | 234 / 1,520 | 15.39% | 7,292 / 302,913 | 2.41% | 0 |
-| **Audio DSP / SND / Codecs** | `0x00EC2000–0x00F4A600` | 209 / 1,248 | 16.75% | 6,358 / 342,836 | 1.85% | 0 |
+| **Audio DSP / SND / Codecs** | `0x00EC2000–0x00F4A600` | 211 / 1,248 | 16.91% | 6,787 / 342,836 | 1.98% | 0 |
 | **Lua 5.1.4 / LuaXML / LuaSocket** | `0x00F4A600–0x00F6A500` | 113 / 609 | 18.56% | 4,684 / 80,629 | 5.81% | 0 |
 | **CRT / STL / Static Initializers** | `0x00F6A500–0x01000000` | 129 / 442 | 29.19% | 1,152 / 71,150 | 1.62% | 0 |
 
@@ -26,15 +26,15 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 
 | Subsystem | Functions | Code Bytes | Clean |
 | :--- | ---: | ---: | ---: |
-| `gameplay` | 1,754 | 225,453 | 0 |
+| `gameplay` | 1,834 | 242,666 | 0 |
 | `unassigned` | 2,425 | 59,391 | 0 |
-| `script_audio` | 387 | 27,609 | 0 |
-| `anim_cas_gfx` | 512 | 24,529 | 0 |
-| `core_libs` | 176 | 7,517 | 0 |
+| `script_audio` | 423 | 34,045 | 0 |
+| `anim_cas_gfx` | 542 | 31,525 | 0 |
+| `core_libs` | 182 | 8,631 | 0 |
 | `mono_vm` | 158 | 6,647 | 0 |
-| `audio_dsp` | 108 | 5,082 | 0 |
+| `audio_dsp` | 110 | 5,511 | 0 |
+| `utfwin_ui` | 142 | 5,192 | 0 |
 | `lua_runtime` | 106 | 4,542 | 0 |
-| `utfwin_ui` | 137 | 4,517 | 0 |
 | `media_codecs` | 35 | 1,011 | 0 |
 | `low_engine` | 22 | 803 | 0 |
 | `crt_stl` | 32 | 469 | 0 |
@@ -221,6 +221,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x004A0A40` | `sub_004A0A40` | `core_libs` | `core_libs` | 58 | `MATCH` | `src/core_libs/sub_004A0A40.cpp` |
 | `0x004A3890` | `sub_004A3890` | `core_libs` | `core_libs` | 47 | `MATCH` | `src/core_libs/sub_004A3890.cpp` |
 | `0x004A3A40` | `sub_004A3A40` | `core_libs` | `unassigned` | 16 | `MATCH` | `src/unassigned/sub_004A3A40.cpp` |
+| `0x004A5410` | `sub_004A5410` | `core_libs` | `core_libs` | 228 | `MATCH` | `src/core_libs/sub_004A5410.cpp` |
 | `0x004A6030` | `sub_004A6030` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004A6030.cpp` |
 | `0x004A6710` | `sub_004A6710` | `core_libs` | `unassigned` | 13 | `MATCH` | `src/unassigned/sub_004A6710.cpp` |
 | `0x004A69E0` | `sub_004A69E0` | `core_libs` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_004A69E0.cpp` |
@@ -240,7 +241,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x004AA970` | `sub_004AA970` | `core_libs` | `core_libs` | 116 | `MATCH` | `src/core_libs/sub_004AA970.cpp` |
 | `0x004AAFE0` | `sub_004AAFE0` | `core_libs` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_004AAFE0.cpp` |
 | `0x004AB060` | `sub_004AB060` | `core_libs` | `core_libs` | 13 | `MATCH` | `src/core_libs/sub_004AB060.cpp` |
+| `0x004AB1A0` | `sub_004AB1A0` | `core_libs` | `core_libs` | 135 | `MATCH` | `src/core_libs/sub_004AB1A0.cpp` |
 | `0x004AB5A0` | `sub_004AB5A0` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004AB5A0.cpp` |
+| `0x004AB890` | `sub_004AB890` | `core_libs` | `core_libs` | 189 | `MATCH` | `src/core_libs/sub_004AB890.cpp` |
 | `0x004ADBB0` | `sub_004ADBB0` | `core_libs` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_004ADBB0.cpp` |
 | `0x004AE420` | `sub_004AE420` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004AE420.cpp` |
 | `0x004AE440` | `sub_004AE440` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004AE440.cpp` |
@@ -250,6 +253,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x004AFD20` | `sub_004AFD20` | `core_libs` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_004AFD20.cpp` |
 | `0x004AFD30` | `sub_004AFD30` | `core_libs` | `unassigned` | 16 | `MATCH` | `src/unassigned/sub_004AFD30.cpp` |
 | `0x004AFF30` | `sub_004AFF30` | `core_libs` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_004AFF30.cpp` |
+| `0x004B13F0` | `sub_004B13F0` | `core_libs` | `core_libs` | 238 | `MATCH` | `src/core_libs/sub_004B13F0.cpp` |
 | `0x004B35A0` | `sub_004B35A0` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004B35A0.cpp` |
 | `0x004B3EC0` | `sub_004B3EC0` | `core_libs` | `core_libs` | 21 | `MATCH` | `src/core_libs/sub_004B3EC0.cpp` |
 | `0x004B47F0` | `sub_004B47F0` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004B47F0.cpp` |
@@ -288,6 +292,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x004D2F20` | `sub_004D2F20` | `core_libs` | `core_libs` | 82 | `MATCH` | `src/core_libs/sub_004D2F20.cpp` |
 | `0x004D2F80` | `sub_004D2F80` | `core_libs` | `core_libs` | 76 | `MATCH` | `src/core_libs/sub_004D2F80.cpp` |
 | `0x004D3050` | `sub_004D3050` | `core_libs` | `unassigned` | 47 | `MATCH` | `src/unassigned/sub_004D3050.cpp` |
+| `0x004D3180` | `sub_004D3180` | `core_libs` | `core_libs` | 135 | `MATCH` | `src/core_libs/sub_004D3180.cpp` |
+| `0x004D36F0` | `sub_004D36F0` | `core_libs` | `core_libs` | 189 | `MATCH` | `src/core_libs/sub_004D36F0.cpp` |
 | `0x004D37B0` | `sub_004D37B0` | `core_libs` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_004D37B0.cpp` |
 | `0x004D4060` | `sub_004D4060` | `core_libs` | `core_libs` | 34 | `MATCH` | `src/core_libs/sub_004D4060.cpp` |
 | `0x004D4090` | `sub_004D4090` | `core_libs` | `core_libs` | 85 | `MATCH` | `src/core_libs/sub_004D4090.cpp` |
@@ -535,8 +541,12 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x005239A0` | `sub_005239A0` | `utfwin_ui` | `unassigned` | 13 | `MATCH` | `src/unassigned/sub_005239A0.cpp` |
 | `0x005240B0` | `sub_005240B0` | `utfwin_ui` | `utfwin_ui` | 31 | `MATCH` | `src/utfwin_ui/sub_005240B0.cpp` |
 | `0x005241A0` | `sub_005241A0` | `utfwin_ui` | `utfwin_ui` | 35 | `MATCH` | `src/utfwin_ui/sub_005241A0.cpp` |
+| `0x00528A00` | `sub_00528A00` | `utfwin_ui` | `utfwin_ui` | 135 | `MATCH` | `src/utfwin_ui/sub_00528A00.cpp` |
+| `0x00528A90` | `sub_00528A90` | `utfwin_ui` | `utfwin_ui` | 135 | `MATCH` | `src/utfwin_ui/sub_00528A90.cpp` |
 | `0x005295A0` | `sub_005295A0` | `utfwin_ui` | `utfwin_ui` | 34 | `MATCH` | `src/utfwin_ui/sub_005295A0.cpp` |
 | `0x005295D0` | `sub_005295D0` | `utfwin_ui` | `utfwin_ui` | 34 | `MATCH` | `src/utfwin_ui/sub_005295D0.cpp` |
+| `0x0052ADD0` | `sub_0052ADD0` | `utfwin_ui` | `utfwin_ui` | 135 | `MATCH` | `src/utfwin_ui/sub_0052ADD0.cpp` |
+| `0x0052AE60` | `sub_0052AE60` | `utfwin_ui` | `utfwin_ui` | 135 | `MATCH` | `src/utfwin_ui/sub_0052AE60.cpp` |
 | `0x0052AF60` | `sub_0052AF60` | `utfwin_ui` | `utfwin_ui` | 34 | `MATCH` | `src/utfwin_ui/sub_0052AF60.cpp` |
 | `0x0052AF90` | `sub_0052AF90` | `utfwin_ui` | `utfwin_ui` | 34 | `MATCH` | `src/utfwin_ui/sub_0052AF90.cpp` |
 | `0x0052E390` | `sub_0052E390` | `utfwin_ui` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0052E390.cpp` |
@@ -599,6 +609,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0053D0D0` | `sub_0053D0D0` | `utfwin_ui` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_0053D0D0.cpp` |
 | `0x0053D180` | `sub_0053D180` | `utfwin_ui` | `utfwin_ui` | 38 | `MATCH` | `src/utfwin_ui/sub_0053D180.cpp` |
 | `0x0053D490` | `sub_0053D490` | `utfwin_ui` | `utfwin_ui` | 23 | `MATCH` | `src/utfwin_ui/sub_0053D490.cpp` |
+| `0x0053D6B0` | `sub_0053D6B0` | `utfwin_ui` | `utfwin_ui` | 135 | `MATCH` | `src/utfwin_ui/sub_0053D6B0.cpp` |
 | `0x0053D870` | `sub_0053D870` | `utfwin_ui` | `utfwin_ui` | 22 | `MATCH` | `src/utfwin_ui/sub_0053D870.cpp` |
 | `0x0053D990` | `sub_0053D990` | `utfwin_ui` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_0053D990.cpp` |
 | `0x0053DA70` | `sub_0053DA70` | `utfwin_ui` | `utfwin_ui` | 38 | `MATCH` | `src/utfwin_ui/sub_0053DA70.cpp` |
@@ -737,6 +748,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0057A6A0` | `sub_0057A6A0` | `anim_cas_gfx` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_0057A6A0.cpp` |
 | `0x0057A6B0` | `sub_0057A6B0` | `anim_cas_gfx` | `unassigned` | 36 | `MATCH` | `src/unassigned/sub_0057A6B0.cpp` |
 | `0x0057A940` | `sub_0057A940` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0057A940.cpp` |
+| `0x0057AA20` | `sub_0057AA20` | `anim_cas_gfx` | `anim_cas_gfx` | 228 | `MATCH` | `src/anim_cas_gfx/sub_0057AA20.cpp` |
+| `0x0057ABA0` | `sub_0057ABA0` | `anim_cas_gfx` | `anim_cas_gfx` | 305 | `MATCH` | `src/anim_cas_gfx/sub_0057ABA0.cpp` |
 | `0x0057AD10` | `sub_0057AD10` | `anim_cas_gfx` | `anim_cas_gfx` | 63 | `MATCH` | `src/anim_cas_gfx/sub_0057AD10.cpp` |
 | `0x0057AF00` | `sub_0057AF00` | `anim_cas_gfx` | `anim_cas_gfx` | 64 | `MATCH` | `src/anim_cas_gfx/sub_0057AF00.cpp` |
 | `0x0057BC10` | `sub_0057BC10` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0057BC10.cpp` |
@@ -899,6 +912,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x005A8C90` | `sub_005A8C90` | `anim_cas_gfx` | `anim_cas_gfx` | 61 | `MATCH` | `src/anim_cas_gfx/sub_005A8C90.cpp` |
 | `0x005A9BE0` | `sub_005A9BE0` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_005A9BE0.cpp` |
 | `0x005AA270` | `sub_005AA270` | `anim_cas_gfx` | `anim_cas_gfx` | 75 | `MATCH` | `src/anim_cas_gfx/sub_005AA270.cpp` |
+| `0x005AACC0` | `sub_005AACC0` | `anim_cas_gfx` | `anim_cas_gfx` | 371 | `MATCH` | `src/anim_cas_gfx/sub_005AACC0.cpp` |
 | `0x005AB300` | `sub_005AB300` | `anim_cas_gfx` | `anim_cas_gfx` | 317 | `MATCH` | `src/anim_cas_gfx/sub_005AB300.cpp` |
 | `0x005AC080` | `sub_005AC080` | `anim_cas_gfx` | `anim_cas_gfx` | 81 | `MATCH` | `src/anim_cas_gfx/sub_005AC080.cpp` |
 | `0x005AC990` | `sub_005AC990` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_005AC990.cpp` |
@@ -966,14 +980,19 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x005CA450` | `sub_005CA450` | `anim_cas_gfx` | `unassigned` | 36 | `MATCH` | `src/unassigned/sub_005CA450.cpp` |
 | `0x005CA540` | `sub_005CA540` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_005CA540.cpp` |
 | `0x005CC7C0` | `sub_005CC7C0` | `anim_cas_gfx` | `anim_cas_gfx` | 60 | `MATCH` | `src/anim_cas_gfx/sub_005CC7C0.cpp` |
+| `0x005CDBF0` | `sub_005CDBF0` | `anim_cas_gfx` | `anim_cas_gfx` | 228 | `MATCH` | `src/anim_cas_gfx/sub_005CDBF0.cpp` |
 | `0x005CEA40` | `sub_005CEA40` | `anim_cas_gfx` | `unassigned` | 4 | `MATCH` | `src/unassigned/sub_005CEA40.cpp` |
 | `0x005D1E70` | `sub_005D1E70` | `anim_cas_gfx` | `anim_cas_gfx` | 73 | `MATCH` | `src/anim_cas_gfx/sub_005D1E70.cpp` |
 | `0x005D2190` | `sub_005D2190` | `anim_cas_gfx` | `anim_cas_gfx` | 79 | `MATCH` | `src/anim_cas_gfx/sub_005D2190.cpp` |
 | `0x005D3510` | `sub_005D3510` | `anim_cas_gfx` | `anim_cas_gfx` | 66 | `MATCH` | `src/anim_cas_gfx/sub_005D3510.cpp` |
 | `0x005D36E0` | `sub_005D36E0` | `anim_cas_gfx` | `anim_cas_gfx` | 50 | `MATCH` | `src/anim_cas_gfx/sub_005D36E0.cpp` |
 | `0x005D3720` | `sub_005D3720` | `anim_cas_gfx` | `anim_cas_gfx` | 50 | `MATCH` | `src/anim_cas_gfx/sub_005D3720.cpp` |
+| `0x005D4AE0` | `sub_005D4AE0` | `anim_cas_gfx` | `anim_cas_gfx` | 228 | `MATCH` | `src/anim_cas_gfx/sub_005D4AE0.cpp` |
 | `0x005D4BD0` | `sub_005D4BD0` | `anim_cas_gfx` | `anim_cas_gfx` | 56 | `MATCH` | `src/anim_cas_gfx/sub_005D4BD0.cpp` |
+| `0x005D7900` | `sub_005D7900` | `anim_cas_gfx` | `anim_cas_gfx` | 345 | `MATCH` | `src/anim_cas_gfx/sub_005D7900.cpp` |
+| `0x005D7A60` | `sub_005D7A60` | `anim_cas_gfx` | `anim_cas_gfx` | 228 | `MATCH` | `src/anim_cas_gfx/sub_005D7A60.cpp` |
 | `0x005D7B50` | `sub_005D7B50` | `anim_cas_gfx` | `anim_cas_gfx` | 38 | `MATCH` | `src/anim_cas_gfx/sub_005D7B50.cpp` |
+| `0x005D9320` | `sub_005D9320` | `anim_cas_gfx` | `anim_cas_gfx` | 345 | `MATCH` | `src/anim_cas_gfx/sub_005D9320.cpp` |
 | `0x005D95B0` | `sub_005D95B0` | `anim_cas_gfx` | `anim_cas_gfx` | 50 | `MATCH` | `src/anim_cas_gfx/sub_005D95B0.cpp` |
 | `0x005D96E0` | `sub_005D96E0` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_005D96E0.cpp` |
 | `0x005DADF0` | `sub_005DADF0` | `anim_cas_gfx` | `anim_cas_gfx` | 60 | `MATCH` | `src/anim_cas_gfx/sub_005DADF0.cpp` |
@@ -991,10 +1010,15 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x005DFD30` | `sub_005DFD30` | `anim_cas_gfx` | `anim_cas_gfx` | 3 | `MATCH` | `src/anim_cas_gfx/sub_005DFD30.cpp` |
 | `0x005E0160` | `sub_005E0160` | `anim_cas_gfx` | `anim_cas_gfx` | 15 | `MATCH` | `src/anim_cas_gfx/sub_005E0160.cpp` |
 | `0x005E0170` | `sub_005E0170` | `anim_cas_gfx` | `anim_cas_gfx` | 32 | `MATCH` | `src/anim_cas_gfx/sub_005E0170.cpp` |
+| `0x005E34E0` | `sub_005E34E0` | `anim_cas_gfx` | `anim_cas_gfx` | 228 | `MATCH` | `src/anim_cas_gfx/sub_005E34E0.cpp` |
+| `0x005E3630` | `sub_005E3630` | `anim_cas_gfx` | `anim_cas_gfx` | 345 | `MATCH` | `src/anim_cas_gfx/sub_005E3630.cpp` |
 | `0x005E4F80` | `sub_005E4F80` | `anim_cas_gfx` | `anim_cas_gfx` | 24 | `MATCH` | `src/anim_cas_gfx/sub_005E4F80.cpp` |
 | `0x005E5A20` | `sub_005E5A20` | `anim_cas_gfx` | `anim_cas_gfx` | 48 | `MATCH` | `src/anim_cas_gfx/sub_005E5A20.cpp` |
 | `0x005E5DE0` | `sub_005E5DE0` | `anim_cas_gfx` | `anim_cas_gfx` | 52 | `MATCH` | `src/anim_cas_gfx/sub_005E5DE0.cpp` |
+| `0x005E5E90` | `sub_005E5E90` | `anim_cas_gfx` | `anim_cas_gfx` | 171 | `MATCH` | `src/anim_cas_gfx/sub_005E5E90.cpp` |
+| `0x005E6010` | `sub_005E6010` | `anim_cas_gfx` | `anim_cas_gfx` | 171 | `MATCH` | `src/anim_cas_gfx/sub_005E6010.cpp` |
 | `0x005E6420` | `sub_005E6420` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_005E6420.cpp` |
+| `0x005E65C0` | `sub_005E65C0` | `anim_cas_gfx` | `anim_cas_gfx` | 253 | `MATCH` | `src/anim_cas_gfx/sub_005E65C0.cpp` |
 | `0x005E6960` | `sub_005E6960` | `anim_cas_gfx` | `anim_cas_gfx` | 77 | `MATCH` | `src/anim_cas_gfx/sub_005E6960.cpp` |
 | `0x005E77B0` | `sub_005E77B0` | `anim_cas_gfx` | `unassigned` | 46 | `MATCH` | `src/unassigned/sub_005E77B0.cpp` |
 | `0x005E7810` | `sub_005E7810` | `anim_cas_gfx` | `unassigned` | 64 | `MATCH` | `src/unassigned/sub_005E7810.cpp` |
@@ -1126,6 +1150,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0061B100` | `sub_0061B100` | `anim_cas_gfx` | `anim_cas_gfx` | 56 | `MATCH` | `src/anim_cas_gfx/sub_0061B100.cpp` |
 | `0x0061B270` | `sub_0061B270` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_0061B270.cpp` |
 | `0x0061C150` | `sub_0061C150` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_0061C150.cpp` |
+| `0x0061C1E0` | `sub_0061C1E0` | `anim_cas_gfx` | `anim_cas_gfx` | 135 | `MATCH` | `src/anim_cas_gfx/sub_0061C1E0.cpp` |
 | `0x0061C330` | `sub_0061C330` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_0061C330.cpp` |
 | `0x0061EB20` | `sub_0061EB20` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0061EB20.cpp` |
 | `0x0061EE60` | `sub_0061EE60` | `anim_cas_gfx` | `unassigned` | 45 | `MATCH` | `src/unassigned/sub_0061EE60.cpp` |
@@ -1175,6 +1200,10 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00626AA0` | `sub_00626AA0` | `anim_cas_gfx` | `anim_cas_gfx` | 76 | `MATCH` | `src/anim_cas_gfx/sub_00626AA0.cpp` |
 | `0x00626EC0` | `sub_00626EC0` | `anim_cas_gfx` | `unassigned` | 33 | `MATCH` | `src/unassigned/sub_00626EC0.cpp` |
 | `0x00627190` | `sub_00627190` | `anim_cas_gfx` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_00627190.cpp` |
+| `0x00628110` | `sub_00628110` | `anim_cas_gfx` | `anim_cas_gfx` | 135 | `MATCH` | `src/anim_cas_gfx/sub_00628110.cpp` |
+| `0x00628340` | `sub_00628340` | `anim_cas_gfx` | `anim_cas_gfx` | 135 | `MATCH` | `src/anim_cas_gfx/sub_00628340.cpp` |
+| `0x006283D0` | `sub_006283D0` | `anim_cas_gfx` | `anim_cas_gfx` | 146 | `MATCH` | `src/anim_cas_gfx/sub_006283D0.cpp` |
+| `0x006286F0` | `sub_006286F0` | `anim_cas_gfx` | `anim_cas_gfx` | 146 | `MATCH` | `src/anim_cas_gfx/sub_006286F0.cpp` |
 | `0x00628810` | `sub_00628810` | `anim_cas_gfx` | `anim_cas_gfx` | 44 | `MATCH` | `src/anim_cas_gfx/sub_00628810.cpp` |
 | `0x00628A40` | `sub_00628A40` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00628A40.cpp` |
 | `0x00628E30` | `sub_00628E30` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_00628E30.cpp` |
@@ -1232,6 +1261,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0066FA50` | `sub_0066FA50` | `anim_cas_gfx` | `anim_cas_gfx` | 60 | `MATCH` | `src/anim_cas_gfx/sub_0066FA50.cpp` |
 | `0x0066FB00` | `sub_0066FB00` | `anim_cas_gfx` | `anim_cas_gfx` | 50 | `MATCH` | `src/anim_cas_gfx/sub_0066FB00.cpp` |
 | `0x006712C0` | `sub_006712C0` | `anim_cas_gfx` | `anim_cas_gfx` | 81 | `MATCH` | `src/anim_cas_gfx/sub_006712C0.cpp` |
+| `0x00671320` | `sub_00671320` | `anim_cas_gfx` | `anim_cas_gfx` | 171 | `MATCH` | `src/anim_cas_gfx/sub_00671320.cpp` |
+| `0x006713D0` | `sub_006713D0` | `anim_cas_gfx` | `anim_cas_gfx` | 197 | `MATCH` | `src/anim_cas_gfx/sub_006713D0.cpp` |
 | `0x00671BB0` | `sub_00671BB0` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_00671BB0.cpp` |
 | `0x006735C0` | `sub_006735C0` | `anim_cas_gfx` | `unassigned` | 8 | `MATCH` | `src/unassigned/sub_006735C0.cpp` |
 | `0x00673BD0` | `sub_00673BD0` | `anim_cas_gfx` | `anim_cas_gfx` | 30 | `MATCH` | `src/anim_cas_gfx/sub_00673BD0.cpp` |
@@ -1257,6 +1288,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00686E90` | `sub_00686E90` | `anim_cas_gfx` | `anim_cas_gfx` | 49 | `MATCH` | `src/anim_cas_gfx/sub_00686E90.cpp` |
 | `0x006871B0` | `sub_006871B0` | `anim_cas_gfx` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_006871B0.cpp` |
 | `0x00687290` | `sub_00687290` | `anim_cas_gfx` | `anim_cas_gfx` | 46 | `MATCH` | `src/anim_cas_gfx/sub_00687290.cpp` |
+| `0x00687470` | `sub_00687470` | `anim_cas_gfx` | `anim_cas_gfx` | 364 | `MATCH` | `src/anim_cas_gfx/sub_00687470.cpp` |
 | `0x006876E0` | `sub_006876E0` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_006876E0.cpp` |
 | `0x006879A0` | `sub_006879A0` | `anim_cas_gfx` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_006879A0.cpp` |
 | `0x00687C50` | `sub_00687C50` | `anim_cas_gfx` | `unassigned` | 46 | `MATCH` | `src/unassigned/sub_00687C50.cpp` |
@@ -1308,6 +1340,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00694140` | `sub_00694140` | `anim_cas_gfx` | `anim_cas_gfx` | 8 | `MATCH` | `src/anim_cas_gfx/sub_00694140.cpp` |
 | `0x00694150` | `sub_00694150` | `anim_cas_gfx` | `anim_cas_gfx` | 8 | `MATCH` | `src/anim_cas_gfx/sub_00694150.cpp` |
 | `0x006946A0` | `sub_006946A0` | `anim_cas_gfx` | `anim_cas_gfx` | 42 | `MATCH` | `src/anim_cas_gfx/sub_006946A0.cpp` |
+| `0x00694770` | `sub_00694770` | `anim_cas_gfx` | `anim_cas_gfx` | 364 | `MATCH` | `src/anim_cas_gfx/sub_00694770.cpp` |
 | `0x00694920` | `sub_00694920` | `anim_cas_gfx` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_00694920.cpp` |
 | `0x006972A0` | `sub_006972A0` | `anim_cas_gfx` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_006972A0.cpp` |
 | `0x00699090` | `sub_00699090` | `anim_cas_gfx` | `anim_cas_gfx` | 54 | `MATCH` | `src/anim_cas_gfx/sub_00699090.cpp` |
@@ -1327,6 +1360,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0069EB50` | `sub_0069EB50` | `anim_cas_gfx` | `anim_cas_gfx` | 31 | `MATCH` | `src/anim_cas_gfx/sub_0069EB50.cpp` |
 | `0x0069FC10` | `sub_0069FC10` | `anim_cas_gfx` | `anim_cas_gfx` | 15 | `MATCH` | `src/anim_cas_gfx/sub_0069FC10.cpp` |
 | `0x006A18A0` | `sub_006A18A0` | `anim_cas_gfx` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_006A18A0.cpp` |
+| `0x006A1BE0` | `sub_006A1BE0` | `anim_cas_gfx` | `anim_cas_gfx` | 135 | `MATCH` | `src/anim_cas_gfx/sub_006A1BE0.cpp` |
 | `0x006A3040` | `sub_006A3040` | `anim_cas_gfx` | `anim_cas_gfx` | 99 | `MATCH` | `src/anim_cas_gfx/sub_006A3040.cpp` |
 | `0x006A4260` | `sub_006A4260` | `anim_cas_gfx` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_006A4260.cpp` |
 | `0x006A42D0` | `sub_006A42D0` | `anim_cas_gfx` | `anim_cas_gfx` | 27 | `MATCH` | `src/anim_cas_gfx/sub_006A42D0.cpp` |
@@ -1474,6 +1508,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x006DAF10` | `sub_006DAF10` | `anim_cas_gfx` | `anim_cas_gfx` | 12 | `MATCH` | `src/anim_cas_gfx/sub_006DAF10.cpp` |
 | `0x006DAFC0` | `sub_006DAFC0` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_006DAFC0.cpp` |
 | `0x006DB150` | `sub_006DB150` | `anim_cas_gfx` | `anim_cas_gfx` | 51 | `MATCH` | `src/anim_cas_gfx/sub_006DB150.cpp` |
+| `0x006DB260` | `sub_006DB260` | `anim_cas_gfx` | `anim_cas_gfx` | 135 | `MATCH` | `src/anim_cas_gfx/sub_006DB260.cpp` |
+| `0x006DB2F0` | `sub_006DB2F0` | `anim_cas_gfx` | `anim_cas_gfx` | 189 | `MATCH` | `src/anim_cas_gfx/sub_006DB2F0.cpp` |
 | `0x006DB7E0` | `sub_006DB7E0` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_006DB7E0.cpp` |
 | `0x006DB800` | `sub_006DB800` | `anim_cas_gfx` | `unassigned` | 12 | `MATCH` | `src/unassigned/sub_006DB800.cpp` |
 | `0x006DB810` | `sub_006DB810` | `anim_cas_gfx` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_006DB810.cpp` |
@@ -1580,6 +1616,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x006FDE10` | `sub_006FDE10` | `anim_cas_gfx` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_006FDE10.cpp` |
 | `0x006FDE20` | `sub_006FDE20` | `anim_cas_gfx` | `unassigned` | 16 | `MATCH` | `src/unassigned/sub_006FDE20.cpp` |
 | `0x006FDF20` | `sub_006FDF20` | `anim_cas_gfx` | `anim_cas_gfx` | 26 | `MATCH` | `src/anim_cas_gfx/sub_006FDF20.cpp` |
+| `0x00700930` | `sub_00700930` | `anim_cas_gfx` | `anim_cas_gfx` | 171 | `MATCH` | `src/anim_cas_gfx/sub_00700930.cpp` |
+| `0x007018B0` | `sub_007018B0` | `anim_cas_gfx` | `anim_cas_gfx` | 171 | `MATCH` | `src/anim_cas_gfx/sub_007018B0.cpp` |
 | `0x00703C90` | `sub_00703C90` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00703C90.cpp` |
 | `0x007057A0` | `sub_007057A0` | `anim_cas_gfx` | `anim_cas_gfx` | 5 | `MATCH` | `src/anim_cas_gfx/sub_007057A0.cpp` |
 | `0x007098C0` | `sub_007098C0` | `anim_cas_gfx` | `anim_cas_gfx` | 38 | `MATCH` | `src/anim_cas_gfx/sub_007098C0.cpp` |
@@ -1633,7 +1671,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00724390` | `sub_00724390` | `anim_cas_gfx` | `unassigned` | 9 | `MATCH` | `src/unassigned/sub_00724390.cpp` |
 | `0x00724810` | `sub_00724810` | `anim_cas_gfx` | `anim_cas_gfx` | 45 | `MATCH` | `src/anim_cas_gfx/sub_00724810.cpp` |
 | `0x007249D0` | `sub_007249D0` | `anim_cas_gfx` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_007249D0.cpp` |
+| `0x00724B40` | `sub_00724B40` | `anim_cas_gfx` | `anim_cas_gfx` | 364 | `MATCH` | `src/anim_cas_gfx/sub_00724B40.cpp` |
 | `0x00725A60` | `sub_00725A60` | `anim_cas_gfx` | `anim_cas_gfx` | 13 | `MATCH` | `src/anim_cas_gfx/sub_00725A60.cpp` |
+| `0x00725F50` | `sub_00725F50` | `anim_cas_gfx` | `anim_cas_gfx` | 364 | `MATCH` | `src/anim_cas_gfx/sub_00725F50.cpp` |
 | `0x007260E0` | `sub_007260E0` | `anim_cas_gfx` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_007260E0.cpp` |
 | `0x00727220` | `sub_00727220` | `anim_cas_gfx` | `unassigned` | 4 | `MATCH` | `src/unassigned/sub_00727220.cpp` |
 | `0x00727280` | `sub_00727280` | `anim_cas_gfx` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_00727280.cpp` |
@@ -1649,6 +1689,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0072A9D0` | `sub_0072A9D0` | `anim_cas_gfx` | `unassigned` | 27 | `MATCH` | `src/unassigned/sub_0072A9D0.cpp` |
 | `0x0072AA30` | `sub_0072AA30` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0072AA30.cpp` |
 | `0x0072AF40` | `sub_0072AF40` | `anim_cas_gfx` | `anim_cas_gfx` | 52 | `MATCH` | `src/anim_cas_gfx/sub_0072AF40.cpp` |
+| `0x0072B710` | `sub_0072B710` | `anim_cas_gfx` | `anim_cas_gfx` | 228 | `MATCH` | `src/anim_cas_gfx/sub_0072B710.cpp` |
 | `0x0072B9D0` | `sub_0072B9D0` | `anim_cas_gfx` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0072B9D0.cpp` |
 | `0x0072BB60` | `sub_0072BB60` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_0072BB60.cpp` |
 | `0x0072BB90` | `sub_0072BB90` | `anim_cas_gfx` | `anim_cas_gfx` | 34 | `MATCH` | `src/anim_cas_gfx/sub_0072BB90.cpp` |
@@ -1747,9 +1788,11 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00760350` | `sub_00760350` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00760350.cpp` |
 | `0x007672C0` | `sub_007672C0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_007672C0.cpp` |
 | `0x00767550` | `sub_00767550` | `script_audio` | `script_audio` | 62 | `MATCH` | `src/script_audio/sub_00767550.cpp` |
+| `0x00767930` | `sub_00767930` | `script_audio` | `script_audio` | 456 | `MATCH` | `src/script_audio/sub_00767930.cpp` |
 | `0x007683F0` | `sub_007683F0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_007683F0.cpp` |
 | `0x007685D0` | `sub_007685D0` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_007685D0.cpp` |
 | `0x00768600` | `sub_00768600` | `script_audio` | `script_audio` | 319 | `MATCH` | `src/script_audio/sub_00768600.cpp` |
+| `0x00768BD0` | `sub_00768BD0` | `script_audio` | `script_audio` | 475 | `MATCH` | `src/script_audio/sub_00768BD0.cpp` |
 | `0x007690C0` | `sub_007690C0` | `script_audio` | `script_audio` | 35 | `MATCH` | `src/script_audio/sub_007690C0.cpp` |
 | `0x007692A0` | `sub_007692A0` | `script_audio` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_007692A0.cpp` |
 | `0x007692B0` | `sub_007692B0` | `script_audio` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_007692B0.cpp` |
@@ -1853,7 +1896,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x007890D0` | `sub_007890D0` | `script_audio` | `unassigned` | 43 | `MATCH` | `src/unassigned/sub_007890D0.cpp` |
 | `0x0078E770` | `sub_0078E770` | `script_audio` | `script_audio` | 26 | `MATCH` | `src/script_audio/sub_0078E770.cpp` |
 | `0x00792F90` | `sub_00792F90` | `script_audio` | `script_audio` | 27 | `MATCH` | `src/script_audio/sub_00792F90.cpp` |
+| `0x007951A0` | `sub_007951A0` | `script_audio` | `script_audio` | 370 | `MATCH` | `src/script_audio/sub_007951A0.cpp` |
 | `0x00797340` | `sub_00797340` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_00797340.cpp` |
+| `0x00797370` | `sub_00797370` | `script_audio` | `script_audio` | 420 | `MATCH` | `src/script_audio/sub_00797370.cpp` |
 | `0x00798DD0` | `sub_00798DD0` | `script_audio` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_00798DD0.cpp` |
 | `0x007990F0` | `sub_007990F0` | `script_audio` | `script_audio` | 22 | `MATCH` | `src/script_audio/sub_007990F0.cpp` |
 | `0x007991F0` | `sub_007991F0` | `script_audio` | `script_audio` | 29 | `MATCH` | `src/script_audio/sub_007991F0.cpp` |
@@ -2000,6 +2045,12 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x007D7CF0` | `sub_007D7CF0` | `script_audio` | `script_audio` | 222 | `MATCH` | `src/script_audio/sub_007D7CF0.cpp` |
 | `0x007D7DD0` | `sub_007D7DD0` | `script_audio` | `script_audio` | 222 | `MATCH` | `src/script_audio/sub_007D7DD0.cpp` |
 | `0x007D7EB0` | `sub_007D7EB0` | `script_audio` | `script_audio` | 222 | `MATCH` | `src/script_audio/sub_007D7EB0.cpp` |
+| `0x007D8870` | `sub_007D8870` | `script_audio` | `script_audio` | 232 | `MATCH` | `src/script_audio/sub_007D8870.cpp` |
+| `0x007D8960` | `sub_007D8960` | `script_audio` | `script_audio` | 232 | `MATCH` | `src/script_audio/sub_007D8960.cpp` |
+| `0x007D8A50` | `sub_007D8A50` | `script_audio` | `script_audio` | 232 | `MATCH` | `src/script_audio/sub_007D8A50.cpp` |
+| `0x007D8B40` | `sub_007D8B40` | `script_audio` | `script_audio` | 232 | `MATCH` | `src/script_audio/sub_007D8B40.cpp` |
+| `0x007D8C30` | `sub_007D8C30` | `script_audio` | `script_audio` | 232 | `MATCH` | `src/script_audio/sub_007D8C30.cpp` |
+| `0x007D8D20` | `sub_007D8D20` | `script_audio` | `script_audio` | 232 | `MATCH` | `src/script_audio/sub_007D8D20.cpp` |
 | `0x007D9380` | `sub_007D9380` | `script_audio` | `unassigned` | 32 | `MATCH` | `src/unassigned/sub_007D9380.cpp` |
 | `0x007D97F0` | `sub_007D97F0` | `script_audio` | `script_audio` | 25 | `MATCH` | `src/script_audio/sub_007D97F0.cpp` |
 | `0x007D99C0` | `sub_007D99C0` | `script_audio` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_007D99C0.cpp` |
@@ -2080,7 +2131,10 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x007EC080` | `sub_007EC080` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_007EC080.cpp` |
 | `0x007ECC90` | `sub_007ECC90` | `script_audio` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_007ECC90.cpp` |
 | `0x007ECCA0` | `sub_007ECCA0` | `script_audio` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_007ECCA0.cpp` |
+| `0x007ED020` | `sub_007ED020` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_007ED020.cpp` |
+| `0x007ED200` | `sub_007ED200` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_007ED200.cpp` |
 | `0x007ED290` | `sub_007ED290` | `script_audio` | `script_audio` | 10 | `MATCH` | `src/script_audio/sub_007ED290.cpp` |
+| `0x007ED2A0` | `sub_007ED2A0` | `script_audio` | `script_audio` | 189 | `MATCH` | `src/script_audio/sub_007ED2A0.cpp` |
 | `0x007EDC10` | `sub_007EDC10` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_007EDC10.cpp` |
 | `0x007EE0A0` | `sub_007EE0A0` | `script_audio` | `script_audio` | 42 | `MATCH` | `src/script_audio/sub_007EE0A0.cpp` |
 | `0x007EFE00` | `sub_007EFE00` | `script_audio` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_007EFE00.cpp` |
@@ -2155,6 +2209,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0081CC40` | `sub_0081CC40` | `script_audio` | `unassigned` | 109 | `MATCH` | `src/unassigned/sub_0081CC40.cpp` |
 | `0x0081CCB0` | `sub_0081CCB0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0081CCB0.cpp` |
 | `0x0081CFB0` | `sub_0081CFB0` | `script_audio` | `script_audio` | 87 | `MATCH` | `src/script_audio/sub_0081CFB0.cpp` |
+| `0x0081F710` | `sub_0081F710` | `script_audio` | `script_audio` | 171 | `MATCH` | `src/script_audio/sub_0081F710.cpp` |
 | `0x0081FC30` | `sub_0081FC30` | `script_audio` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_0081FC30.cpp` |
 | `0x00820630` | `sub_00820630` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00820630.cpp` |
 | `0x00822980` | `sub_00822980` | `script_audio` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_00822980.cpp` |
@@ -2199,6 +2254,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0083DD70` | `sub_0083DD70` | `script_audio` | `script_audio` | 102 | `MATCH` | `src/script_audio/sub_0083DD70.cpp` |
 | `0x0083F5F0` | `sub_0083F5F0` | `script_audio` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_0083F5F0.cpp` |
 | `0x0083F740` | `sub_0083F740` | `script_audio` | `script_audio` | 39 | `MATCH` | `src/script_audio/sub_0083F740.cpp` |
+| `0x0083FCB0` | `sub_0083FCB0` | `script_audio` | `script_audio` | 158 | `MATCH` | `src/script_audio/sub_0083FCB0.cpp` |
+| `0x0083FD50` | `sub_0083FD50` | `script_audio` | `script_audio` | 158 | `MATCH` | `src/script_audio/sub_0083FD50.cpp` |
+| `0x0083FDF0` | `sub_0083FDF0` | `script_audio` | `script_audio` | 158 | `MATCH` | `src/script_audio/sub_0083FDF0.cpp` |
 | `0x00846880` | `sub_00846880` | `script_audio` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_00846880.cpp` |
 | `0x00846890` | `sub_00846890` | `script_audio` | `unassigned` | 36 | `MATCH` | `src/unassigned/sub_00846890.cpp` |
 | `0x00847770` | `sub_00847770` | `script_audio` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_00847770.cpp` |
@@ -2232,6 +2290,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00863EB0` | `sub_00863EB0` | `script_audio` | `script_audio` | 61 | `MATCH` | `src/script_audio/sub_00863EB0.cpp` |
 | `0x00865290` | `sub_00865290` | `script_audio` | `unassigned` | 54 | `MATCH` | `src/unassigned/sub_00865290.cpp` |
 | `0x00865690` | `sub_00865690` | `script_audio` | `script_audio` | 22 | `MATCH` | `src/script_audio/sub_00865690.cpp` |
+| `0x008670A0` | `sub_008670A0` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_008670A0.cpp` |
+| `0x008680D0` | `sub_008680D0` | `script_audio` | `script_audio` | 189 | `MATCH` | `src/script_audio/sub_008680D0.cpp` |
 | `0x00868650` | `sub_00868650` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00868650.cpp` |
 | `0x00868B00` | `sub_00868B00` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00868B00.cpp` |
 | `0x00868E40` | `sub_00868E40` | `script_audio` | `unassigned` | 16 | `MATCH` | `src/unassigned/sub_00868E40.cpp` |
@@ -2271,6 +2331,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x008701B0` | `sub_008701B0` | `script_audio` | `unassigned` | 39 | `MATCH` | `src/unassigned/sub_008701B0.cpp` |
 | `0x008701E0` | `sub_008701E0` | `script_audio` | `unassigned` | 37 | `MATCH` | `src/unassigned/sub_008701E0.cpp` |
 | `0x00870660` | `sub_00870660` | `script_audio` | `unassigned` | 37 | `MATCH` | `src/unassigned/sub_00870660.cpp` |
+| `0x00871800` | `sub_00871800` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_00871800.cpp` |
+| `0x00871890` | `sub_00871890` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_00871890.cpp` |
 | `0x00871B30` | `sub_00871B30` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_00871B30.cpp` |
 | `0x00871B60` | `sub_00871B60` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_00871B60.cpp` |
 | `0x00871C20` | `sub_00871C20` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00871C20.cpp` |
@@ -2288,6 +2350,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00875A60` | `sub_00875A60` | `script_audio` | `script_audio` | 16 | `MATCH` | `src/script_audio/sub_00875A60.cpp` |
 | `0x00875A70` | `sub_00875A70` | `script_audio` | `script_audio` | 18 | `MATCH` | `src/script_audio/sub_00875A70.cpp` |
 | `0x00875A90` | `sub_00875A90` | `script_audio` | `script_audio` | 16 | `MATCH` | `src/script_audio/sub_00875A90.cpp` |
+| `0x00875AA0` | `sub_00875AA0` | `script_audio` | `script_audio` | 43 | `MATCH` | `src/script_audio/sub_00875AA0.cpp` |
+| `0x00875AD0` | `sub_00875AD0` | `script_audio` | `script_audio` | 43 | `MATCH` | `src/script_audio/sub_00875AD0.cpp` |
 | `0x00875CC0` | `sub_00875CC0` | `script_audio` | `script_audio` | 53 | `MATCH` | `src/script_audio/sub_00875CC0.cpp` |
 | `0x00876BC0` | `sub_00876BC0` | `script_audio` | `unassigned` | 36 | `MATCH` | `src/unassigned/sub_00876BC0.cpp` |
 | `0x00877140` | `sub_00877140` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00877140.cpp` |
@@ -2308,7 +2372,10 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00881F40` | `sub_00881F40` | `script_audio` | `unassigned` | 36 | `MATCH` | `src/unassigned/sub_00881F40.cpp` |
 | `0x00881FC0` | `sub_00881FC0` | `script_audio` | `unassigned` | 4 | `MATCH` | `src/unassigned/sub_00881FC0.cpp` |
 | `0x00881FD0` | `sub_00881FD0` | `script_audio` | `unassigned` | 43 | `MATCH` | `src/unassigned/sub_00881FD0.cpp` |
+| `0x00882210` | `sub_00882210` | `script_audio` | `script_audio` | 43 | `MATCH` | `src/script_audio/sub_00882210.cpp` |
 | `0x00882890` | `sub_00882890` | `script_audio` | `unassigned` | 119 | `MATCH` | `src/unassigned/sub_00882890.cpp` |
+| `0x00882A50` | `sub_00882A50` | `script_audio` | `script_audio` | 95 | `MATCH` | `src/script_audio/sub_00882A50.cpp` |
+| `0x00882B60` | `sub_00882B60` | `script_audio` | `script_audio` | 95 | `MATCH` | `src/script_audio/sub_00882B60.cpp` |
 | `0x00882DD0` | `sub_00882DD0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00882DD0.cpp` |
 | `0x00882F40` | `sub_00882F40` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00882F40.cpp` |
 | `0x00883080` | `sub_00883080` | `script_audio` | `script_audio` | 31 | `MATCH` | `src/script_audio/sub_00883080.cpp` |
@@ -2326,10 +2393,15 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0088A9F0` | `sub_0088A9F0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0088A9F0.cpp` |
 | `0x0088CB70` | `sub_0088CB70` | `script_audio` | `script_audio` | 5 | `MATCH` | `src/script_audio/sub_0088CB70.cpp` |
 | `0x0088E420` | `sub_0088E420` | `script_audio` | `unassigned` | 69 | `MATCH` | `src/unassigned/sub_0088E420.cpp` |
+| `0x0088E510` | `sub_0088E510` | `script_audio` | `script_audio` | 95 | `MATCH` | `src/script_audio/sub_0088E510.cpp` |
+| `0x0088E610` | `sub_0088E610` | `script_audio` | `script_audio` | 95 | `MATCH` | `src/script_audio/sub_0088E610.cpp` |
+| `0x0088E780` | `sub_0088E780` | `script_audio` | `script_audio` | 95 | `MATCH` | `src/script_audio/sub_0088E780.cpp` |
+| `0x0088E880` | `sub_0088E880` | `script_audio` | `script_audio` | 95 | `MATCH` | `src/script_audio/sub_0088E880.cpp` |
 | `0x0088F920` | `sub_0088F920` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0088F920.cpp` |
 | `0x0088FBF0` | `sub_0088FBF0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0088FBF0.cpp` |
 | `0x008931D0` | `sub_008931D0` | `script_audio` | `script_audio` | 56 | `MATCH` | `src/script_audio/sub_008931D0.cpp` |
 | `0x00893210` | `sub_00893210` | `script_audio` | `script_audio` | 50 | `MATCH` | `src/script_audio/sub_00893210.cpp` |
+| `0x00893630` | `sub_00893630` | `script_audio` | `script_audio` | 43 | `MATCH` | `src/script_audio/sub_00893630.cpp` |
 | `0x00893930` | `sub_00893930` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00893930.cpp` |
 | `0x00893EA0` | `sub_00893EA0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00893EA0.cpp` |
 | `0x00894540` | `sub_00894540` | `script_audio` | `unassigned` | 18 | `MATCH` | `src/unassigned/sub_00894540.cpp` |
@@ -2387,10 +2459,12 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x008B26D0` | `sub_008B26D0` | `script_audio` | `script_audio` | 70 | `MATCH` | `src/script_audio/sub_008B26D0.cpp` |
 | `0x008B42E0` | `sub_008B42E0` | `script_audio` | `script_audio` | 64 | `MATCH` | `src/script_audio/sub_008B42E0.cpp` |
 | `0x008B4610` | `sub_008B4610` | `script_audio` | `script_audio` | 43 | `MATCH` | `src/script_audio/sub_008B4610.cpp` |
+| `0x008B5800` | `sub_008B5800` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_008B5800.cpp` |
 | `0x008B6E60` | `sub_008B6E60` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_008B6E60.cpp` |
 | `0x008B6E90` | `sub_008B6E90` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_008B6E90.cpp` |
 | `0x008B6EC0` | `sub_008B6EC0` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_008B6EC0.cpp` |
 | `0x008B6EF0` | `sub_008B6EF0` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_008B6EF0.cpp` |
+| `0x008B75B0` | `sub_008B75B0` | `script_audio` | `script_audio` | 189 | `MATCH` | `src/script_audio/sub_008B75B0.cpp` |
 | `0x008BCAC0` | `sub_008BCAC0` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_008BCAC0.cpp` |
 | `0x008C0F30` | `sub_008C0F30` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_008C0F30.cpp` |
 | `0x008C1D60` | `sub_008C1D60` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_008C1D60.cpp` |
@@ -2467,6 +2541,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00925840` | `sub_00925840` | `script_audio` | `script_audio` | 34 | `MATCH` | `src/script_audio/sub_00925840.cpp` |
 | `0x00925DA0` | `sub_00925DA0` | `script_audio` | `script_audio` | 60 | `MATCH` | `src/script_audio/sub_00925DA0.cpp` |
 | `0x00925DE0` | `sub_00925DE0` | `script_audio` | `script_audio` | 50 | `MATCH` | `src/script_audio/sub_00925DE0.cpp` |
+| `0x00926650` | `sub_00926650` | `script_audio` | `script_audio` | 135 | `MATCH` | `src/script_audio/sub_00926650.cpp` |
+| `0x00926E70` | `sub_00926E70` | `script_audio` | `script_audio` | 171 | `MATCH` | `src/script_audio/sub_00926E70.cpp` |
+| `0x00926F20` | `sub_00926F20` | `script_audio` | `script_audio` | 253 | `MATCH` | `src/script_audio/sub_00926F20.cpp` |
 | `0x00927170` | `sub_00927170` | `script_audio` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00927170.cpp` |
 | `0x00927420` | `sub_00927420` | `script_audio` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_00927420.cpp` |
 | `0x0092C610` | `sub_0092C610` | `script_audio` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_0092C610.cpp` |
@@ -2541,6 +2618,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00949DB0` | `sub_00949DB0` | `gameplay` | `unassigned` | 4 | `MATCH` | `src/unassigned/sub_00949DB0.cpp` |
 | `0x0094A250` | `sub_0094A250` | `gameplay` | `unassigned` | 46 | `MATCH` | `src/unassigned/sub_0094A250.cpp` |
 | `0x0094A2B0` | `sub_0094A2B0` | `gameplay` | `unassigned` | 15 | `MATCH` | `src/unassigned/sub_0094A2B0.cpp` |
+| `0x0094B140` | `sub_0094B140` | `gameplay` | `gameplay` | 146 | `MATCH` | `src/gameplay/sub_0094B140.cpp` |
 | `0x0094D9C0` | `sub_0094D9C0` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_0094D9C0.cpp` |
 | `0x0094E6B0` | `sub_0094E6B0` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_0094E6B0.cpp` |
 | `0x0094EDE0` | `sub_0094EDE0` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_0094EDE0.cpp` |
@@ -2576,6 +2654,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x0095BC20` | `sub_0095BC20` | `gameplay` | `gameplay` | 11 | `MATCH` | `src/gameplay/sub_0095BC20.cpp` |
 | `0x0095BE70` | `sub_0095BE70` | `gameplay` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_0095BE70.cpp` |
 | `0x0095C5F0` | `sub_0095C5F0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0095C5F0.cpp` |
+| `0x0095E9E0` | `sub_0095E9E0` | `gameplay` | `gameplay` | 135 | `MATCH` | `src/gameplay/sub_0095E9E0.cpp` |
+| `0x0095EA70` | `sub_0095EA70` | `gameplay` | `gameplay` | 189 | `MATCH` | `src/gameplay/sub_0095EA70.cpp` |
 | `0x0095F1A0` | `sub_0095F1A0` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_0095F1A0.cpp` |
 | `0x0095F720` | `sub_0095F720` | `gameplay` | `gameplay` | 17 | `MATCH` | `src/gameplay/sub_0095F720.cpp` |
 | `0x0095F740` | `sub_0095F740` | `gameplay` | `gameplay` | 22 | `MATCH` | `src/gameplay/sub_0095F740.cpp` |
@@ -2637,7 +2717,10 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00987EF0` | `sub_00987EF0` | `gameplay` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_00987EF0.cpp` |
 | `0x00987F50` | `sub_00987F50` | `gameplay` | `unassigned` | 11 | `MATCH` | `src/unassigned/sub_00987F50.cpp` |
 | `0x00988810` | `sub_00988810` | `gameplay` | `gameplay` | 56 | `MATCH` | `src/gameplay/sub_00988810.cpp` |
+| `0x0098AC60` | `sub_0098AC60` | `gameplay` | `gameplay` | 135 | `MATCH` | `src/gameplay/sub_0098AC60.cpp` |
 | `0x0098B530` | `sub_0098B530` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_0098B530.cpp` |
+| `0x00991BA0` | `sub_00991BA0` | `gameplay` | `gameplay` | 95 | `MATCH` | `src/gameplay/sub_00991BA0.cpp` |
+| `0x00991CA0` | `sub_00991CA0` | `gameplay` | `gameplay` | 95 | `MATCH` | `src/gameplay/sub_00991CA0.cpp` |
 | `0x00991E30` | `sub_00991E30` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00991E30.cpp` |
 | `0x009924A0` | `sub_009924A0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_009924A0.cpp` |
 | `0x00993190` | `sub_00993190` | `gameplay` | `unassigned` | 16 | `MATCH` | `src/unassigned/sub_00993190.cpp` |
@@ -2647,6 +2730,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00996210` | `sub_00996210` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_00996210.cpp` |
 | `0x00996220` | `sub_00996220` | `gameplay` | `gameplay` | 25 | `MATCH` | `src/gameplay/sub_00996220.cpp` |
 | `0x00997130` | `sub_00997130` | `gameplay` | `gameplay` | 61 | `MATCH` | `src/gameplay/sub_00997130.cpp` |
+| `0x009985C0` | `sub_009985C0` | `gameplay` | `gameplay` | 470 | `MATCH` | `src/gameplay/sub_009985C0.cpp` |
 | `0x0099AA60` | `sub_0099AA60` | `gameplay` | `gameplay` | 28 | `MATCH` | `src/gameplay/sub_0099AA60.cpp` |
 | `0x0099B440` | `sub_0099B440` | `gameplay` | `unassigned` | 20 | `MATCH` | `src/unassigned/sub_0099B440.cpp` |
 | `0x0099B4B0` | `sub_0099B4B0` | `gameplay` | `unassigned` | 26 | `MATCH` | `src/unassigned/sub_0099B4B0.cpp` |
@@ -2744,10 +2828,12 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x009E71C0` | `sub_009E71C0` | `gameplay` | `unassigned` | 130 | `MATCH` | `src/unassigned/sub_009E71C0.cpp` |
 | `0x009E7250` | `sub_009E7250` | `gameplay` | `unassigned` | 116 | `MATCH` | `src/unassigned/sub_009E7250.cpp` |
 | `0x009E72F0` | `sub_009E72F0` | `gameplay` | `gameplay` | 22 | `MATCH` | `src/gameplay/sub_009E72F0.cpp` |
+| `0x009E7600` | `sub_009E7600` | `gameplay` | `gameplay` | 95 | `MATCH` | `src/gameplay/sub_009E7600.cpp` |
 | `0x009EB2A0` | `sub_009EB2A0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_009EB2A0.cpp` |
 | `0x009EB7E0` | `sub_009EB7E0` | `gameplay` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_009EB7E0.cpp` |
 | `0x009EB7F0` | `sub_009EB7F0` | `gameplay` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_009EB7F0.cpp` |
 | `0x009EC2A0` | `sub_009EC2A0` | `gameplay` | `gameplay` | 59 | `MATCH` | `src/gameplay/sub_009EC2A0.cpp` |
+| `0x009EC5C0` | `sub_009EC5C0` | `gameplay` | `gameplay` | 188 | `MATCH` | `src/gameplay/sub_009EC5C0.cpp` |
 | `0x009EC970` | `sub_009EC970` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_009EC970.cpp` |
 | `0x009EED50` | `sub_009EED50` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_009EED50.cpp` |
 | `0x009EEFC0` | `sub_009EEFC0` | `gameplay` | `gameplay` | 54 | `MATCH` | `src/gameplay/sub_009EEFC0.cpp` |
@@ -2769,6 +2855,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x009F33D0` | `sub_009F33D0` | `gameplay` | `gameplay` | 78 | `MATCH` | `src/gameplay/sub_009F33D0.cpp` |
 | `0x009F5560` | `sub_009F5560` | `gameplay` | `gameplay` | 36 | `MATCH` | `src/gameplay/sub_009F5560.cpp` |
 | `0x009F63A0` | `sub_009F63A0` | `gameplay` | `gameplay` | 12 | `MATCH` | `src/gameplay/sub_009F63A0.cpp` |
+| `0x009F6B10` | `sub_009F6B10` | `gameplay` | `gameplay` | 43 | `MATCH` | `src/gameplay/sub_009F6B10.cpp` |
 | `0x009F6FF0` | `sub_009F6FF0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_009F6FF0.cpp` |
 | `0x009F70D0` | `sub_009F70D0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_009F70D0.cpp` |
 | `0x009F8060` | `sub_009F8060` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_009F8060.cpp` |
@@ -3026,6 +3113,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00A57D00` | `sub_00A57D00` | `gameplay` | `gameplay` | 34 | `MATCH` | `src/gameplay/sub_00A57D00.cpp` |
 | `0x00A5C400` | `sub_00A5C400` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00A5C400.cpp` |
 | `0x00A5E710` | `sub_00A5E710` | `gameplay` | `gameplay` | 42 | `MATCH` | `src/gameplay/sub_00A5E710.cpp` |
+| `0x00A5E7D0` | `sub_00A5E7D0` | `gameplay` | `gameplay` | 135 | `MATCH` | `src/gameplay/sub_00A5E7D0.cpp` |
 | `0x00A5EC30` | `sub_00A5EC30` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00A5EC30.cpp` |
 | `0x00A5F7C0` | `sub_00A5F7C0` | `gameplay` | `gameplay` | 12 | `MATCH` | `src/gameplay/sub_00A5F7C0.cpp` |
 | `0x00A5F9C0` | `sub_00A5F9C0` | `gameplay` | `gameplay` | 26 | `MATCH` | `src/gameplay/sub_00A5F9C0.cpp` |
@@ -3043,6 +3131,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00A65330` | `sub_00A65330` | `gameplay` | `gameplay` | 25 | `MATCH` | `src/gameplay/sub_00A65330.cpp` |
 | `0x00A65350` | `sub_00A65350` | `gameplay` | `gameplay` | 27 | `MATCH` | `src/gameplay/sub_00A65350.cpp` |
 | `0x00A65370` | `sub_00A65370` | `gameplay` | `gameplay` | 25 | `MATCH` | `src/gameplay/sub_00A65370.cpp` |
+| `0x00A674B0` | `sub_00A674B0` | `gameplay` | `gameplay` | 228 | `MATCH` | `src/gameplay/sub_00A674B0.cpp` |
+| `0x00A675A0` | `sub_00A675A0` | `gameplay` | `gameplay` | 305 | `MATCH` | `src/gameplay/sub_00A675A0.cpp` |
 | `0x00A67F20` | `sub_00A67F20` | `gameplay` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_00A67F20.cpp` |
 | `0x00A67FC0` | `sub_00A67FC0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00A67FC0.cpp` |
 | `0x00A692B0` | `sub_00A692B0` | `gameplay` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_00A692B0.cpp` |
@@ -3158,7 +3248,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00ABBC10` | `sub_00ABBC10` | `gameplay` | `gameplay` | 64 | `MATCH` | `src/gameplay/sub_00ABBC10.cpp` |
 | `0x00ABBE60` | `sub_00ABBE60` | `gameplay` | `gameplay` | 158 | `MATCH` | `src/gameplay/sub_00ABBE60.cpp` |
 | `0x00ABCA50` | `sub_00ABCA50` | `gameplay` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_00ABCA50.cpp` |
+| `0x00ABD5F0` | `sub_00ABD5F0` | `gameplay` | `gameplay` | 217 | `MATCH` | `src/gameplay/sub_00ABD5F0.cpp` |
 | `0x00ABD710` | `sub_00ABD710` | `gameplay` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_00ABD710.cpp` |
+| `0x00ABEDB0` | `sub_00ABEDB0` | `gameplay` | `gameplay` | 297 | `MATCH` | `src/gameplay/sub_00ABEDB0.cpp` |
 | `0x00AC16E0` | `sub_00AC16E0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00AC16E0.cpp` |
 | `0x00AC4420` | `sub_00AC4420` | `gameplay` | `gameplay` | 50 | `MATCH` | `src/gameplay/sub_00AC4420.cpp` |
 | `0x00AC4460` | `sub_00AC4460` | `gameplay` | `gameplay` | 50 | `MATCH` | `src/gameplay/sub_00AC4460.cpp` |
@@ -3171,12 +3263,17 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00AD0B30` | `sub_00AD0B30` | `gameplay` | `gameplay` | 26 | `MATCH` | `src/gameplay/sub_00AD0B30.cpp` |
 | `0x00AD0B50` | `sub_00AD0B50` | `gameplay` | `gameplay` | 5 | `MATCH` | `src/gameplay/sub_00AD0B50.cpp` |
 | `0x00AD5B80` | `sub_00AD5B80` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00AD5B80.cpp` |
+| `0x00AD8EA0` | `sub_00AD8EA0` | `gameplay` | `gameplay` | 135 | `MATCH` | `src/gameplay/sub_00AD8EA0.cpp` |
+| `0x00AD8F30` | `sub_00AD8F30` | `gameplay` | `gameplay` | 135 | `MATCH` | `src/gameplay/sub_00AD8F30.cpp` |
+| `0x00AD8FC0` | `sub_00AD8FC0` | `gameplay` | `gameplay` | 257 | `MATCH` | `src/gameplay/sub_00AD8FC0.cpp` |
+| `0x00AD90D0` | `sub_00AD90D0` | `gameplay` | `gameplay` | 189 | `MATCH` | `src/gameplay/sub_00AD90D0.cpp` |
 | `0x00AD97C0` | `sub_00AD97C0` | `gameplay` | `gameplay` | 30 | `MATCH` | `src/gameplay/sub_00AD97C0.cpp` |
 | `0x00AD98C0` | `sub_00AD98C0` | `gameplay` | `unassigned` | 4 | `MATCH` | `src/unassigned/sub_00AD98C0.cpp` |
 | `0x00AD9B30` | `sub_00AD9B30` | `gameplay` | `gameplay` | 37 | `MATCH` | `src/gameplay/sub_00AD9B30.cpp` |
 | `0x00AD9D50` | `sub_00AD9D50` | `gameplay` | `gameplay` | 15 | `MATCH` | `src/gameplay/sub_00AD9D50.cpp` |
 | `0x00AD9F60` | `sub_00AD9F60` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00AD9F60.cpp` |
 | `0x00ADC180` | `sub_00ADC180` | `gameplay` | `gameplay` | 15 | `MATCH` | `src/gameplay/sub_00ADC180.cpp` |
+| `0x00ADD220` | `sub_00ADD220` | `gameplay` | `gameplay` | 146 | `MATCH` | `src/gameplay/sub_00ADD220.cpp` |
 | `0x00ADD420` | `sub_00ADD420` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00ADD420.cpp` |
 | `0x00ADD9D0` | `sub_00ADD9D0` | `gameplay` | `gameplay` | 108 | `MATCH` | `src/gameplay/sub_00ADD9D0.cpp` |
 | `0x00ADDAB0` | `sub_00ADDAB0` | `gameplay` | `gameplay` | 109 | `MATCH` | `src/gameplay/sub_00ADDAB0.cpp` |
@@ -3238,6 +3335,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00B02A30` | `sub_00B02A30` | `gameplay` | `gameplay` | 41 | `MATCH` | `src/gameplay/sub_00B02A30.cpp` |
 | `0x00B03090` | `sub_00B03090` | `gameplay` | `gameplay` | 35 | `MATCH` | `src/gameplay/sub_00B03090.cpp` |
 | `0x00B05780` | `sub_00B05780` | `gameplay` | `gameplay` | 70 | `MATCH` | `src/gameplay/sub_00B05780.cpp` |
+| `0x00B0BCA0` | `sub_00B0BCA0` | `gameplay` | `gameplay` | 146 | `MATCH` | `src/gameplay/sub_00B0BCA0.cpp` |
 | `0x00B0BE40` | `sub_00B0BE40` | `gameplay` | `gameplay` | 49 | `MATCH` | `src/gameplay/sub_00B0BE40.cpp` |
 | `0x00B0CB40` | `sub_00B0CB40` | `gameplay` | `gameplay` | 34 | `MATCH` | `src/gameplay/sub_00B0CB40.cpp` |
 | `0x00B0CB70` | `sub_00B0CB70` | `gameplay` | `gameplay` | 34 | `MATCH` | `src/gameplay/sub_00B0CB70.cpp` |
@@ -3305,6 +3403,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00B6F320` | `sub_00B6F320` | `gameplay` | `unassigned` | 38 | `MATCH` | `src/unassigned/sub_00B6F320.cpp` |
 | `0x00B6F3B0` | `sub_00B6F3B0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00B6F3B0.cpp` |
 | `0x00B6FA50` | `sub_00B6FA50` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00B6FA50.cpp` |
+| `0x00B705A0` | `sub_00B705A0` | `gameplay` | `gameplay` | 228 | `MATCH` | `src/gameplay/sub_00B705A0.cpp` |
 | `0x00B742C0` | `sub_00B742C0` | `gameplay` | `unassigned` | 6 | `MATCH` | `src/unassigned/sub_00B742C0.cpp` |
 | `0x00B76BB0` | `sub_00B76BB0` | `gameplay` | `unassigned` | 13 | `MATCH` | `src/unassigned/sub_00B76BB0.cpp` |
 | `0x00B79160` | `sub_00B79160` | `gameplay` | `gameplay` | 66 | `MATCH` | `src/gameplay/sub_00B79160.cpp` |
@@ -3400,6 +3499,32 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00B9C9D0` | `sub_00B9C9D0` | `gameplay` | `unassigned` | 35 | `MATCH` | `src/unassigned/sub_00B9C9D0.cpp` |
 | `0x00B9D1B0` | `sub_00B9D1B0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00B9D1B0.cpp` |
 | `0x00B9F6F0` | `sub_00B9F6F0` | `gameplay` | `gameplay` | 76 | `MATCH` | `src/gameplay/sub_00B9F6F0.cpp` |
+| `0x00BA0D40` | `sub_00BA0D40` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0D40.cpp` |
+| `0x00BA0DA0` | `sub_00BA0DA0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0DA0.cpp` |
+| `0x00BA0E00` | `sub_00BA0E00` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0E00.cpp` |
+| `0x00BA0E60` | `sub_00BA0E60` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0E60.cpp` |
+| `0x00BA0EC0` | `sub_00BA0EC0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0EC0.cpp` |
+| `0x00BA0F20` | `sub_00BA0F20` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0F20.cpp` |
+| `0x00BA0F80` | `sub_00BA0F80` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0F80.cpp` |
+| `0x00BA0FE0` | `sub_00BA0FE0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA0FE0.cpp` |
+| `0x00BA1040` | `sub_00BA1040` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1040.cpp` |
+| `0x00BA10A0` | `sub_00BA10A0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA10A0.cpp` |
+| `0x00BA1100` | `sub_00BA1100` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1100.cpp` |
+| `0x00BA1160` | `sub_00BA1160` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1160.cpp` |
+| `0x00BA11C0` | `sub_00BA11C0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA11C0.cpp` |
+| `0x00BA1220` | `sub_00BA1220` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1220.cpp` |
+| `0x00BA1280` | `sub_00BA1280` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1280.cpp` |
+| `0x00BA12E0` | `sub_00BA12E0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA12E0.cpp` |
+| `0x00BA1340` | `sub_00BA1340` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1340.cpp` |
+| `0x00BA13A0` | `sub_00BA13A0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA13A0.cpp` |
+| `0x00BA1400` | `sub_00BA1400` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1400.cpp` |
+| `0x00BA1460` | `sub_00BA1460` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1460.cpp` |
+| `0x00BA14C0` | `sub_00BA14C0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA14C0.cpp` |
+| `0x00BA1520` | `sub_00BA1520` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1520.cpp` |
+| `0x00BA1580` | `sub_00BA1580` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1580.cpp` |
+| `0x00BA15E0` | `sub_00BA15E0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA15E0.cpp` |
+| `0x00BA1640` | `sub_00BA1640` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA1640.cpp` |
+| `0x00BA16A0` | `sub_00BA16A0` | `gameplay` | `gameplay` | 90 | `MATCH` | `src/gameplay/sub_00BA16A0.cpp` |
 | `0x00BA1700` | `sub_00BA1700` | `gameplay` | `gameplay` | 18 | `MATCH` | `src/gameplay/sub_00BA1700.cpp` |
 | `0x00BA1720` | `sub_00BA1720` | `gameplay` | `gameplay` | 18 | `MATCH` | `src/gameplay/sub_00BA1720.cpp` |
 | `0x00BA1740` | `sub_00BA1740` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00BA1740.cpp` |
@@ -3430,6 +3555,10 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C04030` | `sub_00C04030` | `gameplay` | `gameplay` | 23 | `MATCH` | `src/gameplay/sub_00C04030.cpp` |
 | `0x00C04050` | `sub_00C04050` | `gameplay` | `gameplay` | 23 | `MATCH` | `src/gameplay/sub_00C04050.cpp` |
 | `0x00C05CB0` | `sub_00C05CB0` | `gameplay` | `gameplay` | 64 | `MATCH` | `src/gameplay/sub_00C05CB0.cpp` |
+| `0x00C05EA0` | `sub_00C05EA0` | `gameplay` | `gameplay` | 171 | `MATCH` | `src/gameplay/sub_00C05EA0.cpp` |
+| `0x00C06200` | `sub_00C06200` | `gameplay` | `gameplay` | 253 | `MATCH` | `src/gameplay/sub_00C06200.cpp` |
+| `0x00C063B0` | `sub_00C063B0` | `gameplay` | `gameplay` | 237 | `MATCH` | `src/gameplay/sub_00C063B0.cpp` |
+| `0x00C065C0` | `sub_00C065C0` | `gameplay` | `gameplay` | 305 | `MATCH` | `src/gameplay/sub_00C065C0.cpp` |
 | `0x00C071D0` | `sub_00C071D0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C071D0.cpp` |
 | `0x00C071F0` | `sub_00C071F0` | `gameplay` | `unassigned` | 5 | `MATCH` | `src/unassigned/sub_00C071F0.cpp` |
 | `0x00C09C50` | `sub_00C09C50` | `gameplay` | `gameplay` | 47 | `MATCH` | `src/gameplay/sub_00C09C50.cpp` |
@@ -3464,6 +3593,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C165B0` | `sub_00C165B0` | `gameplay` | `unassigned` | 17 | `MATCH` | `src/unassigned/sub_00C165B0.cpp` |
 | `0x00C165D0` | `sub_00C165D0` | `gameplay` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_00C165D0.cpp` |
 | `0x00C16AE0` | `sub_00C16AE0` | `gameplay` | `gameplay` | 59 | `MATCH` | `src/gameplay/sub_00C16AE0.cpp` |
+| `0x00C1A580` | `sub_00C1A580` | `gameplay` | `gameplay` | 228 | `MATCH` | `src/gameplay/sub_00C1A580.cpp` |
 | `0x00C1B500` | `sub_00C1B500` | `gameplay` | `gameplay` | 64 | `MATCH` | `src/gameplay/sub_00C1B500.cpp` |
 | `0x00C1BCF0` | `sub_00C1BCF0` | `gameplay` | `gameplay` | 44 | `MATCH` | `src/gameplay/sub_00C1BCF0.cpp` |
 | `0x00C1BD20` | `sub_00C1BD20` | `gameplay` | `gameplay` | 60 | `MATCH` | `src/gameplay/sub_00C1BD20.cpp` |
@@ -3514,6 +3644,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C3ABF0` | `sub_00C3ABF0` | `gameplay` | `gameplay` | 44 | `MATCH` | `src/gameplay/sub_00C3ABF0.cpp` |
 | `0x00C3B100` | `sub_00C3B100` | `gameplay` | `gameplay` | 39 | `MATCH` | `src/gameplay/sub_00C3B100.cpp` |
 | `0x00C3DA50` | `sub_00C3DA50` | `gameplay` | `gameplay` | 65 | `MATCH` | `src/gameplay/sub_00C3DA50.cpp` |
+| `0x00C3DB30` | `sub_00C3DB30` | `gameplay` | `gameplay` | 135 | `MATCH` | `src/gameplay/sub_00C3DB30.cpp` |
+| `0x00C3DBC0` | `sub_00C3DBC0` | `gameplay` | `gameplay` | 189 | `MATCH` | `src/gameplay/sub_00C3DBC0.cpp` |
 | `0x00C3EBE0` | `sub_00C3EBE0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C3EBE0.cpp` |
 | `0x00C40B90` | `sub_00C40B90` | `gameplay` | `gameplay` | 20 | `MATCH` | `src/gameplay/sub_00C40B90.cpp` |
 | `0x00C40C60` | `sub_00C40C60` | `gameplay` | `gameplay` | 30 | `MATCH` | `src/gameplay/sub_00C40C60.cpp` |
@@ -3542,6 +3674,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C4B730` | `sub_00C4B730` | `gameplay` | `gameplay` | 51 | `MATCH` | `src/gameplay/sub_00C4B730.cpp` |
 | `0x00C4B8D0` | `sub_00C4B8D0` | `gameplay` | `gameplay` | 40 | `MATCH` | `src/gameplay/sub_00C4B8D0.cpp` |
 | `0x00C4C170` | `sub_00C4C170` | `gameplay` | `gameplay` | 51 | `MATCH` | `src/gameplay/sub_00C4C170.cpp` |
+| `0x00C4FC00` | `sub_00C4FC00` | `gameplay` | `gameplay` | 244 | `MATCH` | `src/gameplay/sub_00C4FC00.cpp` |
+| `0x00C4FD00` | `sub_00C4FD00` | `gameplay` | `gameplay` | 244 | `MATCH` | `src/gameplay/sub_00C4FD00.cpp` |
+| `0x00C4FE00` | `sub_00C4FE00` | `gameplay` | `gameplay` | 244 | `MATCH` | `src/gameplay/sub_00C4FE00.cpp` |
 | `0x00C57F80` | `sub_00C57F80` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C57F80.cpp` |
 | `0x00C5B7A0` | `sub_00C5B7A0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C5B7A0.cpp` |
 | `0x00C5B9B0` | `sub_00C5B9B0` | `gameplay` | `gameplay` | 22 | `MATCH` | `src/gameplay/sub_00C5B9B0.cpp` |
@@ -3557,6 +3692,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C5C220` | `sub_00C5C220` | `gameplay` | `gameplay` | 61 | `MATCH` | `src/gameplay/sub_00C5C220.cpp` |
 | `0x00C5C410` | `sub_00C5C410` | `gameplay` | `gameplay` | 37 | `MATCH` | `src/gameplay/sub_00C5C410.cpp` |
 | `0x00C5C440` | `sub_00C5C440` | `gameplay` | `gameplay` | 37 | `MATCH` | `src/gameplay/sub_00C5C440.cpp` |
+| `0x00C5ECE0` | `sub_00C5ECE0` | `gameplay` | `gameplay` | 228 | `MATCH` | `src/gameplay/sub_00C5ECE0.cpp` |
+| `0x00C5F460` | `sub_00C5F460` | `gameplay` | `gameplay` | 305 | `MATCH` | `src/gameplay/sub_00C5F460.cpp` |
 | `0x00C5FA00` | `sub_00C5FA00` | `gameplay` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_00C5FA00.cpp` |
 | `0x00C5FA10` | `sub_00C5FA10` | `gameplay` | `unassigned` | 14 | `MATCH` | `src/unassigned/sub_00C5FA10.cpp` |
 | `0x00C5FA20` | `sub_00C5FA20` | `gameplay` | `gameplay` | 20 | `MATCH` | `src/gameplay/sub_00C5FA20.cpp` |
@@ -3586,6 +3723,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C6FBD0` | `sub_00C6FBD0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C6FBD0.cpp` |
 | `0x00C702D0` | `sub_00C702D0` | `gameplay` | `gameplay` | 77 | `MATCH` | `src/gameplay/sub_00C702D0.cpp` |
 | `0x00C72010` | `sub_00C72010` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C72010.cpp` |
+| `0x00C77A20` | `sub_00C77A20` | `gameplay` | `gameplay` | 257 | `MATCH` | `src/gameplay/sub_00C77A20.cpp` |
 | `0x00C79840` | `sub_00C79840` | `gameplay` | `gameplay` | 118 | `MATCH` | `src/gameplay/sub_00C79840.cpp` |
 | `0x00C798C0` | `sub_00C798C0` | `gameplay` | `gameplay` | 118 | `MATCH` | `src/gameplay/sub_00C798C0.cpp` |
 | `0x00C7DDB0` | `sub_00C7DDB0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00C7DDB0.cpp` |
@@ -3720,7 +3858,10 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00C9FB10` | `sub_00C9FB10` | `gameplay` | `unassigned` | 50 | `MATCH` | `src/unassigned/sub_00C9FB10.cpp` |
 | `0x00CA0240` | `sub_00CA0240` | `gameplay` | `gameplay` | 55 | `MATCH` | `src/gameplay/sub_00CA0240.cpp` |
 | `0x00CA0280` | `sub_00CA0280` | `gameplay` | `gameplay` | 64 | `MATCH` | `src/gameplay/sub_00CA0280.cpp` |
+| `0x00CAABA0` | `sub_00CAABA0` | `gameplay` | `gameplay` | 217 | `MATCH` | `src/gameplay/sub_00CAABA0.cpp` |
+| `0x00CAB2F0` | `sub_00CAB2F0` | `gameplay` | `gameplay` | 297 | `MATCH` | `src/gameplay/sub_00CAB2F0.cpp` |
 | `0x00CAF2C0` | `sub_00CAF2C0` | `gameplay` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_00CAF2C0.cpp` |
+| `0x00CB2340` | `sub_00CB2340` | `gameplay` | `gameplay` | 217 | `MATCH` | `src/gameplay/sub_00CB2340.cpp` |
 | `0x00CB2420` | `sub_00CB2420` | `gameplay` | `gameplay` | 34 | `MATCH` | `src/gameplay/sub_00CB2420.cpp` |
 | `0x00CB3440` | `sub_00CB3440` | `gameplay` | `gameplay` | 39 | `MATCH` | `src/gameplay/sub_00CB3440.cpp` |
 | `0x00CB3470` | `sub_00CB3470` | `gameplay` | `gameplay` | 63 | `MATCH` | `src/gameplay/sub_00CB3470.cpp` |
@@ -3780,6 +3921,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00CE7F80` | `sub_00CE7F80` | `gameplay` | `gameplay` | 360 | `MATCH` | `src/gameplay/sub_00CE7F80.cpp` |
 | `0x00CE80F0` | `sub_00CE80F0` | `gameplay` | `gameplay` | 360 | `MATCH` | `src/gameplay/sub_00CE80F0.cpp` |
 | `0x00CE8340` | `sub_00CE8340` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00CE8340.cpp` |
+| `0x00CEA5C0` | `sub_00CEA5C0` | `gameplay` | `gameplay` | 294 | `MATCH` | `src/gameplay/sub_00CEA5C0.cpp` |
 | `0x00CEBCC0` | `sub_00CEBCC0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00CEBCC0.cpp` |
 | `0x00CECD00` | `sub_00CECD00` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00CECD00.cpp` |
 | `0x00CED7C0` | `sub_00CED7C0` | `gameplay` | `gameplay` | 39 | `MATCH` | `src/gameplay/sub_00CED7C0.cpp` |
@@ -3851,13 +3993,18 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00D1D360` | `sub_00D1D360` | `gameplay` | `gameplay` | 41 | `MATCH` | `src/gameplay/sub_00D1D360.cpp` |
 | `0x00D1D390` | `sub_00D1D390` | `gameplay` | `gameplay` | 48 | `MATCH` | `src/gameplay/sub_00D1D390.cpp` |
 | `0x00D1D870` | `sub_00D1D870` | `gameplay` | `gameplay` | 43 | `MATCH` | `src/gameplay/sub_00D1D870.cpp` |
+| `0x00D1F860` | `sub_00D1F860` | `gameplay` | `gameplay` | 244 | `MATCH` | `src/gameplay/sub_00D1F860.cpp` |
 | `0x00D201F0` | `sub_00D201F0` | `gameplay` | `unassigned` | 43 | `MATCH` | `src/unassigned/sub_00D201F0.cpp` |
 | `0x00D20220` | `sub_00D20220` | `gameplay` | `gameplay` | 53 | `MATCH` | `src/gameplay/sub_00D20220.cpp` |
 | `0x00D20260` | `sub_00D20260` | `gameplay` | `unassigned` | 27 | `MATCH` | `src/unassigned/sub_00D20260.cpp` |
 | `0x00D20280` | `sub_00D20280` | `gameplay` | `gameplay` | 85 | `MATCH` | `src/gameplay/sub_00D20280.cpp` |
+| `0x00D21580` | `sub_00D21580` | `gameplay` | `gameplay` | 217 | `MATCH` | `src/gameplay/sub_00D21580.cpp` |
+| `0x00D21660` | `sub_00D21660` | `gameplay` | `gameplay` | 188 | `MATCH` | `src/gameplay/sub_00D21660.cpp` |
 | `0x00D217F0` | `sub_00D217F0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00D217F0.cpp` |
+| `0x00D21910` | `sub_00D21910` | `gameplay` | `gameplay` | 297 | `MATCH` | `src/gameplay/sub_00D21910.cpp` |
 | `0x00D228E0` | `sub_00D228E0` | `gameplay` | `unassigned` | 10 | `MATCH` | `src/unassigned/sub_00D228E0.cpp` |
 | `0x00D22D50` | `sub_00D22D50` | `gameplay` | `gameplay` | 62 | `MATCH` | `src/gameplay/sub_00D22D50.cpp` |
+| `0x00D22D90` | `sub_00D22D90` | `gameplay` | `gameplay` | 237 | `MATCH` | `src/gameplay/sub_00D22D90.cpp` |
 | `0x00D23870` | `sub_00D23870` | `gameplay` | `gameplay` | 20 | `MATCH` | `src/gameplay/sub_00D23870.cpp` |
 | `0x00D23890` | `sub_00D23890` | `gameplay` | `gameplay` | 20 | `MATCH` | `src/gameplay/sub_00D23890.cpp` |
 | `0x00D238B0` | `sub_00D238B0` | `gameplay` | `gameplay` | 20 | `MATCH` | `src/gameplay/sub_00D238B0.cpp` |
@@ -3871,6 +4018,8 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00D255D0` | `sub_00D255D0` | `gameplay` | `unassigned` | 13 | `MATCH` | `src/unassigned/sub_00D255D0.cpp` |
 | `0x00D26270` | `sub_00D26270` | `gameplay` | `gameplay` | 30 | `MATCH` | `src/gameplay/sub_00D26270.cpp` |
 | `0x00D28840` | `sub_00D28840` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00D28840.cpp` |
+| `0x00D28D50` | `sub_00D28D50` | `gameplay` | `gameplay` | 171 | `MATCH` | `src/gameplay/sub_00D28D50.cpp` |
+| `0x00D28E40` | `sub_00D28E40` | `gameplay` | `gameplay` | 253 | `MATCH` | `src/gameplay/sub_00D28E40.cpp` |
 | `0x00D29040` | `sub_00D29040` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00D29040.cpp` |
 | `0x00D293C0` | `sub_00D293C0` | `gameplay` | `gameplay` | 64 | `MATCH` | `src/gameplay/sub_00D293C0.cpp` |
 | `0x00D29400` | `sub_00D29400` | `gameplay` | `unassigned` | 49 | `MATCH` | `src/unassigned/sub_00D29400.cpp` |
@@ -3899,6 +4048,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00D37CA0` | `sub_00D37CA0` | `gameplay` | `gameplay` | 10 | `MATCH` | `src/gameplay/sub_00D37CA0.cpp` |
 | `0x00D38210` | `sub_00D38210` | `gameplay` | `gameplay` | 30 | `MATCH` | `src/gameplay/sub_00D38210.cpp` |
 | `0x00D38230` | `sub_00D38230` | `gameplay` | `gameplay` | 30 | `MATCH` | `src/gameplay/sub_00D38230.cpp` |
+| `0x00D38390` | `sub_00D38390` | `gameplay` | `gameplay` | 244 | `MATCH` | `src/gameplay/sub_00D38390.cpp` |
 | `0x00D38DE0` | `sub_00D38DE0` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00D38DE0.cpp` |
 | `0x00D39650` | `sub_00D39650` | `gameplay` | `unassigned` | 16 | `MATCH` | `src/unassigned/sub_00D39650.cpp` |
 | `0x00D3A730` | `sub_00D3A730` | `gameplay` | `unassigned` | 30 | `MATCH` | `src/unassigned/sub_00D3A730.cpp` |
@@ -3964,7 +4114,9 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00D73370` | `sub_00D73370` | `gameplay` | `gameplay` | 63 | `MATCH` | `src/gameplay/sub_00D73370.cpp` |
 | `0x00D733B0` | `sub_00D733B0` | `gameplay` | `gameplay` | 82 | `MATCH` | `src/gameplay/sub_00D733B0.cpp` |
 | `0x00D736F0` | `sub_00D736F0` | `gameplay` | `gameplay` | 34 | `MATCH` | `src/gameplay/sub_00D736F0.cpp` |
+| `0x00D73F00` | `sub_00D73F00` | `gameplay` | `gameplay` | 228 | `MATCH` | `src/gameplay/sub_00D73F00.cpp` |
 | `0x00D74D60` | `sub_00D74D60` | `gameplay` | `gameplay` | 34 | `MATCH` | `src/gameplay/sub_00D74D60.cpp` |
+| `0x00D75210` | `sub_00D75210` | `gameplay` | `gameplay` | 305 | `MATCH` | `src/gameplay/sub_00D75210.cpp` |
 | `0x00D78960` | `sub_00D78960` | `gameplay` | `gameplay` | 146 | `MATCH` | `src/gameplay/sub_00D78960.cpp` |
 | `0x00D78A00` | `sub_00D78A00` | `gameplay` | `gameplay` | 146 | `MATCH` | `src/gameplay/sub_00D78A00.cpp` |
 | `0x00D78AA0` | `sub_00D78AA0` | `gameplay` | `gameplay` | 146 | `MATCH` | `src/gameplay/sub_00D78AA0.cpp` |
@@ -4409,6 +4561,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00DC5190` | `sub_00DC5190` | `gameplay` | `gameplay` | 249 | `MATCH` | `src/gameplay/sub_00DC5190.cpp` |
 | `0x00DC5740` | `sub_00DC5740` | `gameplay` | `gameplay` | 84 | `MATCH` | `src/gameplay/sub_00DC5740.cpp` |
 | `0x00DC5950` | `sub_00DC5950` | `gameplay` | `gameplay` | 215 | `MATCH` | `src/gameplay/sub_00DC5950.cpp` |
+| `0x00DC5A30` | `sub_00DC5A30` | `gameplay` | `gameplay` | 1,318 | `MATCH` | `src/gameplay/sub_00DC5A30.cpp` |
 | `0x00DC5FA0` | `sub_00DC5FA0` | `gameplay` | `gameplay` | 226 | `MATCH` | `src/gameplay/sub_00DC5FA0.cpp` |
 | `0x00DC64A0` | `sub_00DC64A0` | `gameplay` | `gameplay` | 131 | `MATCH` | `src/gameplay/sub_00DC64A0.cpp` |
 | `0x00DC6840` | `sub_00DC6840` | `gameplay` | `gameplay` | 67 | `MATCH` | `src/gameplay/sub_00DC6840.cpp` |
@@ -4695,6 +4848,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00DF56C0` | `sub_00DF56C0` | `gameplay` | `gameplay` | 84 | `MATCH` | `src/gameplay/sub_00DF56C0.cpp` |
 | `0x00DF5870` | `sub_00DF5870` | `gameplay` | `gameplay` | 65 | `MATCH` | `src/gameplay/sub_00DF5870.cpp` |
 | `0x00DF59D0` | `sub_00DF59D0` | `gameplay` | `gameplay` | 167 | `MATCH` | `src/gameplay/sub_00DF59D0.cpp` |
+| `0x00DF5A80` | `sub_00DF5A80` | `gameplay` | `gameplay` | 1,071 | `MATCH` | `src/gameplay/sub_00DF5A80.cpp` |
 | `0x00DF5EE0` | `sub_00DF5EE0` | `gameplay` | `gameplay` | 178 | `MATCH` | `src/gameplay/sub_00DF5EE0.cpp` |
 | `0x00DF5FA0` | `sub_00DF5FA0` | `gameplay` | `gameplay` | 167 | `MATCH` | `src/gameplay/sub_00DF5FA0.cpp` |
 | `0x00DF6100` | `sub_00DF6100` | `gameplay` | `gameplay` | 444 | `MATCH` | `src/gameplay/sub_00DF6100.cpp` |
@@ -4837,6 +4991,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00E08CB0` | `sub_00E08CB0` | `gameplay` | `gameplay` | 85 | `MATCH` | `src/gameplay/sub_00E08CB0.cpp` |
 | `0x00E08EE0` | `sub_00E08EE0` | `gameplay` | `gameplay` | 198 | `MATCH` | `src/gameplay/sub_00E08EE0.cpp` |
 | `0x00E090D0` | `sub_00E090D0` | `gameplay` | `gameplay` | 183 | `MATCH` | `src/gameplay/sub_00E090D0.cpp` |
+| `0x00E092A0` | `sub_00E092A0` | `gameplay` | `gameplay` | 410 | `MATCH` | `src/gameplay/sub_00E092A0.cpp` |
 | `0x00E09E50` | `sub_00E09E50` | `gameplay` | `gameplay` | 195 | `MATCH` | `src/gameplay/sub_00E09E50.cpp` |
 | `0x00E0A0B0` | `sub_00E0A0B0` | `gameplay` | `gameplay` | 1,223 | `MATCH` | `src/gameplay/sub_00E0A0B0.cpp` |
 | `0x00E0C580` | `sub_00E0C580` | `gameplay` | `unassigned` | 51 | `MATCH` | `src/unassigned/sub_00E0C580.cpp` |
@@ -5061,6 +5216,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00E24FD0` | `sub_00E24FD0` | `gameplay` | `gameplay` | 43 | `MATCH` | `src/gameplay/sub_00E24FD0.cpp` |
 | `0x00E25020` | `sub_00E25020` | `gameplay` | `gameplay` | 39 | `MATCH` | `src/gameplay/sub_00E25020.cpp` |
 | `0x00E25050` | `sub_00E25050` | `gameplay` | `gameplay` | 100 | `MATCH` | `src/gameplay/sub_00E25050.cpp` |
+| `0x00E250C0` | `sub_00E250C0` | `gameplay` | `gameplay` | 808 | `MATCH` | `src/gameplay/sub_00E250C0.cpp` |
 | `0x00E25420` | `sub_00E25420` | `gameplay` | `unassigned` | 51 | `MATCH` | `src/unassigned/sub_00E25420.cpp` |
 | `0x00E25460` | `sub_00E25460` | `gameplay` | `gameplay` | 138 | `MATCH` | `src/gameplay/sub_00E25460.cpp` |
 | `0x00E25520` | `sub_00E25520` | `gameplay` | `gameplay` | 70 | `MATCH` | `src/gameplay/sub_00E25520.cpp` |
@@ -5152,6 +5308,7 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00E30390` | `sub_00E30390` | `gameplay` | `gameplay` | 43 | `MATCH` | `src/gameplay/sub_00E30390.cpp` |
 | `0x00E303E0` | `sub_00E303E0` | `gameplay` | `gameplay` | 39 | `MATCH` | `src/gameplay/sub_00E303E0.cpp` |
 | `0x00E30410` | `sub_00E30410` | `gameplay` | `gameplay` | 100 | `MATCH` | `src/gameplay/sub_00E30410.cpp` |
+| `0x00E30480` | `sub_00E30480` | `gameplay` | `gameplay` | 808 | `MATCH` | `src/gameplay/sub_00E30480.cpp` |
 | `0x00E307E0` | `sub_00E307E0` | `gameplay` | `gameplay` | 100 | `MATCH` | `src/gameplay/sub_00E307E0.cpp` |
 | `0x00E30850` | `sub_00E30850` | `gameplay` | `gameplay` | 70 | `MATCH` | `src/gameplay/sub_00E30850.cpp` |
 | `0x00E30A40` | `sub_00E30A40` | `gameplay` | `gameplay` | 515 | `MATCH` | `src/gameplay/sub_00E30A40.cpp` |
@@ -5444,9 +5601,11 @@ Target: **Steam 1.67.2.024037** *(auto-generated from `docs/progress.json` by `s
 | `0x00EC00B0` | `sub_00EC00B0` | `mono_vm` | `unassigned` | 7 | `MATCH` | `src/unassigned/sub_00EC00B0.cpp` |
 | `0x00EC0280` | `sub_00EC0280` | `mono_vm` | `mono_vm` | 89 | `MATCH` | `src/mono_vm/sub_00EC0280.cpp` |
 | `0x00EC14C0` | `sub_00EC14C0` | `mono_vm` | `mono_vm` | 31 | `MATCH` | `src/mono_vm/sub_00EC14C0.cpp` |
+| `0x00EC2F80` | `sub_00EC2F80` | `audio_dsp` | `audio_dsp` | 294 | `MATCH` | `src/audio_dsp/sub_00EC2F80.cpp` |
 | `0x00EC31B0` | `sub_00EC31B0` | `audio_dsp` | `audio_dsp` | 389 | `MATCH` | `src/audio_dsp/sub_00EC31B0.cpp` |
 | `0x00EC3340` | `sub_00EC3340` | `audio_dsp` | `audio_dsp` | 391 | `MATCH` | `src/audio_dsp/sub_00EC3340.cpp` |
 | `0x00EC35D0` | `sub_00EC35D0` | `audio_dsp` | `audio_dsp` | 300 | `MATCH` | `src/audio_dsp/sub_00EC35D0.cpp` |
+| `0x00EC37A0` | `sub_00EC37A0` | `audio_dsp` | `audio_dsp` | 135 | `MATCH` | `src/audio_dsp/sub_00EC37A0.cpp` |
 | `0x00EC4C10` | `sub_00EC4C10` | `audio_dsp` | `audio_dsp` | 62 | `MATCH` | `src/audio_dsp/sub_00EC4C10.cpp` |
 | `0x00EC5040` | `sub_00EC5040` | `audio_dsp` | `audio_dsp` | 78 | `MATCH` | `src/audio_dsp/sub_00EC5040.cpp` |
 | `0x00EC5BE0` | `sub_00EC5BE0` | `audio_dsp` | `unassigned` | 43 | `MATCH` | `src/unassigned/sub_00EC5BE0.cpp` |
